@@ -397,6 +397,22 @@ if (!film) throw new Error(`The hero reel film "${hero.reel.film}" is not in the
       pointer-events: none;
     }
 
+    /* Two short labels share the row; on the narrowest phones the location
+       wraps, so it sits as a tight two-line block beside the button. */
+    .hero__meta p {
+      line-height: 1.35;
+    }
+
+    /* On a phone too short for the open reel under all of the copy, the hero
+       script marks what has to step back while it is open: the sub line, or
+       on the very shortest the claim too. The name always stays. It fades
+       within the first fifth of the opening, before the rising hands reach
+       it. */
+    .hero[data-yield] .hero__sub,
+    .hero[data-yield="claim"] .hero__claim {
+      opacity: calc(1 - clamp(0, var(--open, 0) * 5, 1));
+    }
+
     .hero__scroll {
       display: none;
     }
@@ -414,6 +430,37 @@ if (!film) throw new Error(`The hero reel film "${hero.reel.film}" is not in the
     .strip__phrase {
       font-size: 14px;
       padding-inline: 20px;
+    }
+  }
+
+  /* Short phones (an iPhone SE and smaller): the copy is set a step tighter
+     and the strip slimmer, so the hands keep a clear band between the words
+     and the Watch row. */
+  @media (max-width: 640px) and (max-height: 700px) {
+    .hero__copy {
+      padding-top: 84px;
+    }
+
+    .hero__title {
+      gap: 10px;
+    }
+
+    .hero__claim {
+      font-size: 18px;
+    }
+
+    .hero__sub {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .strip {
+      height: 44px;
+    }
+
+    .strip__phrase {
+      font-size: 13px;
     }
   }
 
@@ -470,7 +517,9 @@ if (!film) throw new Error(`The hero reel film "${hero.reel.film}" is not in the
   }
 
   /* No pinned stage when motion is reduced: the hero is a still frame with
-     the reel already open, and the strip wraps instead of scrolling. */
+     the reel already open, and the strip wraps instead of scrolling. On a
+     phone the still frame can need more than a screen; the hero script sets
+     --still-h and the hero grows to it. */
   @media (prefers-reduced-motion: reduce) {
     .intro {
       height: auto;
@@ -478,6 +527,13 @@ if (!film) throw new Error(`The hero reel film "${hero.reel.film}" is not in the
 
     .intro__stage {
       position: relative;
+      height: auto;
+      min-height: max(560px, 100vh);
+      min-height: max(560px, 100svh);
+    }
+
+    .hero {
+      min-height: var(--still-h, 0px);
     }
 
     .strip {

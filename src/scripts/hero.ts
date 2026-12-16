@@ -49,6 +49,11 @@ const CULL = 16;
 const LINE_END = 0.28;
 const OPEN_FROM = 0.12;
 const OPEN_TO = 0.5;
+// On a short phone the hands shrink to fit the room they have, but no further
+// than this share of their usual size.
+const MIN_FIT = 0.7;
+// Clear space kept between the hands and the words or labels around them.
+const CLEAR = 12;
 
 type Options = {
   canvas: HTMLCanvasElement;
@@ -113,14 +118,15 @@ const TIP_MID_X = ((hands.tips.left[0] + hands.tips.right[0]) / 2 + 0.5) * SAMPL
 const TIP_MID_Y = ((hands.tips.left[1] + hands.tips.right[1]) / 2 + 0.5) * SAMPLE;
 const TIP_GAP = (hands.tips.right[0] - hands.tips.left[0]) * SAMPLE;
 
-function computeLayout(width: number, height: number): Layout {
+/** `fit` shrinks the hands on phones too short for them at full size. */
+function computeLayout(width: number, height: number, fit = 1): Layout {
   const phone = width < 640;
   const short = !phone && width > height && height < 480;
   const tablet = !phone && !short && width < 1024;
   const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.75 : 2);
   // A landscape phone has the copy on the left, so the hands shrink into
   // the right half and the reel opens there.
-  const scale = (width * (short ? 0.56 : phone ? 2.6 : tablet ? 1.35 : 1.06)) / hands.crop.w;
+  const scale = (width * (short ? 0.56 : phone ? 2.6 * fit : tablet ? 1.35 : 1.06)) / hands.crop.w;
   const fontSize = clamp(width / 150, 7, 10.5);
   // Phones are too narrow for a reel between the hands, so there the reel
   // unfurls downward from the spark under the fingertips instead.
@@ -306,46 +312,132 @@ export function initHero(opts: Options) {
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return null;
 
-  // The copy's own layout position (not its transform), within the hero.
-  const copy = canvas.parentElement?.querySelector<HTMLElement>(".hero__copy");
-  const copyBottom = () => (copy ? copy.offsetTop + copy.offsetHeight : 0);
+  const hero = canvas.parentElement;
+  const copy = hero?.querySelector<HTMLElement>(".hero__copy") ?? null;
+  const name = hero?.querySelector<HTMLElement>(".hero__name") ?? null;
+  const claim = hero?.querySelector<HTMLElement>(".hero__claim") ?? null;
+  const meta = hero?.querySelector<HTMLElement>(".hero__meta") ?? null;
 
-  // The still frame (reduced motion) shows the reel already open; on phones
-  // it sits a little higher so the caption clears the labels below.
-  function stillLift() {
-    return reducedMotion && layout.phone ? layout.height * 0.07 : 0;
+  // Where an element's bottom edge sits in the hero, from its layout position
+  // rather than its transform, so the copy stepping back does not move it.
+  function bottomOf(el: HTMLElement | null) {
+    if (!el) return 0;
+    let y = el.offsetHeight;
+    for (let e: HTMLElement | null = el; e && e !== hero; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+    return y;
   }
 
   // How far the open reel and its caption reach below the gap.
+  let captionH = 0;
   function reelDepth() {
     const s = reelState(1);
     if (reelCaption) reelCaption.style.width = `${s.w.toFixed(1)}px`;
-    return reelTop(s, 0) + s.h + 12 + (reelCaption?.offsetHeight ?? 0);
+    captionH = reelCaption?.offsetHeight ?? 0;
+    return reelTop(s, 0) + s.h + 12 + captionH;
   }
 
-  // The hands sit below the copy, however many lines it wraps to: drop them if
-  // the top of the highest finger that is drawn would reach into the words.
-  // Under reduced motion the drop is capped so the open reel and its caption
-  // stay inside the hero, but the hands never rise above their default rest,
-  // so on the shortest phones the cap can leave the caption clipped.
-  // (The side-by-side landscape layout keeps them clear horizontally.)
-  function clearCopy() {
-    if (layout.short || !cells.count) return;
+  // The highest and lowest glyph edges of the hands that are on screen, as
+  // distances above and below the gap, with the fingertips at rest.
+  function handsExtent() {
     const shift = (layout.sepRest - TIP_GAP * layout.scale) / 2;
     let rise = 0;
+    let drop = 0;
     for (let i = 0; i < cells.count; i++) {
       const x = layout.gapX + cells.rx[i] + (cells.side[i] === 0 ? -shift : shift);
-      if (x >= -CULL && x <= layout.width + CULL) rise = Math.max(rise, -cells.ry[i]);
+      if (x < -CULL || x > layout.width + CULL) continue;
+      if (-cells.ry[i] > rise) rise = -cells.ry[i];
+      if (cells.ry[i] > drop) drop = cells.ry[i];
     }
-    const lift = stillLift();
-    let y = copyBottom() + rise + 16 + lift;
-    if (reducedMotion) y = Math.min(y, layout.height - reelDepth() + lift);
+    return { rise: rise + layout.cellH / 2, drop: drop + layout.cellH / 2 };
+  }
+
+  // Tablets and desktops: the hands sit below the copy, however many lines it
+  // wraps to. Drop them if the top of the highest finger that is drawn would
+  // reach into the words. Under reduced motion the drop is capped so the open
+  // reel and its caption stay inside the hero. (The side-by-side landscape
+  // layout keeps them clear horizontally.)
+  function clearCopy() {
+    if (layout.short || !cells.count) return;
+    let y = bottomOf(copy) + handsExtent().rise + CLEAR;
+    if (reducedMotion) y = Math.min(y, layout.height - reelDepth());
     layout.gapYRest = Math.max(layout.gapYRest, y);
+  }
+
+  // Phones stack everything in one column, so the hands, the reel and its
+  // caption have to share the height left under the copy:
+  // - at rest the hands fit between the copy and the Watch row, shrinking a
+  //   little on short screens;
+  // - as the reel opens the hands rise only as far as the words allow, and
+  //   when the open reel would not fit under all of them the sub line, then
+  //   the claim, steps back while it is open (the whole copy does on wider
+  //   screens);
+  // - the reduced-motion still frame shows every word with the reel open
+  //   under them, and the hero grows to hold it, keeping the reel (and on all
+  //   but the shortest phones its caption) on the first screen.
+  function fitPhone(width: number, height: number) {
+    if (!cells.count) return;
+    const top = bottomOf(copy) + CLEAR;
+    const below = reelDepth();
+    const room = reducedMotion
+      ? document.documentElement.clientHeight - 12 - below - top
+      : (meta ? meta.offsetTop : height) - CLEAR - top;
+    const need = (e: ReturnType<typeof handsExtent>) => (reducedMotion ? e.rise : e.rise + e.drop);
+    let e = handsExtent();
+    let fit = 1;
+    // What shows of the hands changes a little with their size, so measure
+    // again after each step.
+    for (let step = 0; step < 3 && need(e) > room && fit > MIN_FIT; step++) {
+      fit = Math.max(MIN_FIT, (fit * room) / need(e));
+      layout = computeLayout(width, height, fit);
+      cells = buildCells(layout);
+      e = handsExtent();
+    }
+
+    if (reducedMotion) {
+      layout.gapYRest = top + e.rise;
+      setStillHeight(Math.ceil(layout.gapYRest + below + 16));
+      return;
+    }
+    setStillHeight(0);
+    const metaTop = meta ? meta.offsetTop : height;
+    layout.gapYRest = Math.max(top + e.rise, Math.min(layout.gapYRest, metaTop - CLEAR - e.drop));
+
+    const lowest = height - 12 - below;
+    let yieldTo = "";
+    let kept = top;
+    if (kept + e.rise > lowest) [yieldTo, kept] = ["sub", bottomOf(claim) + CLEAR];
+    if (kept + e.rise > lowest) [yieldTo, kept] = ["claim", bottomOf(name) + CLEAR];
+    layout.gapYEnd = Math.max(kept + e.rise, Math.min(layout.gapYEnd, lowest));
+    if (hero) {
+      if (yieldTo) hero.dataset.yield = yieldTo;
+      else delete hero.dataset.yield;
+    }
+  }
+
+  // The reduced-motion hero grows to hold the still frame (see Intro.astro).
+  // Set on the next frame, so a resize observed here does not loop.
+  let stillHeight = 0;
+  function setStillHeight(px: number) {
+    if (px === stillHeight || !hero) return;
+    stillHeight = px;
+    requestAnimationFrame(() => {
+      if (px) hero.style.setProperty("--still-h", `${px}px`);
+      else hero.style.removeProperty("--still-h");
+    });
+  }
+
+  function settle(width: number, height: number) {
+    layout = computeLayout(width, height);
+    cells = buildCells(layout);
+    if (layout.phone) fitPhone(width, height);
+    else {
+      setStillHeight(0);
+      clearCopy();
+    }
   }
 
   let layout = computeLayout(canvas.clientWidth, canvas.clientHeight);
   let cells = buildCells(layout);
-  clearCopy();
   let { atlas, aw, ah } = buildAtlas(layout);
   let progress = reducedMotion ? 1 : 0;
   let running = false;
@@ -359,11 +451,9 @@ export function initHero(opts: Options) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
-    layout = computeLayout(width, height);
+    settle(width, height);
     canvas.width = Math.round(width * layout.dpr);
     canvas.height = Math.round(height * layout.dpr);
-    cells = buildCells(layout);
-    clearCopy();
     ({ atlas, aw, ah } = buildAtlas(layout));
     if (reducedMotion || !running) draw(performance.now(), true);
   }
@@ -381,8 +471,7 @@ export function initHero(opts: Options) {
     return { w, h, curW, curH, open, line, sep };
   }
 
-  const gapYAt = (p: number) =>
-    reducedMotion ? layout.gapYRest - stillLift() : lerp(layout.gapYRest, layout.gapYEnd, openAt(p));
+  const gapYAt = (p: number) => (reducedMotion ? layout.gapYRest : lerp(layout.gapYRest, layout.gapYEnd, openAt(p)));
 
   // Top edge of the reel: centred on the gap, or (phones) hanging from it.
   function reelTop(s: ReturnType<typeof reelState>, gapY: number) {
@@ -429,7 +518,7 @@ export function initHero(opts: Options) {
     const cx1 = gapX + s.curW / 2 + pad;
     const top = reelTop(s, gapY);
     const cy0 = top - (layout.phone ? 2 : pad);
-    const cy1 = top + s.curH + pad + (s.open > 0.5 ? (layout.phone ? 52 : 30) * s.open : 0);
+    const cy1 = top + s.curH + pad + (s.open > 0.5 ? (layout.phone ? captionH + 6 : 30) * s.open : 0);
 
     const pr = layout.pointerRadius;
     const pointerOn = pointer.active && pr > 0 && !still;
@@ -550,8 +639,11 @@ export function initHero(opts: Options) {
     cancelAnimationFrame(raf);
   }
 
+  // The copy too: it rewraps when the fonts arrive or the width changes, and
+  // the hands make room for it.
   const ro = new ResizeObserver(() => resize());
   ro.observe(canvas);
+  if (copy) ro.observe(copy);
 
   const io = new IntersectionObserver((entries) => {
     visible = entries.some((e) => e.isIntersecting);

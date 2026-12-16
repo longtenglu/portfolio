@@ -14,7 +14,7 @@
     "icons": "node scripts/icons/build-icons.mjs",
     "preview": "node scripts/serve.mjs",
     "check": "astro check && tsc --noEmit -p tsconfig.scripts.json",
-    "test": "astro build && node --test tests/",
+    "test": "astro build && node --test \"tests/**/*.test.mjs\"",
     "hero:hands": "node scripts/hero/build-hands.mjs",
     "media:build": "node scripts/media/build-media.mjs",
     "media:upload": "node scripts/media/upload-blob.mjs",

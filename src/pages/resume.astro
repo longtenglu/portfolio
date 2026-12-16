@@ -180,6 +180,15 @@ const contactLine = [
     }
   }
 
+  /* The location has no link padding, so the row lines up on the text
+     baseline rather than the top of each item. (Screen only: in print the
+     padding is a single pixel and the PDF stays as printed.) */
+  @media screen {
+    .cv__contact {
+      align-items: baseline;
+    }
+  }
+
   .cv__contact a:hover {
     color: var(--accent);
   }

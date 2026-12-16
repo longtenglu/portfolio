@@ -61,13 +61,15 @@ for (const item of items) {
       {
         series.map((item) => (
           <article class="vcard vcard--series" data-reveal style={`--reveal-delay: ${(singles.length % 5) * 0.06}s`}>
-            <ul class="vcard__films">
-              {item.films?.map((film) => (
-                <li>
-                  <VideoRow id={film.id} title={`${item.title}: ${film.title}`} label={film.title} media={film.media} />
-                </li>
-              ))}
-            </ul>
+            <div class="vcard__playlist">
+              <ul class="vcard__films">
+                {item.films?.map((film) => (
+                  <li>
+                    <VideoRow id={film.id} title={`${item.title}: ${film.title}`} label={film.title} media={film.media} />
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div class="vcard__info">
               <p class="vcard__num mono">0{singles.length + 1}</p>
               <h3 class="vcard__title">{item.title}</h3>
@@ -103,7 +105,7 @@ for (const item of items) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
-    align-items: end;
+    align-items: last baseline;
   }
 
   .videos__intro {
@@ -128,21 +130,41 @@ for (const item of items) {
 
   /* Four single cards and the series card fill one row of five; at tablet
      widths three columns hold the four singles and the series card, which
-     takes two. Each card is a container, so the series playlist can match the
-     height of a poster, whatever number of columns the card spans. */
+     takes two. The playlist's box is a container, so the playlist can match
+     the height of a poster, whatever number of columns the card spans. */
   .vgrid {
     --col-gap: clamp(16px, 2vw, 28px);
+    --row-gap: clamp(28px, 3vw, 40px);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(28px, 3vw, 40px) var(--col-gap);
+    column-gap: var(--col-gap);
     margin-top: 48px;
+    /* The space between rows of cards is each card's own padding (see
+       .vcard), so the last row's is taken back here. */
+    margin-bottom: calc(var(--row-gap) * -1);
   }
 
   .vcard--series {
     --span: 1;
   }
 
+  /* Each card spans five rows of the grid (poster, number, title, line,
+     credit) and shares them with the other cards in its row, so the titles,
+     the lines and the credit rules sit level across the row however many
+     lines each one wraps to. */
+  /* The grid has no row gap of its own, since a gap would also open up
+     between the rows inside each card; the padding spaces the rows of cards
+     instead. (A size container cannot share its parent's rows, so the
+     container is the playlist box below, not the card.) */
   .vcard {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-bottom: var(--row-gap);
+  }
+
+  .vcard__playlist {
     container-type: inline-size;
   }
 
@@ -159,10 +181,11 @@ for (const item of items) {
   }
 
   .vcard__info {
-    padding-top: 18px;
+    display: contents;
   }
 
   .vcard__num {
+    padding-top: 18px;
     font-size: 12px;
     letter-spacing: 0.1em;
     color: var(--accent);

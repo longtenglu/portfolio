@@ -508,25 +508,33 @@ describe("page details", () => {
     }
   });
 
-  test("the process source lines sit level on one line per row", async () => {
-    for (const { width, height, perRow } of [{ width: 1440, height: 900, perRow: 6 }, { width: 390, height: 844, perRow: 2 }]) {
+  test("the process captions and source lines sit level in each row", async () => {
+    for (const { width, height, perRow } of [
+      { width: 1440, height: 900, perRow: 6 },
+      { width: 1024, height: 768, perRow: 3 },
+      { width: 390, height: 844, perRow: 2 },
+    ]) {
       const { context, page } = await openHome({ width, height });
       try {
         await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; transform: none !important; }" });
-        const lines = await page.evaluate(() =>
-          [...document.querySelectorAll(".step__from")].map((el) => {
-            const r = el.getBoundingClientRect();
-            return { bottom: Math.round(r.bottom + window.scrollY), height: Math.round(r.height) };
+        const steps = await page.evaluate(() =>
+          [...document.querySelectorAll(".step")].map((el) => {
+            const top = (/** @type {string} */ sel) => Math.round(/** @type {HTMLElement} */ (el.querySelector(sel)).getBoundingClientRect().top + window.scrollY);
+            const from = /** @type {HTMLElement} */ (el.querySelector(".step__from")).getBoundingClientRect();
+            return { caption: top(".step__caption"), bottom: Math.round(from.bottom + window.scrollY) };
           }),
         );
-        assert.equal(lines.length, 6);
-        // Each step in a row ends on the same line, however long its caption is.
-        for (let i = 0; i < lines.length; i += perRow) {
-          const row = lines.slice(i, i + perRow);
-          assert.ok(
-            row.every((l) => Math.abs(l.bottom - row[0].bottom) <= 1),
-            `at ${width}px a row's source lines end at ${row.map((l) => l.bottom)}`,
-          );
+        assert.equal(steps.length, 6);
+        // Each step in a row starts its caption and ends its source line on the
+        // same lines, however long its title or caption is.
+        for (let i = 0; i < steps.length; i += perRow) {
+          const row = steps.slice(i, i + perRow);
+          for (const key of /** @type {const} */ (["caption", "bottom"])) {
+            assert.ok(
+              row.every((s) => Math.abs(s[key] - row[0][key]) <= 1),
+              `at ${width}px a row's ${key} lines are at ${row.map((s) => s[key])}`,
+            );
+          }
         }
       } finally {
         await context.close();
@@ -647,6 +655,31 @@ describe("the Selected videos grid", () => {
     for (const width of [1440, 1200, 1025]) {
       const { cards } = await measure(width);
       assert.equal(new Set(cards.map((c) => c.top)).size, 1, `at ${width}px the cards are on ${new Set(cards.map((c) => c.top)).size} rows`);
+    }
+  });
+
+  test("each row's numbers, titles, lines and credit rules sit level", async () => {
+    for (const width of [1440, 1024, 820]) {
+      const { context, page } = await openHome({ width, height: 900 });
+      try {
+        await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; transform: none !important; }" });
+        const cards = await page.evaluate(() =>
+          [...document.querySelectorAll(".vgrid > .vcard")].map((el) => {
+            const top = (/** @type {string} */ sel) => Math.round(/** @type {HTMLElement} */ (el.querySelector(sel)).getBoundingClientRect().top + window.scrollY);
+            return { row: /** @type {HTMLElement} */ (el).offsetTop, num: top(".vcard__num"), title: top(".vcard__title"), line: top(".vcard__line"), credit: top(".vcard__credit") };
+          }),
+        );
+        for (const row of Map.groupBy(cards, (c) => c.row).values()) {
+          for (const key of /** @type {const} */ (["num", "title", "line", "credit"])) {
+            assert.ok(
+              row.every((c) => Math.abs(c[key] - row[0][key]) <= 1),
+              `at ${width}px a row's ${key}s start at ${row.map((c) => c[key])}`,
+            );
+          }
+        }
+      } finally {
+        await context.close();
+      }
     }
   });
 
@@ -989,9 +1022,36 @@ describe("the hero layout", () => {
     });
   }
 
+  /**
+   * Where the hero's words, reel and caption sit, in CSS pixels from the top
+   * of the hero. `words` is the bottom of the lowest line of copy that still
+   * shows.
+   * @param {import("playwright-core").Page} page
+   */
+  function heroBoxes(page) {
+    return page.evaluate(() => {
+      const heroEl = /** @type {HTMLElement} */ (document.querySelector("[data-hero]"));
+      const hero = heroEl.getBoundingClientRect();
+      const rect = (/** @type {string} */ sel) => /** @type {HTMLElement} */ (document.querySelector(sel)).getBoundingClientRect();
+      const shown = [".hero__name", ".hero__claim", ".hero__sub"].filter(
+        (sel) => Number(getComputedStyle(/** @type {HTMLElement} */ (document.querySelector(sel))).opacity) > 0.05,
+      );
+      return {
+        hero: hero.height,
+        viewport: window.innerHeight,
+        heroTop: hero.top,
+        shown,
+        words: Math.max(...shown.map((sel) => rect(sel).bottom - hero.top)),
+        reel: { top: rect("[data-reel]").top - hero.top, bottom: rect("[data-reel]").bottom - hero.top },
+        caption: rect("[data-reel-caption]").bottom - hero.top,
+      };
+    });
+  }
+
   for (const [width, height] of /** @type {const} */ ([
     [375, 667],
     [390, 844],
+    [320, 568],
   ])) {
     test(`at rest the hands sit between the copy and the Watch row at ${width}x${height}`, async () => {
       const { context, page } = await openHome({ width, height, touch: true });
@@ -1012,22 +1072,51 @@ describe("the hero layout", () => {
     });
   }
 
-  for (const [width, height, touch] of /** @type {const} */ ([
-    [375, 667, true],
-    [320, 568, true],
-    [1280, 720, false],
+  // Short phones have no room for the open reel under every line of copy, so
+  // the sub line steps back while it is open; the name and the claim stay.
+  for (const [width, height, kept] of /** @type {const} */ ([
+    [390, 844, 3],
+    [375, 667, 2],
+    [320, 568, 2],
   ])) {
-    test(`under reduced motion the open reel stays inside the hero at ${width}x${height}`, async () => {
+    test(`once the reel is open the hands clear the words that stay at ${width}x${height}`, async () => {
+      const { context, page } = await openHome({ width, height, touch: true });
+      try {
+        await page.waitForTimeout(2200);
+        await scrollIntroToEnd(page);
+        await page.waitForTimeout(400);
+        const hands = await drawnHands(page);
+        const box = await heroBoxes(page);
+        assert.equal(box.shown.length, kept, `the copy showing is ${box.shown.join(", ")}`);
+        assert.ok(hands.top >= box.words + 8, `the hands start at ${hands.top}, in words that end at ${box.words}`);
+        assert.ok(box.caption <= box.hero, `the caption ends at ${box.caption} in a hero ${box.hero}px tall`);
+      } finally {
+        await context.close();
+      }
+    });
+  }
+
+  // The still frame keeps every word, with the open reel and its caption under
+  // them. The hero grows to hold it, the reel stays on the first screen, and
+  // so does its caption on all but the shortest phones.
+  for (const [width, height, touch, captionOnScreen] of /** @type {const} */ ([
+    [390, 844, true, true],
+    [375, 667, true, true],
+    [320, 568, true, false],
+    [1280, 720, false, true],
+  ])) {
+    test(`under reduced motion the open reel stays inside the hero, clear of the words, at ${width}x${height}`, async () => {
       const { context, page } = await openHome({ reducedMotion: "reduce", width, height, touch });
       try {
         await page.waitForTimeout(300);
-        const box = await page.evaluate(() => {
-          const hero = /** @type {HTMLElement} */ (document.querySelector("[data-hero]")).getBoundingClientRect();
-          const reel = /** @type {HTMLElement} */ (document.querySelector("[data-reel]")).getBoundingClientRect();
-          return { top: reel.top - hero.top, bottom: reel.bottom - hero.top, hero: hero.height };
-        });
-        assert.ok(box.top >= 0, `the reel starts at ${box.top}`);
-        assert.ok(box.bottom <= box.hero + 0.5, `the reel ends at ${box.bottom} in a hero ${box.hero}px tall`);
+        const hands = await drawnHands(page);
+        const box = await heroBoxes(page);
+        assert.equal(box.shown.length, 3, "every line of copy shows");
+        assert.ok(box.reel.top >= box.words, `the reel starts at ${box.reel.top}, in words that end at ${box.words}`);
+        assert.ok(box.caption <= box.hero + 0.5, `the caption ends at ${box.caption} in a hero ${box.hero}px tall`);
+        assert.ok(box.heroTop + box.reel.bottom <= box.viewport, "the reel is on the first screen");
+        if (captionOnScreen) assert.ok(box.heroTop + box.caption <= box.viewport, "its caption is on the first screen");
+        if (width < 640) assert.ok(hands.top >= box.words + 8, `the hands start at ${hands.top}, in words that end at ${box.words}`);
       } finally {
         await context.close();
       }
