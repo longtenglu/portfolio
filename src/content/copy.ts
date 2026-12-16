@@ -27,7 +27,7 @@ export const nav = [
 
 export const hero = {
   claim: "I pick up new tools and put them to work.",
-  sub: "Programme Executive in Singapore. I make videos, run programmes and build AI workflows. Looking for marketing, communications or programme roles at tech companies.",
+  sub: "Programme Executive in Singapore. I make videos, run programmes and build AI workflows. Interested in teams that use technology and AI to run programmes, content and operations better.",
   scroll: "Scroll",
   // The film in the gap between the hands is one of the Selected videos: the
   // caption takes its title and credit from that entry.

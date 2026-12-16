@@ -727,9 +727,9 @@ describe("the words", () => {
     const { context, page } = await openHome();
     try {
       const sub = await page.locator(".hero__sub").innerText();
-      assert.match(sub, /Looking for marketing, communications or programme roles at tech companies\.$/);
+      assert.match(sub, /Interested in teams that use technology and AI to run programmes, content and operations better\.$/);
       const all = await page.evaluate(() => document.body.innerText);
-      assert.equal(all.split("Looking for marketing").length, 2);
+      assert.equal(all.split("Interested in teams that use technology").length, 2);
     } finally {
       await context.close();
     }
