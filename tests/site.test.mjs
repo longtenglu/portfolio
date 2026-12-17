@@ -1074,10 +1074,10 @@ describe("the hero layout", () => {
 
   // Short phones have no room for the open reel under every line of copy, so
   // the sub line steps back while it is open; the name and the claim stay.
-  for (const [width, height, kept] of /** @type {const} */ ([
-    [390, 844, 3],
-    [375, 667, 2],
-    [320, 568, 2],
+  for (const [width, height, subKept] of /** @type {const} */ ([
+    [390, 844, true],
+    [375, 667, false],
+    [320, 568, false],
   ])) {
     test(`once the reel is open the hands clear the words that stay at ${width}x${height}`, async () => {
       const { context, page } = await openHome({ width, height, touch: true });
@@ -1087,7 +1087,9 @@ describe("the hero layout", () => {
         await page.waitForTimeout(400);
         const hands = await drawnHands(page);
         const box = await heroBoxes(page);
-        assert.equal(box.shown.length, kept, `the copy showing is ${box.shown.join(", ")}`);
+        assert.ok(box.shown.includes(".hero__name"), `the name shows: ${box.shown.join(", ")}`);
+        assert.ok(box.shown.includes(".hero__claim"), `the claim shows: ${box.shown.join(", ")}`);
+        assert.equal(box.shown.includes(".hero__sub"), subKept, `the copy showing is ${box.shown.join(", ")}`);
         assert.ok(hands.top >= box.words + 8, `the hands start at ${hands.top}, in words that end at ${box.words}`);
         assert.ok(box.caption <= box.hero, `the caption ends at ${box.caption} in a hero ${box.hero}px tall`);
       } finally {

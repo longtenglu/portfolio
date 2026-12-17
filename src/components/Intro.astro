@@ -404,12 +404,10 @@ if (!film) throw new Error(`The hero reel film "${hero.reel.film}" is not in the
     }
 
     /* On a phone too short for the open reel under all of the copy, the hero
-       script marks what has to step back while it is open: the sub line, or
-       on the very shortest the claim too. The name always stays. It fades
-       within the first fifth of the opening, before the rising hands reach
-       it. */
-    .hero[data-yield] .hero__sub,
-    .hero[data-yield="claim"] .hero__claim {
+       script marks the sub line to step back while it is open. The name and
+       the claim always stay. It fades within the first fifth of the opening,
+       before the rising hands reach it. */
+    .hero[data-yield] .hero__sub {
       opacity: calc(1 - clamp(0, var(--open, 0) * 5, 1));
     }
 

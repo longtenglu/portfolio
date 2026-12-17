@@ -314,7 +314,6 @@ export function initHero(opts: Options) {
 
   const hero = canvas.parentElement;
   const copy = hero?.querySelector<HTMLElement>(".hero__copy") ?? null;
-  const name = hero?.querySelector<HTMLElement>(".hero__name") ?? null;
   const claim = hero?.querySelector<HTMLElement>(".hero__claim") ?? null;
   const meta = hero?.querySelector<HTMLElement>(".hero__meta") ?? null;
 
@@ -368,9 +367,8 @@ export function initHero(opts: Options) {
   // - at rest the hands fit between the copy and the Watch row, shrinking a
   //   little on short screens;
   // - as the reel opens the hands rise only as far as the words allow, and
-  //   when the open reel would not fit under all of them the sub line, then
-  //   the claim, steps back while it is open (the whole copy does on wider
-  //   screens);
+  //   when the open reel would not fit under all of them the sub line steps
+  //   back while it is open (the whole copy does on wider screens);
   // - the reduced-motion still frame shows every word with the reel open
   //   under them, and the hero grows to hold it, keeping the reel (and on all
   //   but the shortest phones its caption) on the first screen.
@@ -403,13 +401,11 @@ export function initHero(opts: Options) {
     layout.gapYRest = Math.max(top + e.rise, Math.min(layout.gapYRest, metaTop - CLEAR - e.drop));
 
     const lowest = height - 12 - below;
-    let yieldTo = "";
-    let kept = top;
-    if (kept + e.rise > lowest) [yieldTo, kept] = ["sub", bottomOf(claim) + CLEAR];
-    if (kept + e.rise > lowest) [yieldTo, kept] = ["claim", bottomOf(name) + CLEAR];
+    const yieldSub = top + e.rise > lowest;
+    const kept = yieldSub ? bottomOf(claim) + CLEAR : top;
     layout.gapYEnd = Math.max(kept + e.rise, Math.min(layout.gapYEnd, lowest));
     if (hero) {
-      if (yieldTo) hero.dataset.yield = yieldTo;
+      if (yieldSub) hero.dataset.yield = "sub";
       else delete hero.dataset.yield;
     }
   }
