@@ -45,7 +45,7 @@ import SectionLabel from "./SectionLabel.astro";
 
 <footer class="footer">
   <div class="container footer__inner mono">
-    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p class="footer__year">© {new Date().getFullYear()} {site.name}</p>
     <p class="footer__credit">{footer.credit}</p>
     <p class="footer__hint">
       <span class="footer__key">
@@ -129,15 +129,45 @@ import SectionLabel from "./SectionLabel.astro";
     border-top: 1px solid var(--line);
   }
 
+  /* One row where the three fit: the year, the credit in the middle, the
+     terminal on the right. Narrower, the year and the terminal keep the top
+     row and the credit takes the row under them, rather than the terminal
+     dropping onto a line of its own. */
   .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "year credit hint";
     align-items: center;
     gap: 12px 32px;
     padding-block: 28px;
     font-size: 12px;
     color: var(--dim);
+  }
+
+  .footer__year {
+    grid-area: year;
+  }
+
+  .footer__credit {
+    grid-area: credit;
+    justify-self: center;
+  }
+
+  .footer__hint {
+    grid-area: hint;
+  }
+
+  @media (max-width: 1099px) {
+    .footer__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "year hint"
+        "credit credit";
+    }
+
+    .footer__credit {
+      justify-self: start;
+    }
   }
 
   .footer__hint {
