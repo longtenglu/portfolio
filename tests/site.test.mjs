@@ -290,6 +290,43 @@ describe("navigation, legacy links and first-paint visibility", () => {
     }
   });
 
+  test("every legacy section link lands with its heading clear of the sticky header on desktop, tablet and phone", async () => {
+    const legacy = ["/#about", "/#what", "/#experience", "/#videos", "/#process", "/#builds"];
+    for (const width of [1440, 768, 390]) {
+      for (const link of legacy) {
+        const { context, page } = await openPage({ path: link, width, height: 900, touch: width < 600 });
+        try {
+          await page.waitForFunction(() => location.pathname !== "/" && Boolean(location.hash));
+          // Let the browser's own anchor scroll and any smooth scroll settle.
+          let last = -1;
+          for (let i = 0; i < 20; i += 1) {
+            const y = await page.evaluate(() => Math.round(window.scrollY));
+            if (y === last && i > 2) break;
+            last = y;
+            await page.waitForTimeout(150);
+          }
+          const clearance = await page.evaluate(() => {
+            const target = document.querySelector(location.hash);
+            const labelledBy = target?.getAttribute("aria-labelledby");
+            const heading = (labelledBy && document.getElementById(labelledBy)) || target?.querySelector("h1, h2");
+            const header = document.querySelector("[data-header]");
+            if (!heading || !header) return null;
+            return { heading: heading.getBoundingClientRect().top, header: header.getBoundingClientRect().bottom };
+          });
+          assert.ok(clearance, `${link} @${width}: found heading and header`);
+          // 1px of tolerance: most sections land flush with the header edge on
+          // tablets, and sub-pixel layout can put the line box a fraction above it.
+          assert.ok(
+            clearance.heading >= clearance.header - 1,
+            `${link} @${width}px: heading top ${clearance.heading}px is under the sticky header (bottom ${clearance.header}px)`,
+          );
+        } finally {
+          await context.close();
+        }
+      }
+    }
+  });
+
   test("a legacy section link opened while already on Home still redirects", async () => {
     const { context, page } = await openPage({ path: "/" });
     try {

@@ -83,7 +83,13 @@ const items = videos.items.map((item) => ({
 
 <style>
   .videos {
-    padding-top: clamp(32px, 4vw, 52px);
+    --videos-pad-top: clamp(32px, 4vw, 52px);
+    padding-top: var(--videos-pad-top);
+    /* This section sits right under the page hero, so it trims its top
+       padding. Add the trimmed amount back to the scroll margin so a jump to
+       #videos lands the heading below the sticky header, like every other
+       section does. */
+    scroll-margin-top: calc(24px + var(--section-space) - var(--videos-pad-top));
   }
 
   .videos__head {
