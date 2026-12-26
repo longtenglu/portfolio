@@ -11,30 +11,6 @@ export function initHeader() {
   sync();
 }
 
-const LEGACY_HASH_ROUTES: Record<string, string> = {
-  "#about": "/programmes#about",
-  "#what": "/programmes#what",
-  "#experience": "/programmes#experience",
-  "#videos": "/video#videos",
-  "#process": "/video#process",
-  "#builds": "/ai-projects#builds",
-  "#toolbox": "/ai-projects#builds",
-  "#learning": "/ai-projects#builds",
-  "#proof": "#recommendation",
-};
-
-// Keep old single-page section links working from the home page.
-export function initLegacyHashRedirect() {
-  const check = () => {
-    const path = location.pathname.replace(/\/$/, "") || "/";
-    if (path !== "/") return;
-    const dest = LEGACY_HASH_ROUTES[location.hash];
-    if (dest) location.replace(dest);
-  };
-  window.addEventListener("hashchange", check);
-  check();
-}
-
 export function initMenu() {
   const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
   const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");

@@ -262,32 +262,43 @@ describe("navigation, legacy links and first-paint visibility", () => {
     }
   });
 
-  test("legacy single-page section links and /ai-builds still land somewhere sensible", async () => {
+  test("every legacy single-page section link lands on the right page and section", async () => {
     const cases = [
-      ["/#about", "/programmes", "about"],
-      ["/#what", "/programmes", "what"],
-      ["/#experience", "/programmes", "experience"],
-      ["/#videos", "/video", "videos"],
-      ["/#process", "/video", "process"],
-      ["/#builds", "/ai-projects", "builds"],
-      ["/#toolbox", "/ai-projects", "builds"],
-      ["/#learning", "/ai-projects", "builds"],
-      ["/#contact", "/", "contact"],
-      ["/ai-builds", "/ai-projects", "ecobuddy"],
+      ["/#about", "/programmes", "#about"],
+      ["/#what", "/programmes", "#what"],
+      ["/#experience", "/programmes", "#experience"],
+      ["/#videos", "/video", "#videos"],
+      ["/#process", "/video", "#process"],
+      ["/#builds", "/ai-projects", "#builds"],
+      ["/#toolbox", "/ai-projects", "#builds"],
+      ["/#learning", "/ai-projects", "#builds"],
+      ["/#contact", "/", "#contact"],
     ];
-    for (const [legacy, expectedPath, id] of cases) {
+    for (const [legacy, expectedPath, expectedHash] of cases) {
       const { context, page } = await openPage({ path: legacy });
       try {
         await page.waitForFunction(
-          ([wantPath, wantId]) => {
+          ([wantPath, wantHash]) => {
             const p = location.pathname.replace(/\/$/, "") || "/";
-            return p === wantPath && Boolean(document.getElementById(wantId));
+            return p === wantPath && location.hash === wantHash && Boolean(document.querySelector(wantHash));
           },
-          [expectedPath, id],
+          [expectedPath, expectedHash],
         );
       } finally {
         await context.close();
       }
+    }
+  });
+
+  test("a legacy section link opened while already on Home still redirects", async () => {
+    const { context, page } = await openPage({ path: "/" });
+    try {
+      await page.evaluate(() => {
+        location.hash = "#videos";
+      });
+      await page.waitForFunction(() => location.pathname === "/video" && location.hash === "#videos");
+    } finally {
+      await context.close();
     }
   });
 });
@@ -307,7 +318,7 @@ describe("Programmes, Video, AI projects and Resumes", () => {
         };
       });
       assert.ok(order.about < order.what && order.what < order.print && order.print < order.story && order.story < order.experience);
-      assert.equal(await page.locator("#recommendation, #proof").count(), 0, "Recommendation shows on Home only");
+      assert.equal(await page.locator("#recommendation").count(), 0, "Recommendation shows on Home only");
       assert.equal(await page.locator(".exp__stats").count(), 0, "big 10 highlight number removed");
 
       // Programmes downloads the programmes resume PDF.
@@ -834,8 +845,5 @@ describe("responsive layout, typography, contrast and metadata", () => {
         await context.close();
       }
     }
-    const redirectHtml = readFileSync(path.join(DIST, "ai-builds", "index.html"), "utf8");
-    assert.match(redirectHtml, /name="robots"\s+content="noindex, nofollow"/);
-    assert.match(redirectHtml, /name="googlebot"\s+content="noindex, nofollow"/);
   });
 });

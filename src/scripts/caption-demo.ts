@@ -1,5 +1,5 @@
 // Real browser-side caption grouping, two-line balancing, timeline placement,
-// word-by-word reveal and SRT / HyperFrames HTML generator for /ai-builds#demo.
+// word-by-word reveal and SRT / HyperFrames HTML generator for /ai-projects#demo.
 
 export type TimedWord = { word: string; start: number; end: number };
 export type SampleClip = { id: string; label: string; note: string; words: TimedWord[] };

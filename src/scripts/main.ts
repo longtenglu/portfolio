@@ -7,7 +7,6 @@ import {
   initCopy,
   initCursor,
   initHeader,
-  initLegacyHashRedirect,
   initMenu,
   initResumeSwitcher,
   initReveals,
@@ -17,7 +16,6 @@ import { initVideos } from "./videos";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-initLegacyHashRedirect();
 initScroll(reducedMotion);
 initHeader();
 initMenu();

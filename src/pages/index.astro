@@ -9,7 +9,17 @@ import TimelineDoors from "../components/TimelineDoors.astro";
 import VideoModal from "../components/VideoModal.astro";
 import Base from "../layouts/Base.astro";
 
-const legacyRedirect = `(function(){var m={"#about":"/programmes#about","#what":"/programmes#what","#experience":"/programmes#experience","#videos":"/video#videos","#process":"/video#process","#builds":"/ai-projects#builds","#toolbox":"/ai-projects#builds","#learning":"/ai-projects#builds","#proof":"#recommendation"};var d=m[location.hash];if(d)location.replace(d);})();`;
+const legacyRoutes = {
+  "#about": "/programmes#about",
+  "#what": "/programmes#what",
+  "#experience": "/programmes#experience",
+  "#videos": "/video#videos",
+  "#process": "/video#process",
+  "#builds": "/ai-projects#builds",
+  "#toolbox": "/ai-projects#builds",
+  "#learning": "/ai-projects#builds",
+};
+const legacyRedirect = `(function(){var m=${JSON.stringify(legacyRoutes)};function go(){var d=m[location.hash];if(d)location.replace(d);}go();addEventListener("hashchange",go);})();`;
 ---
 
 <Base>

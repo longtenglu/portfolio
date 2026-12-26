@@ -18,7 +18,8 @@ The copy lives in `src/content/`:
 ## Local development
 
 Needs Node 22.23.4 or newer, ffmpeg for the media pipeline and its tests,
-and Chrome or Chromium for the share image, icons and browser tests.
+poppler (`pdftotext`) for the resume PDF tests, and Chrome or Chromium for the
+share image, icons and browser tests.
 
 ```sh
 npm install
