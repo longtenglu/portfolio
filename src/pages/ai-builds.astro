@@ -1,0 +1,42 @@
+---
+// Keeps old /ai-builds links working by redirecting to /ai-projects while
+// preserving hash fragments (mapping removed sections to #builds).
+import Header from "../components/Header.astro";
+import { site } from "../content/copy";
+import Base from "../layouts/Base.astro";
+
+const redirectScript = `(function(){var h=location.hash;if(h==="#toolbox"||h==="#learning")h="#builds";location.replace("/ai-projects"+h);})();`;
+---
+
+<Base title={`AI projects | ${site.name}`} description="This page moved to /ai-projects.">
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0;url=/ai-projects" />
+    <script is:inline set:html={redirectScript} />
+  </Fragment>
+  <Header current="ai-projects" />
+  <main class="moved container" id="main">
+    <h1 class="moved__title">Moved to AI projects</h1>
+    <p class="moved__text">This page now lives at <a class="link" href="/ai-projects">/ai-projects</a>.</p>
+  </main>
+</Base>
+
+<style>
+  .moved {
+    min-height: 70svh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .moved__title {
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .moved__text {
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,349 @@
+---
+// Case study block: covers the problem, the decisions, optional verified
+// result, what was learned, and an optional row of inspectable stills.
+// When collapsibleOnMobile is set (used on /video), phone visitors see the
+// summary first with a "Read more" button to expand the full story.
+import { Picture } from "astro:assets";
+import type { CaseStudy as CaseStudyItem } from "../content/copy";
+import { formatDuration, getVideo } from "../lib/media";
+
+interface Props {
+  study: CaseStudyItem;
+  collapsibleOnMobile?: boolean;
+}
+
+const { study, collapsibleOnMobile = false } = Astro.props;
+const video = study.videoId ? getVideo(study.videoId) : null;
+const bodyId = `${study.id}-body`;
+---
+
+<article
+  class:list={["case", collapsibleOnMobile && "case--collapsible"]}
+  id={study.id}
+  data-reveal
+  data-case-collapsible={collapsibleOnMobile ? "true" : undefined}
+  data-expanded={collapsibleOnMobile ? "false" : undefined}
+>
+  <header class="case__head">
+    <div class="case__head-main">
+      <p class="case__eyebrow">Case study {study.num}</p>
+      <h3 class="case__title">{study.title}</h3>
+      <p class="case__subtitle">{study.subtitle}</p>
+      <ul class="case__meta">
+        {study.meta.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+    <div class="case__head-actions">
+      {
+        video && study.videoId && (
+          <button class="btn btn--ghost case__watch" type="button" data-video-open={study.videoId}>
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+            </svg>
+            {study.watchLabel ?? "Watch film"} ({formatDuration(video.duration)})
+          </button>
+        )
+      }
+      {
+        collapsibleOnMobile && (
+          <button
+            class="btn btn--ghost case__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls={bodyId}
+            data-case-toggle
+          >
+            Read more
+          </button>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="case__body" id={bodyId} data-case-body>
+    <div class="case__block">
+      <h4 class="case__label">The problem</h4>
+      <p class="case__text">{study.problem}</p>
+    </div>
+
+    <div class="case__block">
+      <h4 class="case__label">The decisions</h4>
+      <ul class="case__list">
+        {study.decisions.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {
+      study.result && (
+        <div class="case__block">
+          <h4 class="case__label">The result</h4>
+          <p class="case__text">{study.result}</p>
+        </div>
+      )
+    }
+
+    <div class="case__block case__block--learned">
+      <h4 class="case__label">What was learned</h4>
+      <p class="case__text">{study.learned}</p>
+    </div>
+
+    {
+      study.stills && study.stills.length > 0 && (
+        <div class="case__stills">
+          <ul class="case__still-grid">
+            {study.stills.map((still, idx) => (
+              <li class="case__still-item">
+                <button
+                  class="case__still-btn"
+                  type="button"
+                  data-publicity-open={study.id}
+                  data-publicity-piece={String(idx)}
+                  aria-label={`Open image: ${still.caption}`}
+                >
+                  <span class="case__still-frame">
+                    <Picture
+                      src={still.image}
+                      alt={still.alt}
+                      formats={["avif", "webp"]}
+                      widths={[480, 800, 1200]}
+                      sizes="(max-width: 760px) 92vw, 30vw"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                </button>
+                <p class="case__still-cap">{still.caption}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .case {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    overflow: hidden;
+    scroll-margin-top: 96px;
+  }
+
+  .case + .case {
+    margin-top: 28px;
+  }
+
+  .case__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px 32px;
+    padding: clamp(22px, 3vw, 36px);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .case__head-main {
+    max-width: 66ch;
+  }
+
+  .case__head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .case__eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .case__title {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .case__subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .case__meta li {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-raised);
+  }
+
+  .case__watch {
+    flex: none;
+  }
+
+  .case__watch svg {
+    color: var(--accent);
+  }
+
+  .case__toggle {
+    display: none;
+  }
+
+  .case__body {
+    display: grid;
+    gap: 24px;
+    padding: clamp(22px, 3vw, 36px);
+  }
+
+  .case__block {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.28fr) minmax(0, 1fr);
+    gap: 12px 32px;
+    align-items: start;
+  }
+
+  .case__block + .case__block {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .case__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  .case__text {
+    color: var(--text);
+    max-width: 68ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .case__list {
+    display: grid;
+    gap: 10px;
+    max-width: 68ch;
+  }
+
+  .case__list li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--muted);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .case__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .case__stills {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .case__still-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .case__still-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .case__still-btn {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: box-shadow 0.25s;
+  }
+
+  .case__still-btn:hover,
+  .case__still-btn:focus-visible {
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 30px rgba(27, 63, 214, 0.14);
+  }
+
+  .case__still-frame {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  .case__still-frame :global(picture),
+  .case__still-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .case__still-btn:hover .case__still-frame :global(img) {
+    transform: scale(1.025);
+  }
+
+  .case__still-cap {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .case__block {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .case__still-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    :global(.js) .case--collapsible .case__toggle {
+      display: inline-flex;
+    }
+
+    :global(.js) .case--collapsible[data-expanded="false"] .case__head {
+      border-bottom: 0;
+    }
+
+    :global(.js) .case--collapsible[data-expanded="false"] .case__body {
+      display: none;
+    }
+  }
+</style>

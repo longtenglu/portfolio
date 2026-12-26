@@ -1,28 +1,31 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --bg: #0b0b0b;
-  --bg-raised: #121212;
-  --bg-hover: #171717;
-  --line: rgba(243, 241, 236, 0.12);
-  --line-strong: rgba(243, 241, 236, 0.24);
-  --text: #f3f1ec;
-  --muted: #a6a39d;
-  --dim: #8c8984;
-  --accent: #ffb000;
-  --accent-soft: rgba(255, 176, 0, 0.12);
-  --on-accent: #0b0b0b;
+  --bg: #faf6ed;
+  --bg-raised: #fffdf8;
+  --bg-hover: #f1ebdd;
+  --bg-deep: #f1ebdd;
+  --line: rgba(20, 19, 15, 0.12);
+  --line-strong: rgba(20, 19, 15, 0.26);
+  --text: #14130f;
+  --muted: #55514a;
+  --dim: #666158;
+  --accent: #1b3fd6;
+  --accent-hover: #1431ad;
+  --accent-soft: rgba(27, 63, 214, 0.09);
+  --on-accent: #faf6ed;
 
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --gutter: clamp(20px, 4.4vw, 64px);
   --max: 1312px;
-  --section-space: clamp(72px, 9vw, 128px);
-  --radius: 6px;
+  --section-space: clamp(48px, 6vw, 84px);
+  --radius: 16px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -154,23 +157,16 @@ html.is-locked {
   scroll-margin-top: 24px;
 }
 
-/* Section marker. It used to be a numbered mono eyebrow with a hairline rule,
-   which is the shape a generated page lands on. Now it is the section name set
-   as a small display heading in the same face, weight and tracking as the hero
-   subtitle, closed with the full stop the copy already speaks in, in amber.
-   No numbers, no rule, nothing that repeats above every section. */
+/* Section heading: Source Serif 4 in cobalt blue, sentence case, matching the
+   resume's typographic voice. */
 .slabel {
   display: flex;
   align-items: baseline;
-  font-family: var(--font-sans);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.016em;
-  color: var(--text);
-}
-
-.slabel__dot {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 
@@ -179,9 +175,10 @@ html.is-locked {
 }
 
 .lead {
-  font-size: clamp(24px, 2.6vw, 36px);
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.5vw, 34px);
   line-height: 1.3;
-  font-weight: 560;
+  font-weight: 500;
   letter-spacing: -0.015em;
   text-wrap: pretty;
 }
@@ -245,7 +242,7 @@ html.is-locked {
 }
 
 .btn:hover {
-  background: #ffc233;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -295,6 +292,6 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(5, 5, 5, 0.82);
+  background: rgba(20, 19, 15, 0.56);
   backdrop-filter: blur(6px);
 }

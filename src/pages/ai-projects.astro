@@ -1,0 +1,136 @@
+---
+import { getImage } from "astro:assets";
+import Builds from "../components/Builds.astro";
+import CaptionTimelineDemo from "../components/CaptionTimelineDemo.astro";
+import CaseStudy from "../components/CaseStudy.astro";
+import Contact from "../components/Contact.astro";
+import Cursor from "../components/Cursor.astro";
+import EcoBuddyCase from "../components/EcoBuddyCase.astro";
+import Header from "../components/Header.astro";
+import ImageLightbox, { type LightboxEntry } from "../components/ImageLightbox.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import TrackHero from "../components/TrackHero.astro";
+import TrackNext from "../components/TrackNext.astro";
+import VideoModal from "../components/VideoModal.astro";
+import { caseStudies, ecobuddy, site, tracks } from "../content/copy";
+import Base from "../layouts/Base.astro";
+
+const track = tracks.find((t) => t.id === "ai-projects")!;
+const aiCase = caseStudies.find((c) => c.id === "case-ai-editing")!;
+
+const realEcoStills = ecobuddy.stills.filter((s) => Boolean(s.image));
+const ecoLightboxEntries: LightboxEntry[] =
+  realEcoStills.length > 0
+    ? [
+        {
+          id: ecobuddy.id,
+          title: ecobuddy.title,
+          format: ecobuddy.eyebrow,
+          credit: ecobuddy.subtitle,
+          pieces: await Promise.all(
+            realEcoStills.map(async (still) => {
+              const img = still.image!;
+              const hi = await getImage({
+                src: img,
+                format: "webp",
+                width: Math.min(2000, img.width),
+                quality: 88,
+              });
+              return {
+                label: still.caption,
+                src: hi.src,
+                width: img.width,
+                height: img.height,
+                alt: still.alt,
+                wide: true,
+              };
+            }),
+          ),
+        },
+      ]
+    : [];
+---
+
+<Base
+  title={`AI projects | ${site.name}`}
+  description="EcoBuddy web app, live caption-timeline demo, AI editing case study and practical workflows by Longteng Lu."
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header current="ai-projects" />
+  <main id="main">
+    <TrackHero
+      label={track.label}
+      title={track.title}
+      lead={track.summary}
+      jumps={[
+        { label: "EcoBuddy", href: "#ecobuddy" },
+        { label: "Live demo", href: "#demo" },
+        { label: "AI editing case study", href: "#case-ai-editing" },
+        { label: "Workflows", href: "#builds" },
+      ]}
+    />
+    <EcoBuddyCase />
+    <CaptionTimelineDemo />
+
+    <section class="section cases" id="case-studies" aria-labelledby="ai-case-title">
+      <div class="container">
+        <div class="cases__head">
+          <SectionLabel id="ai-case-title" heading="Case study" />
+          <p class="cases__intro">
+            How the editing workflow fits together. The film and podcast case studies live on{" "}
+            <a class="cases__inline" href="/video#case-studies">Video</a>.
+          </p>
+        </div>
+        <div class="cases__list">
+          <CaseStudy study={aiCase} />
+        </div>
+      </div>
+    </section>
+
+    <Builds />
+    <TrackNext current="ai-projects" />
+    <Contact />
+  </main>
+  <VideoModal />
+  {ecoLightboxEntries.length > 0 && <ImageLightbox entries={ecoLightboxEntries} />}
+  <Cursor />
+</Base>
+
+<script>
+  import "../scripts/main.ts";
+</script>
+
+<style>
+  .cases__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: last baseline;
+  }
+
+  .cases__intro {
+    color: var(--muted);
+    max-width: 50ch;
+    justify-self: end;
+  }
+
+  .cases__inline {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cases__list {
+    margin-top: 36px;
+  }
+
+  @media (max-width: 820px) {
+    .cases__head {
+      grid-template-columns: 1fr;
+    }
+
+    .cases__intro {
+      justify-self: start;
+    }
+  }
+</style>

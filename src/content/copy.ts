@@ -1,16 +1,24 @@
-// The home page copy lives in this file, so it can be read and edited in one
-// place. The resume page adds its own lines in resume.ts and reuses the
-// experience and education below.
+// All site copy lives in src/content/ so it can be read and edited in one
+// place. The resume page adds its own lines in resume.ts, and vetted print
+// work lives in publicity.ts.
 //
-// House rules for this copy (from Voice Principles): no em dashes, no jargon,
-// no invented numbers, point first, and it should sound like something I'd say
-// out loud.
+// House rules for this copy: first person, plain, short, no em dashes, no
+// jargon, no invented numbers, point first.
+
+import type { ImageMetadata } from "astro";
+import ecobuddyMapSearch from "../assets/ecobuddy/01-map-search.jpg";
+import ecobuddyPlaceCard from "../assets/ecobuddy/02-place-card-directions.jpg";
+import ecobuddyPrototype from "../assets/ecobuddy/03-prototype-7e9985b.jpg";
+import podcastAudioInterface from "../assets/podcast/02-kit-audio-interface.jpg";
+import podcastEmptyRoom from "../assets/podcast/01-empty-room.jpg";
+import podcastTenthShoot from "../assets/podcast/03-tenth-shoot.jpg";
+import intlTaxCountdown from "../assets/publicity/intl-tax-countdown-poster.png";
 
 export const site = {
   name: "Longteng Lu",
-  title: "Longteng Lu: programmes, video and AI workflows",
+  title: "Longteng Lu: programmes, video and AI projects",
   description:
-    "Portfolio of Longteng Lu, a Programme Executive in Singapore who makes videos, runs programmes and builds AI workflows.",
+    "Portfolio of Longteng Lu, Programme Executive at Tax Academy in Singapore. I coordinate events from planning to delivery, make the posts, emails and videos that promote them, and build practical AI workflows.",
   location: "Based in Singapore",
   email: "prestonlult@gmail.com",
   github: "https://github.com/longtenglu",
@@ -18,72 +26,167 @@ export const site = {
   url: "https://longtenglu.vercel.app",
 };
 
-export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#videos" },
-  { label: "Builds", href: "#builds" },
-  { label: "Contact", href: "#contact" },
-];
-
-export const hero = {
-  claim: "I pick up new tools and put them to work.",
-  sub: "Programme Executive in Singapore. I make videos, run programmes and build AI workflows. Interested in teams that use technology and AI to run programmes, content and operations better.",
-  scroll: "Scroll",
-  // The film in the gap between the hands is one of the Selected videos: the
-  // caption takes its title and credit from that entry.
-  reel: {
-    film: "china-trip",
-    action: "Play the full film with sound",
-    watch: "Watch with sound",
-    // The visible trigger while the reel is still closed.
-    rest: "Watch the film",
-  },
+export type TrackDoor = {
+  id: "programmes" | "video" | "ai-projects";
+  label: string;
+  href: string;
+  title: string;
+  summary: string;
+  cta: string;
 };
 
-export const strip = "DESIGN × CODE • VIDEO × AI • BUILDING WITH AGENTS • 70 VIDEOS AND COUNTING";
+export const tracks: TrackDoor[] = [
+  {
+    id: "programmes",
+    label: "Programmes",
+    href: "/programmes",
+    title: "Programmes, events and communications",
+    summary:
+      "Events coordinated from planning to delivery, with the posts, emails and posters that promote them.",
+    cta: "Open Programmes",
+  },
+  {
+    id: "video",
+    label: "Video",
+    href: "/video",
+    title: "Selected films, case studies and craft",
+    summary:
+      "Films I made to promote programmes, record a study trip and share expert interviews.",
+    cta: "Open Video",
+  },
+  {
+    id: "ai-projects",
+    label: "AI projects",
+    href: "/ai-projects",
+    title: "An app, a live demo and the workflows behind my videos.",
+    summary:
+      "EcoBuddy, a live caption-timeline demo and the AI workflows behind my videos.",
+    cta: "Open AI projects",
+  },
+];
+
+export const doorsSection = {
+  heading: "Explore by area",
+  intro: "Three areas of work, each with its own page.",
+};
+
+export const hero = {
+  claim: "I run programmes, make the videos, and build tools for the repetitive parts.",
+  sub: "Programme Executive at Tax Academy in Singapore. I coordinate events from planning to delivery, and make the posts, emails and videos that promote them.",
+  primaryCta: { label: "Selected work", href: "#selected-work" },
+  secondaryCta: { label: "Resume", href: "/resume" },
+  portraitAlt: "Portrait of Longteng Lu in a black t-shirt",
+};
+
+export const featured = {
+  heading: "Selected work",
+  intro: "A film, a campaign poster and an app, each with the full story behind it.",
+  videoId: "claude-for-tax-professionals",
+  posterCard: {
+    image: intlTaxCountdown,
+    title: "International Tax Law and Policy",
+    line: "Countdown poster and LinkedIn carousel for a three-day Tax Academy course. The carousel drew 66 reactions and 10 reposts.",
+    credit: "Publicity, poster and LinkedIn carousel",
+    href: "/programmes#intl-tax-story",
+    cta: "Read the story",
+    format: "4:5 poster",
+    alt: "Warm cream and claret 4:5 poster reading 'One month to go' for International Tax Law and Policy, showing 6 modules, 3 days, 2 trainers, fee and QR code.",
+  },
+  ecoCard: {
+    image: ecobuddyMapSearch,
+    title: "EcoBuddy",
+    line: "A recycling app for children in Singapore, built in one day at an OpenAI community hackathon with a map of 13,716 drop-off points.",
+    credit: "First prototype, recycling map and video",
+    href: "/ai-projects#ecobuddy",
+    cta: "See the project",
+    format: "Web app",
+    alt: "EcoBuddy Singapore recycling map with Batteries typed in the search box, showing 630 e-waste drop-off clusters across Singapore.",
+  },
+  moreLinks: [
+    { label: "All videos", href: "/video" },
+    { label: "All AI projects", href: "/ai-projects" },
+  ],
+};
+
+export const recommendation = {
+  heading: "Recommendation",
+  text: "Written recommendation from the CEO of Intellect (18 August 2025), following 15 months as Clinic Associate. Full letter available on request.",
+  links: [
+    { label: "Full experience", href: "/programmes#experience" },
+    { label: "View resumes", href: "/resume" },
+  ],
+};
 
 export const about = {
   heading: "About",
   lead:
-    "I'm Longteng. In my current role I run programmes and events, make the videos that promote them, and build AI tools that take the repetitive parts off my plate.",
+    "I'm Longteng. As a Programme Executive at Tax Academy, I plan, coordinate and help deliver tax programmes and events, and make the posts, emails and videos that promote them.",
   body: [
-    "I studied psychology, and it still shapes how I write and edit: who is watching, and what makes them care enough to stay.",
-    "Most of what I can do, I learned by trying a new tool on a real deadline. Right now that tool is backend development. I'm working through Boot.dev and heading towards applied AI work.",
+    "I studied psychology at SUSS, and it still shapes how I write, coordinate and edit: who is in the room or watching on a phone, and what makes them care enough to stay.",
+    "Most of what I know, I learned by picking up a tool on a real deadline. Before my current role I spent 15 months handling front-line client intake at Intellect, 10 months as a Research Assistant at SUSS, and 5 months running my own Shopify store with Meta Ads.",
   ],
-  resumeView: "View resume",
-  resumeDownload: "Download resume (PDF)",
-  headshotAlt: "Black and white portrait of Longteng Lu in a dark t-shirt",
+  resumeView: "View both resumes",
+  resumeDownload: "Download programmes resume (PDF)",
+  headshotAlt: "Portrait of Longteng Lu in a black t-shirt",
 };
 
 export const whatIDo = {
-  heading: "What I do",
+  heading: "What I handle",
   rows: [
     {
       title: "Programmes and events",
-      text: "I plan and coordinate tax programmes and events, from the first email to the day itself.",
-    },
-    {
-      title: "Video and motion",
-      text: "I shoot, direct and edit short-form and horizontal video, with motion graphics I build in code.",
+      text: "I plan, coordinate and help deliver tax programmes and events from preparation through delivery, keeping stakeholders, schedules and details on track.",
     },
     {
       title: "Campaigns and copy",
-      text: "LinkedIn posts, email campaigns and ad copy, written for the person on the other end. I've also run Meta Ads for my own store.",
+      text: "LinkedIn posts, email campaigns (EDMs), Canva graphics and direct-response copy, written for the person on the other end. I have also run Meta Ads for my own Shopify store.",
+    },
+    {
+      title: "Video and motion",
+      text: "I shoot, direct and edit short-form and horizontal video in CapCut, with motion graphics and titles rendered from code in HyperFrames.",
     },
     {
       title: "AI workflows",
-      text: "I build AI workflows that cut manual steps out of my work: captions, video review, research and handover files.",
+      text: "I build practical AI workflows that speed up manual production steps: speech-to-text captions, frame-and-transcript video review, source-checked research and an HTML-to-PowerPoint converter.",
     },
   ],
 };
 
-// A stat with a prefix is approximate ("about 10"); one without is a counted floor.
-export type Stat = { value: string; label: string; prefix?: string };
+export const intlTaxStory = {
+  id: "intl-tax-story",
+  heading: "Programme publicity story",
+  title: "International Tax Law and Policy",
+  subtitle: "Publicity for a three-day course at Tax Academy, from LinkedIn carousel to countdown poster.",
+  meta: ["20 to 22 July 2026", "6 modules, 2 trainers", "66 reactions, 10 reposts"],
+  carouselHref:
+    "https://www.linkedin.com/posts/international-tax-law-and-policy-20-to-ugcPost-7468934375750057985-RbCB/",
+  carouselLabel: "View LinkedIn carousel",
+  posterId: "intl-tax-countdown",
+  posterLabel: "Open countdown poster",
+  blocks: [
+    {
+      label: "The programme",
+      text: "A three-day, in-person course at Tax Academy, 20 to 22 July 2026, with six modules and two trainers, for tax professionals, policymakers, academics and advanced students.",
+    },
+    {
+      label: "My part",
+      text: "A colleague was in charge of the programme. I looked after its publicity, not the event days: the LinkedIn carousel, the countdown poster and the captions, and worked in the programme team's changes before the carousel went out.",
+    },
+    {
+      label: "What I made",
+      text: "A LinkedIn carousel introducing the programme, its modules and its trainers, posted on 8 June 2026; and a one-page \"One month to go\" poster with the dates, trainers, fee and QR code.",
+    },
+    {
+      label: "What happened",
+      text: "The programme ran on those dates. The carousel drew 66 reactions and 10 reposts on LinkedIn.",
+    },
+  ],
+};
+
 export type Role = {
   role: string;
   org: string;
   dates: string;
-  stats?: Stat[];
   points: string[];
 };
 
@@ -93,27 +196,25 @@ export const experience: { heading: string; intro: string; roles: Role[] } = {
   roles: [
     {
       role: "Programme Executive",
-      org: "",
+      org: "Tax Academy",
       dates: "Mar 2026 - Present",
-      stats: [
-        { value: "10", prefix: "about", label: "programmes and events I've helped run or managed" },
-        { value: "70", prefix: "about", label: "videos made since I joined" },
-        { value: "100,000+", label: "impressions across our channels" },
-      ],
       points: [
-        "Plan and coordinate tax programmes and events from preparation through delivery.",
-        "Produce programme marketing across LinkedIn, email campaigns, short-form and horizontal video.",
-        "Directed and edited a three-film mascot travel series, using conference photos and motion graphics built in code.",
-        "Built tools that remove manual production steps: motion graphics rendered from code, speech-to-text captions, and a converter that turns HTML designs into editable PowerPoint.",
+        "Plan, coordinate and help deliver tax programmes and events, 10 so far.",
+        "Manage stakeholders, schedules and delivery details for each programme.",
+        "Market each programme across LinkedIn, email campaigns (EDMs), Canva graphics and short-form and horizontal video.",
+        "Helped with admin and filming at Tax Academy's 20th anniversary event (about 160 people) and edited the recap.",
+        "Set up Tax Academy's podcast room (camera, lighting and seating) and filmed 10 interviews, with 8 edited and finished so far.",
+        "Reduced a typical video edit from about three days to one, using AI-assisted captions, motion graphics and review.",
+        "Directed and edited a three-film mascot travel series from conference photos and motion graphics.",
       ],
     },
     {
       role: "Independent e-commerce and marketing project",
-      org: "Personal project",
+      org: "Own Shopify store",
       dates: "Dec 2025 - Apr 2026",
       points: [
-        "Launched a Shopify store with Meta Pixel tracking.",
-        "Ran Meta Ads with CBO and ABO budget strategies and reviewed CPM and CTR.",
+        "Launched and ran a Shopify store end to end with Meta Pixel event tracking.",
+        "Planned and managed Meta Ads with CBO and ABO budget strategies, using CPM and CTR to guide creative and spend.",
         "Wrote direct-response copy informed by consumer psychology.",
       ],
     },
@@ -122,15 +223,17 @@ export const experience: { heading: string; intro: string; roles: Role[] } = {
       org: "Intellect",
       dates: "Jun 2024 - Sep 2025",
       points: [
-        "Managed client enquiries and intake, worked out what each client needed and matched them with a suitable therapist.",
+        "Handled client enquiries and intake for 15 months, matching over 500 people with suitable therapists.",
+        "Recommended in writing by the CEO (August 2025).",
       ],
     },
     {
       role: "Research Assistant",
-      org: "Singapore University of Social Sciences",
+      org: "Singapore University of Social Sciences (SUSS)",
       dates: "Oct 2023 - Jul 2024",
       points: [
-        "Supported neuroimaging data collection, preprocessing and scientific writing, and recruited research participants.",
+        "Recruited and coordinated research participants for university studies.",
+        "Supported neuroimaging data collection, preprocessing and scientific writing.",
       ],
     },
   ],
@@ -141,7 +244,7 @@ export const education = {
   items: [
     {
       title: "Bachelor of Science in Psychology",
-      org: "Singapore University of Social Sciences",
+      org: "Singapore University of Social Sciences (SUSS)",
       dates: "2022 - 2025",
       note: "Coursework includes AI and Marketing, and Psychology of Consumer Behaviour.",
     },
@@ -151,8 +254,6 @@ export const education = {
       dates: "2017 - 2020",
     },
   ],
-  certifications:
-    "Google certifications, earned 2025: Digital Marketing and E-commerce Specialization; Google Ads Search, Display, AI-Powered Performance and Shopping; Google Analytics.",
 };
 
 export type Film = { id: string; title: string };
@@ -162,22 +263,25 @@ export type VideoCopy = {
   line: string;
   /** One short line of what I did on the film, in plain words. */
   credit: string;
+  /** Optional anchor or path to a case study for this film. */
+  caseStudyHref?: string;
   films?: Film[];
 };
 
 export const videos = {
   heading: "Selected videos",
-  intro: "Most of my day-job output is video. These are the ones I'd show first.",
+  intro: "Films I made to promote programmes, record a study trip and share expert interviews.",
   hint: "Hover for a preview, click to watch with sound.",
   hintTouch: "Tap any film to watch it with sound.",
   play: "Play",
   close: "Close",
   items: [
     {
-      id: "china-trip",
-      title: "China trip recap",
-      line: "Five cities in fifteen days on a research and exchange study, assembled in code as an editorial recap.",
-      credit: "Story, information design and a code-built edit",
+      id: "claude-for-tax-professionals",
+      title: "Claude for Tax Professionals",
+      line: "A hands-on AI workshop recap for tax professionals building skills in Claude, cut vertical with motion graphics and live demos.",
+      credit: "Edit and motion graphics built in HyperFrames",
+      caseStudyHref: "/video#case-claude-workshop",
     },
     {
       id: "tax-is-networking",
@@ -186,16 +290,11 @@ export const videos = {
       credit: "Concept and edit, with motion graphics built in HyperFrames",
     },
     {
-      id: "claude-for-tax-professionals",
-      title: "Claude for Tax Professionals",
-      line: "A hands-on AI workshop recap for tax professionals building skills in Claude, cut vertical with motion graphics and live demos.",
-      credit: "Edit and motion graphics built in HyperFrames",
-    },
-    {
-      id: "iivt-few-words",
-      title: "IIVT, in a few words",
-      line: "Four speakers answer one question, cut vertical with branded captions and lower thirds.",
-      credit: "Picked the answers, cut and captioned in CapCut",
+      id: "podcast-economic-substance",
+      title: "Tax Academy podcast",
+      line: "A short clip from one of ten interviews filmed in a small office.",
+      credit: "Filmed and edited by me. Hosted by a colleague. Sound cleaned by an outside engineer.",
+      caseStudyHref: "/video#case-podcast-room",
     },
     {
       id: "bear-series",
@@ -208,8 +307,134 @@ export const videos = {
         { id: "bear-munich", title: "Bear to Munich" },
       ],
     },
+    {
+      id: "china-trip",
+      title: "China trip recap",
+      line: "Five cities in fifteen days on a research and exchange study, assembled in code as an editorial recap.",
+      credit: "Story, information design and a code-built edit",
+      caseStudyHref: "/video#case-china-trip",
+    },
   ] satisfies VideoCopy[] as VideoCopy[],
 };
+
+export type CaseStudyStill = {
+  image: ImageMetadata;
+  caption: string;
+  alt: string;
+};
+
+export type CaseStudy = {
+  id: string;
+  num: string;
+  track: "video" | "ai-projects";
+  title: string;
+  subtitle: string;
+  meta: string[];
+  videoId?: string;
+  watchLabel?: string;
+  problem: string;
+  decisions: string[];
+  result?: string;
+  learned: string;
+  stills?: CaseStudyStill[];
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "case-claude-workshop",
+    num: "01",
+    track: "video",
+    title: "Claude for Tax Professionals",
+    subtitle: "From 58 handheld clips and 14 minutes of footage to a beat-synced vertical recap across nine versions.",
+    meta: ["58 clips reviewed", "9 iterations", "HyperFrames + Whisper"],
+    videoId: "claude-for-tax-professionals",
+    problem:
+      "An evening hands-on AI workshop run by Tax Academy in collaboration with ICAEW produced 58 handheld clips (14.2 minutes, 2.2 GB). The recap needed to capture the room's energy, show what the trainer actually taught about AI agents, and read cleanly on a phone.",
+    decisions: [
+      "Reviewed and labelled all 58 clips before cutting, filing 52 usable takes and dropping 6 duplicates or unusable pans.",
+      "Transcribed every clip with Whisper and replaced a scripted slide-quote card with the trainer's actual spoken lines, timed word by word so nothing put words in his mouth.",
+      "Generated the HyperFrames timeline from a script locked to a 105 BPM music grid, pairing warm light bands, directional pushes and a camera-flash freeze on the posed group photo.",
+      "Refined the cut across nine versions: reordering speaker introductions, moving the date plate clear of faces, dropping an extra buffet shot, and removing a music loop caught by chord analysis.",
+    ],
+    learned:
+      "Real spoken lines carry more weight than polished slide text, even when the phrasing is informal. Inspecting frames at real phone width (390 px) catches face overlaps and tiny text that look fine on a desktop monitor. Keeping the timeline in code let nine rounds of notes land without breaking audio sync.",
+  },
+  {
+    id: "case-podcast-room",
+    num: "02",
+    track: "video",
+    title: "Setting up a podcast room",
+    subtitle: "Ten interviews filmed in a small office, eight finished so far.",
+    meta: ["10 filmed, 8 finished", "125 minutes finished"],
+    videoId: "podcast-economic-substance",
+    watchLabel: "Watch clip",
+    problem:
+      "Tax Academy wanted to film interviews in a small white office with a table, two chairs and two microphones. A colleague hosted. I set up the camera, lighting and seating, then filmed and edited the episodes. The first one came out dark, and my crop cut off the sign on the wall.",
+    decisions: [
+      "Second shoot: a brighter picture, the whole sign in frame, and a plant.",
+      "Third shoot: a second camera for closer shots.",
+      "Fourth shoot: 4K, a warm lamp on the table, and a separate channel for each microphone, which an audio specialist had advised.",
+      "Latest episode: an outside engineer cleaned the sound.",
+    ],
+    learned: "Film one, watch it back, and fix the clearest problem before the next.",
+    stills: [
+      {
+        image: podcastEmptyRoom,
+        caption: "The empty room, September.",
+        alt: "Empty white office in September, with an oval table, two mesh chairs, boom arms and an audio interface.",
+      },
+      {
+        image: podcastAudioInterface,
+        caption: "Two microphones, one channel each.",
+        alt: "Red audio interface on the table with two microphone cables plugged into separate input channels.",
+      },
+      {
+        image: podcastTenthShoot,
+        caption: "The tenth shoot.",
+        alt: "Guest speaking at the microphone in the lit podcast room on the tenth shoot, with a warm table lamp glowing on the table.",
+      },
+    ],
+  },
+  {
+    id: "case-china-trip",
+    num: "03",
+    track: "video",
+    title: "China trip recap",
+    subtitle: "Five cities in fifteen days, edited as a 77-second vertical film built in code.",
+    meta: ["9:16 vertical", "1:17 runtime", "Code-built edit"],
+    videoId: "china-trip",
+    problem:
+      "A fifteen-day research and exchange study across five cities produces a pile of clips and travel photos that easily turns into an unfocused slideshow. The recap needed to stay short, keep the five-city route clear, and read cleanly on a phone.",
+    decisions: [
+      "Started with a timed beat sheet listing every beat, its duration, its visual material and its opening on-screen line before touching the edit.",
+      "Built the route map, city titles and location cards in code instead of keyframing them by hand, so type, pacing and layout stayed consistent across all five stops.",
+      "Structured the cut as an editorial recap running 77 seconds in 9:16 framing, opening with the flight and route map so viewers know where they are from the first seconds.",
+    ],
+    learned:
+      "Writing the beat sheet first keeps a multi-stop recap from dragging. Building maps and title cards in code takes more setup than a template, but any timing or wording change takes seconds instead of redoing keyframes across five cities.",
+  },
+  {
+    id: "case-ai-editing",
+    num: "01",
+    track: "ai-projects",
+    title: "The AI editing workflow",
+    subtitle: "Automating captions, motion graphics and frame checks while keeping story and pacing human.",
+    meta: ["Whisper", "HyperFrames", "Frame + transcript review", "CapCut"],
+    problem:
+      "Making event and programme videos regularly meant repeating the same slow steps on every cut: transcribing speech, timing captions by hand, keyframing recurring titles and lower thirds, and catching small framing or text slips before export.",
+    decisions: [
+      "Broke production into six modular steps rather than looking for one all-in-one tool: beat sheet, footage, motion in code, captions, AI review and final edit.",
+      "Used Whisper to extract word-level timestamps so captions land with the speaker's voice and plates stay fixed in size without reflowing mid-sentence.",
+      "Moved recurring titles, maps, name cards and lower thirds into HTML scenes rendered to video with HyperFrames, driven by scripts so timing changes propagate cleanly.",
+      "Added an AI review pass that reads sampled video frames alongside the transcript to flag visual clashes, caption errors or pacing gaps before finishing.",
+      "Kept final story selection, music choice, sound feel and polish in CapCut and human review.",
+    ],
+    result:
+      "Reduced a typical video edit from about three days to one, using AI-assisted captions, motion graphics and review.",
+    learned:
+      "Automation pays off on the rigid, repeatable parts: beat math, word timestamps, consistent title plates and pre-export checks. Story judgement, music feel and final pacing still belong to a human editor.",
+  },
+];
 
 export type Step = { id: string; title: string; caption: string; film: string; alt: string };
 
@@ -245,8 +470,8 @@ export const process: { heading: string; intro: string; from: string; steps: Ste
       id: "step-captions",
       title: "Captions",
       caption: "Speech to text, timed to the cut, so the words land with the voice.",
-      film: "IIVT, in a few words",
-      alt: "A speaker holding a microphone, with the caption across IP, valuation and tax in a navy box.",
+      film: "Tax Academy podcast",
+      alt: "A speaker at a microphone, with the caption under Singapore's in a navy box.",
     },
     {
       id: "step-review",
@@ -259,8 +484,8 @@ export const process: { heading: string; intro: string; from: string; steps: Ste
       id: "step-edit",
       title: "Final edit in CapCut",
       caption: "Pacing, sound and polish by hand, in CapCut.",
-      film: "IIVT, in a few words",
-      alt: "The timeline of the finished cut, with lanes for captions, name cards, speakers, speech, music and the end card.",
+      film: "Claude for Tax Professionals",
+      alt: "The timeline of a finished film, with lanes for captions, name cards, shots, speech and music.",
     },
   ],
 };
@@ -274,10 +499,23 @@ export type Build = {
 };
 
 export const builds: { heading: string; intro: string; items: Build[] } = {
-  heading: "Builds",
+  heading: "Workflows and systems",
   intro:
-    "Things I've built or set up so I can do my work better. The real systems hold work material, so I describe them here instead of showing them.",
+    "Practical workflow and productivity tools I've set up for my own work. I own the briefs, testing and day-to-day use, and work with AI coding agents to build them.",
   items: [
+    {
+      title: "HyperFrames video workflow",
+      kicker: "Video in code",
+      text:
+        "HyperFrames renders HTML scenes directly to video. I use it for motion graphics, titles, name cards and word-timed captions inside my AI editing workflow.",
+      examples: [
+        "Speech-to-text captions timed to the speaker's words, with fixed-width plates that never jump",
+        "Titles, maps and lower thirds rendered from code instead of keyframed by hand",
+        "An AI review pass that checks sampled frames and the transcript together before I finish in CapCut",
+        "An HTML-to-PowerPoint converter for turning coded visual layouts into editable slides",
+      ],
+      link: { label: "HyperFrames", href: "https://hyperframes.studio" },
+    },
     {
       title: "My AI OS",
       kicker: "Personal system",
@@ -285,68 +523,139 @@ export const builds: { heading: string; intro: string; items: Build[] } = {
         "A folder of notes, memory and agent instructions that every AI session I start reads first. It keeps context from one session to the next, so I'm not explaining myself every morning.",
       examples: [
         "A morning brief that gathers what changed overnight",
-        "A research routine that runs five expert viewpoints side by side, maps where they disagree, then checks key citations against the original sources",
+        "A research routine that runs five expert viewpoints side by side, maps where they disagree, then checks key citations against primary sources",
         "A memory log that each session adds what it learned to",
         "A library of packaged playbooks any agent can pick up",
       ],
     },
     {
       title: "A multi-agent setup",
-      kicker: "Runs on Firstmate",
+      kicker: "Runs on Infinitary",
       text:
-        "I run a crew of coding agents on Firstmate, an open-source agent supervisor I set up for my own work. One supervisor takes my brief and hands tasks to workers, each in its own copy of the code. Nothing lands without a review: I decide what gets built and check what comes back.",
+        "I use Infinitary, an open-source desktop app built by Kun Chen for directing a team of AI agents. I mainly use it to run local AI models and build my own AI projects. I decide what gets built and check what comes back.",
       examples: [
-        "This site was built that way: I picked the look and approved the copy, the agents did the build",
-        "Each task gets a written brief, an isolated workspace and a review step before it counts as done",
+        "One lead agent takes my brief and hands each task to an agent working in its own copy of the project",
+        "Work comes back as a decision to make or a result to check",
       ],
-      link: { label: "Firstmate on GitHub", href: "https://github.com/kunchenguid/firstmate" },
-    },
-    {
-      title: "Luxel",
-      kicker: "Local AI PC, in progress",
-      text:
-        "My own local AI PC, currently being set up as an ongoing project. I am setting it up for video generation workflows, administrative workflows and open-weight model fine-tuning. My daily drivers now are Qwen3.8-27B and Qwen3.8-Flash-Next, and I plan to move to Qwen 4 27B once it is released.",
-    },
-    {
-      title: "HyperFrames video work",
-      kicker: "Video in code",
-      text:
-        "HyperFrames is the video tool I use: you write a scene in HTML and it renders to video. I use it for motion graphics, titles and lower thirds, and it sits in the middle of the AI editing workflow behind about 50 of my videos.",
-      examples: [
-        "Speech-to-text for captions, timed to the cut",
-        "Titles and motion graphics rendered from code instead of keyframed by hand",
-        "An AI review pass that looks at frames and the transcript together before I finish in CapCut",
-      ],
-      link: { label: "HyperFrames", href: "https://hyperframes.studio" },
+      link: { label: "Infinitary on GitHub", href: "https://github.com/infinitary-labs/infinitary-apps" },
     },
   ],
 };
 
-export const toolbox = {
-  heading: "Toolbox",
-  intro: "The tools I use on real work right now.",
-  groups: [
-    { title: "Video and design", tools: ["CapCut", "HyperFrames", "Canva"] },
-    {
-      title: "Marketing",
-      tools: ["Meta Ads Manager", "Meta Pixel", "Google Ads", "Google Analytics", "Shopify", "LinkedIn", "Email campaigns"],
-    },
-    { title: "AI", tools: ["Claude Code", "Claude", "Codex", "Ollama"] },
-    { title: "Code", tools: ["Python", "TypeScript", "Git", "GitHub", "Linux"] },
-  ],
+export type EcoBuddyStill = {
+  image: ImageMetadata;
+  caption: string;
+  alt: string;
+  main?: boolean;
 };
 
-export const learning = {
-  heading: "Learning log",
-  intro: "I'm learning backend development on Boot.dev, one course at a time.",
-  link: { label: "Boot.dev", href: "https://www.boot.dev" },
-  done: "done",
-  now: "now",
-  items: [
-    { title: "Learn Python for beginners", status: "done" },
-    { title: "Learn Linux", status: "done" },
-    { title: "Back-end developer path, in TypeScript", status: "now" },
-  ] as { title: string; status: "done" | "now" }[],
+export const ecobuddy = {
+  id: "ecobuddy",
+  eyebrow: "Featured project",
+  title: "EcoBuddy",
+  subtitle: "A recycling app for children in Singapore, built in one day.",
+  meta: ["OpenAI community hackathon", "22 December 2026", "Team project"],
+  videoId: "ecobuddy",
+  appHref: "https://karinaykh.github.io/ecobuddy/",
+  appLabel: "Open the app",
+  githubHref: "https://github.com/karinaykh/ecobuddy",
+  githubLabel: "GitHub",
+  watchLabel: "Watch the video",
+  whatItIs:
+    "EcoBuddy helps children aged 6 to 12 learn what can be recycled and where to take it. We built it at an OpenAI community hackathon, using AI coding tools.",
+  myPart: [
+    "Built the first prototype that the team extended.",
+    "Built the recycling map with 13,716 drop-off points from public data.",
+    "Built the map's item search, nearby lookup, and directions.",
+    "Made the two-minute video.",
+  ],
+  learned:
+    "Public data needs checking. I corrected 139 location records, removed one mismatched pin, and labelled older listings that could not be confirmed.",
+  stills: [
+    {
+      image: ecobuddyMapSearch,
+      caption: "Item search across 13,716 drop-off points.",
+      alt: "EcoBuddy Singapore recycling map with Batteries typed in the search box, showing 630 purple e-waste drop-off clusters across a 3D map of Singapore and ten recycling category tiles.",
+      main: true,
+    },
+    {
+      image: ecobuddyPlaceCard,
+      caption: "Place card with directions and an older-listing notice.",
+      alt: "EcoBuddy recycling map zoomed into Orchard Road with a place card open for Sony at Wisma Atria, displaying a 2022 check-before-you-go notice, accepted e-waste items, walking distance, and a Take me there directions button.",
+    },
+    {
+      image: ecobuddyPrototype,
+      caption: "The first prototype.",
+      alt: "First EcoBuddy hackathon prototype home screen from commit 7e9985b showing the Small acts, Big impact banner, an illustrated globe mascot, and four starter everyday item cards.",
+    },
+  ] satisfies EcoBuddyStill[] as EcoBuddyStill[],
+};
+
+export const captionDemo = {
+  heading: "Try one workflow live",
+  badge: "Sample data, real browser code",
+  intro:
+    "This is a small working version of the speech-to-text caption step in my video workflow. Edit the sample timed words or change the wrap rules below: the browser groups the words into two-line plates, places them on the timeline, previews word-by-word reveals in 9:16 safe-zone framing, and generates ready-to-use SRT or HyperFrames HTML.",
+  samples: [
+    {
+      id: "workshop-sample",
+      label: "Sample 1: Workshop clip (8.4s)",
+      note: "Made-up sample transcript showing how pause splitting and two-line wrapping work.",
+      words: [
+        { word: "Start", start: 0.2, end: 0.52 },
+        { word: "with", start: 0.52, end: 0.72 },
+        { word: "one", start: 0.72, end: 0.96 },
+        { word: "clear", start: 0.96, end: 1.28 },
+        { word: "beat", start: 1.28, end: 1.56 },
+        { word: "sheet", start: 1.56, end: 1.94 },
+        { word: "before", start: 2.02, end: 2.38 },
+        { word: "you", start: 2.38, end: 2.54 },
+        { word: "open", start: 2.54, end: 2.86 },
+        { word: "the", start: 2.86, end: 3.02 },
+        { word: "editor.", start: 3.02, end: 3.55 },
+        { word: "Then", start: 4.15, end: 4.44 },
+        { word: "let", start: 4.44, end: 4.64 },
+        { word: "code", start: 4.64, end: 4.98 },
+        { word: "handle", start: 4.98, end: 5.34 },
+        { word: "the", start: 5.34, end: 5.48 },
+        { word: "captions", start: 5.48, end: 6.02 },
+        { word: "and", start: 6.1, end: 6.28 },
+        { word: "title", start: 6.28, end: 6.62 },
+        { word: "cards,", start: 6.62, end: 7.04 },
+        { word: "so", start: 7.16, end: 7.36 },
+        { word: "you", start: 7.36, end: 7.52 },
+        { word: "keep", start: 7.52, end: 7.82 },
+        { word: "the", start: 7.82, end: 7.96 },
+        { word: "pacing.", start: 7.96, end: 8.4 },
+      ],
+    },
+    {
+      id: "event-sample",
+      label: "Sample 2: Speaker quote (7.2s)",
+      note: "Made-up sample quote testing tight phone-width wrapping and a mid-sentence pause.",
+      words: [
+        { word: "A", start: 0.15, end: 0.28 },
+        { word: "good", start: 0.28, end: 0.56 },
+        { word: "recap", start: 0.56, end: 0.96 },
+        { word: "does", start: 0.96, end: 1.2 },
+        { word: "not", start: 1.2, end: 1.44 },
+        { word: "need", start: 1.44, end: 1.72 },
+        { word: "every", start: 1.72, end: 2.04 },
+        { word: "slide.", start: 2.04, end: 2.52 },
+        { word: "Show", start: 3.12, end: 3.44 },
+        { word: "the", start: 3.44, end: 3.6 },
+        { word: "room", start: 3.6, end: 3.92 },
+        { word: "working,", start: 3.92, end: 4.42 },
+        { word: "keep", start: 4.58, end: 4.86 },
+        { word: "one", start: 4.86, end: 5.12 },
+        { word: "honest", start: 5.12, end: 5.52 },
+        { word: "line,", start: 5.52, end: 5.95 },
+        { word: "and", start: 6.08, end: 6.26 },
+        { word: "end", start: 6.26, end: 6.54 },
+        { word: "clean.", start: 6.54, end: 7.2 },
+      ],
+    },
+  ],
 };
 
 export const contact = {
@@ -356,38 +665,10 @@ export const contact = {
   copy: "Copy email",
   copied: "Copied",
   copiedStatus: "Email address copied",
+  resumeLabel: "Resumes",
+  programmesResumeLabel: "Programmes resume (PDF)",
   links: [
-    { label: "GitHub", href: "https://github.com/longtenglu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/longteng-l-b458971bb/" },
+    { label: "GitHub", href: "https://github.com/longtenglu" },
   ],
-};
-
-export const footer = {
-  credit: "Hands after Michelangelo's The Creation of Adam (public domain).",
-  terminalHint: { before: "Psst: press", key: "`", after: "for a terminal." },
-  terminalButton: "Open terminal",
-};
-
-// The hidden terminal. Commands print these lines.
-export const terminal = {
-  title: "Terminal",
-  prompt: "guest@longtenglu:~$",
-  welcome: ["Hi. This is a small terminal.", "Type help to see what it can do. Esc closes it."],
-  help: [
-    "help      list commands",
-    "whoami    who I am, in one breath",
-    "projects  things I've built and set up",
-    "contact   how to reach me",
-    "clear     clear the screen",
-    "exit      close the terminal",
-  ],
-  whoami: [
-    "longteng lu, singapore",
-    "programme executive in singapore",
-    "makes the videos, runs the programmes, builds the ai workflows",
-    "learning backend on boot.dev, heading towards applied ai",
-  ],
-  projectsHeading: "projects:",
-  contactHeading: "contact:",
-  notFound: (cmd: string) => `command not found: ${cmd}. Try help.`,
 };

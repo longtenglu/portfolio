@@ -1,0 +1,143 @@
+---
+// Shared accessible video modal used on the home page, Video page and AI
+// builds page. Reads every playable film from copy.ts (plus EcoBuddy's wide
+// walkthrough video) so any [data-video-open="<id>"] trigger works anywhere.
+import { ecobuddy, videos } from "../content/copy";
+import { getVideo } from "../lib/media";
+
+const playable: Record<string, { title: string; src: string; poster: string; orientation: string }> = {};
+for (const item of videos.items) {
+  if (item.films) {
+    for (const film of item.films) {
+      const media = getVideo(film.id);
+      playable[film.id] = {
+        title: `${item.title}: ${film.title}`,
+        src: media.src,
+        poster: media.poster,
+        orientation: media.orientation,
+      };
+    }
+  } else {
+    const media = getVideo(item.id);
+    playable[item.id] = {
+      title: item.title,
+      src: media.src,
+      poster: media.poster,
+      orientation: media.orientation,
+    };
+  }
+}
+
+if (ecobuddy.videoId) {
+  const media = getVideo(ecobuddy.videoId);
+  playable[ecobuddy.videoId] = {
+    title: ecobuddy.title,
+    src: media.src,
+    poster: media.poster,
+    orientation: media.orientation,
+  };
+}
+---
+
+<dialog class="vmodal" aria-labelledby="vmodal-title" data-video-modal data-lenis-prevent>
+  <div class="vmodal__panel">
+    <div class="vmodal__bar">
+      <h2 class="vmodal__title" id="vmodal-title" data-video-title></h2>
+      <button class="vmodal__close" type="button" data-video-close>
+        {videos.close}
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="vmodal__player" data-video-frame>
+      <video controls playsinline preload="none" data-video-player></video>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline type="application/json" id="video-data" set:html={JSON.stringify(playable)} />
+
+<style>
+  .vmodal {
+    width: min(100vw - 32px, 1180px);
+    max-width: none;
+    max-height: calc(100svh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    overflow: hidden;
+  }
+
+  .vmodal[data-orientation="portrait"] {
+    width: min(100vw - 32px, calc((100svh - 150px) * 9 / 16 + 2px), 520px);
+  }
+
+  .vmodal__panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vmodal__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 12px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .vmodal__title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .vmodal__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    flex: none;
+  }
+
+  @media (pointer: coarse) {
+    .vmodal__close {
+      min-height: 44px;
+    }
+  }
+
+  .vmodal__close:hover {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    color: var(--accent);
+  }
+
+  .vmodal__close svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .vmodal__player {
+    background: #14130f;
+  }
+
+  .vmodal__player video {
+    width: 100%;
+    max-height: calc(100svh - 150px);
+    aspect-ratio: 16 / 9;
+    background: #14130f;
+  }
+
+  .vmodal[data-orientation="portrait"] .vmodal__player video {
+    aspect-ratio: 9 / 16;
+  }
+</style>

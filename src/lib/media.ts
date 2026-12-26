@@ -41,12 +41,6 @@ export function getVideo(id: string) {
   };
 }
 
-export function getReel() {
-  const reel = manifest.reel as { video: MediaFile; poster: MediaFile } | null;
-  if (!reel) throw new Error("No hero reel. Run npm run media:build.");
-  return { src: mediaUrl(reel.video), poster: mediaUrl(reel.poster) };
-}
-
 export function getStill(id: string) {
   const entry = stills[id];
   if (!entry) throw new Error(`No still for "${id}". Run npm run media:build.`);

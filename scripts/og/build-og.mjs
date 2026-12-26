@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 // @ts-check
-// Renders the share card (1200x630) from the built home page, so the unfurl
-// in an application email or a message shows the name and the hands rather
-// than a bare link. Run after a build:
+// Renders the share card (1200x630) from the built home page, so link previews
+// show the name, headline and portrait on cream rather than a bare link.
 //
 //   npm run build && npm run og:image
 //
-// Writes public/og.png (the source of truth, committed) and dist/og.png for
-// the current build. The header, strip, reel and metadata are hidden for the
-// shot, and hosted media is blocked because the card is type and canvas only.
+// Writes public/og.png (the source of truth, committed) and dist/og.png.
 
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -38,37 +35,35 @@ try {
   await context.route(/blob\.vercel-storage\.com/, (route) => route.abort());
   const page = await context.newPage();
   await page.goto(`http://127.0.0.1:${server.port}/`, { waitUntil: "load" });
-  await page.waitForFunction(() => document.querySelector("[data-reel]")?.getAttribute("data-open") !== null);
   await page.addStyleTag({
     content: `
-      .header, .strip, .hero__meta, .hero__reel, .hero__reel-caption, .skip-link {
+      .header, .skip-link, .hero__actions, main > :not(.hero) {
         display: none !important;
       }
-      .intro {
-        height: 100vh !important;
-        height: 100svh !important;
+      .hero {
+        min-height: ${HEIGHT}px !important;
+        padding-block: 0 !important;
+        display: flex !important;
+        align-items: center !important;
       }
-      .intro__stage {
-        position: relative !important;
-        height: 100vh !important;
-        height: 100svh !important;
-        min-height: 0 !important;
+      .hero__grid {
+        grid-template-columns: minmax(0, 1fr) 290px !important;
+        gap: 56px !important;
       }
-      .hero__copy {
-        opacity: 1 !important;
-        transform: none !important;
-        padding-top: 64px !important;
+      .hero__name {
+        font-size: 86px !important;
       }
-      /* The card carries the name and the claim; the rest of the hero
-         copy lives in the unfurl description instead. */
+      .hero__claim {
+        font-size: 30px !important;
+      }
       .hero__sub {
-        display: none !important;
+        font-size: 18px !important;
+        margin-top: 18px !important;
       }
     `,
   });
   await page.evaluate(() => document.fonts.ready);
-  // The glyph field settles in over the first 1.7 seconds.
-  await page.waitForTimeout(2200);
+  await page.waitForTimeout(200);
   await page.screenshot({ path: OUT, type: "png" });
   if (existsSync(DIST)) copyFileSync(OUT, path.join(DIST, "og.png"));
 } finally {

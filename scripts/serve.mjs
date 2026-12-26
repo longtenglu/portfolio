@@ -18,7 +18,10 @@ import { resolveInside, sendFile } from "./lib/static.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = path.join(ROOT, "dist");
 const PORT = Number(process.env.PORT ?? 4321);
-const MEDIA = process.env.MEDIA_DIR ? path.resolve(process.env.MEDIA_DIR) : null;
+const MEDIA_DIRS = (process.env.MEDIA_DIR ?? "")
+  .split(path.delimiter)
+  .filter(Boolean)
+  .map((dir) => path.resolve(dir));
 
 /** @type {{ headers?: { source: string, headers: { key: string, value: string }[] }[] }} */
 const vercel = JSON.parse(readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
@@ -34,9 +37,12 @@ for (const rule of vercel.headers ?? []) {
  */
 async function handle(req, res) {
   const url = req.url ?? "/";
-  if (MEDIA && url.startsWith("/media/")) {
-    const file = resolveInside(MEDIA, url.slice("/media".length));
-    if (file && (await sendFile(req, res, file, headers))) return;
+  if (MEDIA_DIRS.length > 0 && url.startsWith("/media/")) {
+    const rel = url.slice("/media".length);
+    for (const dir of MEDIA_DIRS) {
+      const file = resolveInside(dir, rel);
+      if (file && (await sendFile(req, res, file, headers))) return;
+    }
   }
   const file = resolveInside(DIST, url);
   if (file) {
@@ -60,5 +66,7 @@ createServer((req, res) => {
     res.end();
   });
 }).listen(PORT, "127.0.0.1", () => {
-  console.log(`Serving dist/ on http://127.0.0.1:${PORT}${MEDIA ? ` with /media from ${MEDIA}` : ""}`);
+  console.log(
+    `Serving dist/ on http://127.0.0.1:${PORT}${MEDIA_DIRS.length ? ` with /media from ${MEDIA_DIRS.join(", ")}` : ""}`,
+  );
 });

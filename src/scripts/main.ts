@@ -1,24 +1,32 @@
-import { initIntro } from "./intro";
+import { initCaptionDemo } from "./caption-demo";
+import { initPublicity } from "./publicity";
 import { initScroll } from "./scroll";
-import { initStrip } from "./strip";
-import { initTerminal } from "./terminal";
-import { initAnchors, initCopy, initCursor, initHeader, initMenu, initReveals } from "./ui";
+import {
+  initAnchors,
+  initCaseToggles,
+  initCopy,
+  initCursor,
+  initHeader,
+  initLegacyHashRedirect,
+  initMenu,
+  initResumeSwitcher,
+  initReveals,
+} from "./ui";
 import { initVideos } from "./videos";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+initLegacyHashRedirect();
 initScroll(reducedMotion);
 initHeader();
 initMenu();
 initAnchors();
 initReveals(reducedMotion);
+initCaseToggles();
+initResumeSwitcher();
 initCopy();
 initVideos(finePointer);
-initTerminal();
+initPublicity();
+initCaptionDemo(reducedMotion);
 initCursor(finePointer, reducedMotion);
-initStrip(reducedMotion);
-
-// The canvas waits for the mono font so the glyph atlas is drawn in it.
-const fontReady = document.fonts?.load('500 12px "JetBrains Mono Variable"').catch(() => undefined);
-Promise.race([fontReady, new Promise((r) => setTimeout(r, 1500))]).then(() => initIntro(reducedMotion));

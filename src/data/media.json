@@ -108,42 +108,6 @@
         "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/claude-for-tax-professionals/claude-for-tax-professionals-poster.a006291bf2a7.avif"
       }
     },
-    "iivt-few-words": {
-      "orientation": "portrait",
-      "full": {
-        "path": "iivt-few-words/iivt-few-words.mp4",
-        "fingerprint": "1f60867b90eac252",
-        "bytes": 17221782,
-        "sha256": "d47808a88cc56ac83c71c9829e32217062c8279d102bb4e71c96c5bb8b5464f0",
-        "width": 1080,
-        "height": 1920,
-        "duration": 34.23,
-        "loudness": {
-          "integrated": -14.4,
-          "truePeak": -2.2
-        },
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-few-words/iivt-few-words.d47808a88cc5.mp4"
-      },
-      "preview": {
-        "path": "iivt-few-words/iivt-few-words-preview.mp4",
-        "fingerprint": "f48052f051ed25d5",
-        "bytes": 485210,
-        "sha256": "63508248540d9b6ae796135b8093179f87ec603e5d12506597a4a75100f14767",
-        "width": 540,
-        "height": 960,
-        "duration": 5.5,
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-few-words/iivt-few-words-preview.63508248540d.mp4"
-      },
-      "poster": {
-        "path": "iivt-few-words/iivt-few-words-poster.avif",
-        "fingerprint": "751c666dd00bb38c",
-        "bytes": 44298,
-        "sha256": "df3f1b669ef9871bea0cd0b7b8f0484ccac8670b4282862688a3442b6ec6d5fe",
-        "width": 720,
-        "height": 1280,
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-few-words/iivt-few-words-poster.df3f1b669ef9.avif"
-      }
-    },
     "bear-amsterdam-pre": {
       "orientation": "portrait",
       "full": {
@@ -251,38 +215,89 @@
         "height": 1280,
         "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-munich/bear-munich-poster.1bbeeba4976d.avif"
       }
-    }
-  },
-  "reel": {
-    "video": {
-      "path": "hero-reel/hero-reel.mp4",
-      "fingerprint": "46389c148aeb09f5",
-      "bytes": 959942,
-      "sha256": "62421555d4688a334299f7f54fc0ad1a8f80977e4d887cc2c68b89f53f8d3063",
-      "width": 1080,
-      "height": 608,
-      "duration": 12,
-      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/hero-reel/hero-reel.62421555d468.mp4"
     },
-    "poster": {
-      "path": "hero-reel/hero-reel-poster.avif",
-      "fingerprint": "5fc88eaf576d4a73",
-      "bytes": 6655,
-      "sha256": "e6d14e1ffd456aa0713e8f1d1d342e1cc604eb9d3ffb79bcdfc3b475350211a0",
-      "width": 1080,
-      "height": 608,
-      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/hero-reel/hero-reel-poster.e6d14e1ffd45.avif"
+    "podcast-economic-substance": {
+      "orientation": "portrait",
+      "full": {
+        "path": "podcast-economic-substance/podcast-economic-substance.mp4",
+        "fingerprint": "324ff788a84e2b82",
+        "bytes": 28904906,
+        "sha256": "e60d4493c7a25d12fa1afe61f46ed953fe7c36ae0e37351f20e51bd30ce4561a",
+        "width": 1080,
+        "height": 1920,
+        "duration": 86.48,
+        "loudness": {
+          "integrated": -14.4,
+          "truePeak": -2.3
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-economic-substance/podcast-economic-substance.e60d4493c7a2.mp4"
+      },
+      "preview": {
+        "path": "podcast-economic-substance/podcast-economic-substance-preview.mp4",
+        "fingerprint": "3414cd73cdd3223e",
+        "bytes": 273770,
+        "sha256": "e380e010f3af71b28111a457caebca977eb02fde3f6b46b186aa8bd3b6664f8d",
+        "width": 540,
+        "height": 960,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-economic-substance/podcast-economic-substance-preview.e380e010f3af.mp4"
+      },
+      "poster": {
+        "path": "podcast-economic-substance/podcast-economic-substance-poster.avif",
+        "fingerprint": "199c8729bdafa520",
+        "bytes": 20453,
+        "sha256": "92bab511b7336e357a9afdf3087664bf567be4b113f976ecc53bcfa88a5298ad",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-economic-substance/podcast-economic-substance-poster.92bab511b733.avif"
+      }
+    },
+    "ecobuddy": {
+      "orientation": "landscape",
+      "full": {
+        "path": "ecobuddy/ecobuddy.mp4",
+        "fingerprint": "31a9c31c80d0082e",
+        "bytes": 19324069,
+        "sha256": "5354844de9f7e8054d7f8f0c06a19dd7744e14636d0e919316ab221c0255ee62",
+        "width": 1920,
+        "height": 1080,
+        "duration": 120,
+        "loudness": {
+          "integrated": -14.2,
+          "truePeak": -2.4
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/ecobuddy/ecobuddy.5354844de9f7.mp4"
+      },
+      "preview": {
+        "path": "ecobuddy/ecobuddy-preview.mp4",
+        "fingerprint": "1117e5af57cef2dc",
+        "bytes": 157575,
+        "sha256": "eb67bb2a4bc7972e2f173cb3463484d8ea5b6219f3ee20c1568bc2f2b6219211",
+        "width": 960,
+        "height": 540,
+        "duration": 5.5,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/ecobuddy/ecobuddy-preview.eb67bb2a4bc7.mp4"
+      },
+      "poster": {
+        "path": "ecobuddy/ecobuddy-poster.avif",
+        "fingerprint": "e922824924989805",
+        "bytes": 26535,
+        "sha256": "2502cf2db5eabb4e229aa94333f8717c8bc9eb6a7eea7c7e70796124bedaf7e5",
+        "width": 1280,
+        "height": 720,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/ecobuddy/ecobuddy-poster.2502cf2db5ea.avif"
+      }
     }
   },
   "stills": {
     "step-script": {
-      "path": "stills/step-script.avif",
-      "fingerprint": "db93191112eb66d1",
-      "bytes": 20125,
-      "sha256": "498c894ae43f896993289e68f4ccad07d73c115b46f18316bd3f7c5ec60c4762",
+      "path": "stills/step-script-blue.avif",
+      "fingerprint": "1d4b0e09f89221da",
+      "bytes": 12798,
+      "sha256": "65a6630340748fd5cb19c0b8217829cdf44a2e9d7fd031abf55c987b1ed88ae7",
       "width": 720,
       "height": 900,
-      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-script.498c894ae43f.avif"
+      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-script-blue.65a663034074.avif"
     },
     "step-footage": {
       "path": "stills/step-footage.avif",
@@ -304,12 +319,12 @@
     },
     "step-captions": {
       "path": "stills/step-captions.avif",
-      "fingerprint": "ff7bac3dfa0b0789",
-      "bytes": 18672,
-      "sha256": "4eb90f6ce2ef1c4afedcfe57c298fc23ac724fd4118f9b600fbdb8b73f8046d8",
+      "fingerprint": "01b537511ab8c3da",
+      "bytes": 10533,
+      "sha256": "4a21407d4b6f3da20d8ba65cea66bda2fd76c5699babe9bf4262abc5f925fa97",
       "width": 720,
       "height": 900,
-      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-captions.4eb90f6ce2ef.avif"
+      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-captions.4a21407d4b6f.avif"
     },
     "step-review": {
       "path": "stills/step-review.avif",
@@ -321,13 +336,13 @@
       "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-review.7e2ca76829f0.avif"
     },
     "step-edit": {
-      "path": "stills/step-edit.avif",
-      "fingerprint": "6e3c10bbfc0e3d75",
-      "bytes": 6500,
-      "sha256": "41fc38073e281052df05223ab5afebbf0e5f7ab601286d0b509e1098f44faf6d",
+      "path": "stills/step-edit-blue.avif",
+      "fingerprint": "8c483fc401041ae8",
+      "bytes": 4528,
+      "sha256": "5cbdeafe78f77487ca1cd6b5fb2e73017992343b91f224ae6640b3efbe0bc124",
       "width": 720,
       "height": 900,
-      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-edit.41fc38073e28.avif"
+      "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stills/step-edit-blue.5cbdeafe78f7.avif"
     }
   }
 }

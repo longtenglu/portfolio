@@ -14,8 +14,8 @@ import SectionLabel from "./SectionLabel.astro";
         builds.items.map((item, i) => (
           <li class="build" data-reveal style={`--reveal-delay: ${(i % 2) * 0.08}s`}>
             <div class="build__top">
-              <span class="build__num mono">0{i + 1}</span>
-              <span class="build__kicker mono">{item.kicker}</span>
+              <span class="build__num">0{i + 1}</span>
+              <span class="build__kicker">{item.kicker}</span>
             </div>
             <h3 class="build__title">{item.title}</h3>
             <p class="build__text">{item.text}</p>
@@ -23,9 +23,6 @@ import SectionLabel from "./SectionLabel.astro";
               <ul class="build__examples">
                 {item.examples.map((example) => (
                   <li>
-                    <span class="build__prompt mono" aria-hidden="true">
-                      {">"}
-                    </span>
                     {example}
                   </li>
                 ))}
@@ -63,10 +60,10 @@ import SectionLabel from "./SectionLabel.astro";
 
   .builds__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
-    margin-top: 48px;
-    background: var(--line);
+    margin-top: 40px;
+    background: var(--line) padding-box;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
@@ -76,12 +73,12 @@ import SectionLabel from "./SectionLabel.astro";
     display: flex;
     flex-direction: column;
     padding: clamp(24px, 3.2vw, 44px);
-    background: var(--bg);
+    background: var(--bg-raised);
     transition: background 0.3s;
   }
 
   /* Each card takes five rows of the grid (top line, title, text, examples,
-     link) and shares them with its neighbour, so the dashed rules and the
+     link) and shares them with its neighbour, so the rules and the
      lists start at the same height across a row. */
   @supports (grid-template-rows: subgrid) {
     .build {
@@ -93,12 +90,12 @@ import SectionLabel from "./SectionLabel.astro";
   }
 
   .build:hover {
-    background: var(--bg-raised);
+    background: var(--bg-hover);
   }
 
-  /* The grid's light background draws the dividers in the 1px gaps, so a card
+  /* The grid's tinted background draws the dividers in the 1px gaps, so a card
      must never fade out as a whole: it would show as a grey block until it
-     revealed. The card stays put with its dark background, and only what is
+     revealed. The card stays put with its own background, and only what is
      inside it comes in. */
   :global(.js) .build[data-reveal] {
     opacity: 1;
@@ -137,8 +134,9 @@ import SectionLabel from "./SectionLabel.astro";
   }
 
   .build__num {
+    font-weight: 600;
     color: var(--accent);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
   }
 
   .build__kicker {
@@ -146,14 +144,12 @@ import SectionLabel from "./SectionLabel.astro";
   }
 
   .build__title {
-    margin-top: 28px;
-    font-size: clamp(26px, 2.8vw, 40px);
-    font-weight: 800;
-    font-stretch: 84%;
-    letter-spacing: -0.01em;
-    word-spacing: 0.08em;
-    line-height: 1.05;
-    text-transform: uppercase;
+    margin-top: 24px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   .build__text {
@@ -169,19 +165,27 @@ import SectionLabel from "./SectionLabel.astro";
     gap: 10px;
     margin-top: 22px;
     padding-top: 20px;
-    border-top: 1px dashed var(--line-strong);
+    border-top: 1px solid var(--line);
     font-size: 15px;
     color: var(--text);
   }
 
   .build__examples li {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
+    position: relative;
+    padding-left: 18px;
     line-height: 1.5;
+    text-wrap: pretty;
   }
 
-  .build__prompt {
-    color: var(--accent);
+  .build__examples li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
   .build__link {
@@ -192,7 +196,7 @@ import SectionLabel from "./SectionLabel.astro";
     background-position: left bottom;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 1020px) {
     .builds__head,
     .builds__grid {
       grid-template-columns: 1fr;
