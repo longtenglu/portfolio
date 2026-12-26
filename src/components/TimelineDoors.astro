@@ -1,0 +1,140 @@
+---
+// Three plain cards below Selected work on Home: Programmes, Video and AI
+// projects, one plain line each, no timecodes and no track codes.
+import { doorsSection, tracks } from "../content/copy";
+import SectionLabel from "./SectionLabel.astro";
+---
+
+<section class="section doors" id="doors" aria-labelledby="doors-title">
+  <div class="container">
+    <div class="doors__head">
+      <SectionLabel id="doors-title" heading={doorsSection.heading} />
+      <p class="doors__intro">{doorsSection.intro}</p>
+    </div>
+
+    <ol class="doors__grid" data-reveal>
+      {
+        tracks.map((track) => (
+          <li class="doors__item">
+            <a class="door" href={track.href}>
+              <h3 class="door__name">{track.label}</h3>
+              <p class="door__summary">{track.summary}</p>
+              <span class="door__cta">
+                {track.cta}
+                <svg viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" fill="none" stroke-width="1.4" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .doors__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px 24px;
+    align-items: last baseline;
+  }
+
+  .doors__intro {
+    color: var(--muted);
+    max-width: 46ch;
+    justify-self: end;
+  }
+
+  .doors__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+    margin-top: 32px;
+  }
+
+  .doors__item {
+    display: flex;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: clamp(22px, 2.6vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  }
+
+  .door:hover,
+  .door:focus-visible {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+    box-shadow: 0 10px 28px rgba(27, 63, 214, 0.08);
+  }
+
+  .door__name {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .door:hover .door__name,
+  .door:focus-visible .door__name {
+    color: var(--accent);
+  }
+
+  .door__summary {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .door__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .door__cta svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .door:hover .door__cta,
+  .door:focus-visible .door__cta {
+    color: var(--accent);
+  }
+
+  .door:hover .door__cta svg,
+  .door:focus-visible .door__cta svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 900px) {
+    .doors__head,
+    .doors__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .doors__intro {
+      justify-self: start;
+    }
+  }
+</style>

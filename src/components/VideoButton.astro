@@ -9,15 +9,17 @@ interface Props {
   id: string;
   title: string;
   media: ReturnType<typeof getVideo>;
+  /** 4:5 editorial crop for compact home cards; full native ratio elsewhere. */
+  compact?: boolean;
 }
 
-const { id, title, media } = Astro.props;
+const { id, title, media, compact = false } = Astro.props;
 const landscape = media.orientation === "landscape";
 const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with sound`;
 ---
 
 <button
-  class:list={["vbtn", landscape ? "vbtn--landscape" : "vbtn--portrait"]}
+  class:list={["vbtn", compact ? "vbtn--compact" : landscape ? "vbtn--landscape" : "vbtn--portrait"]}
   type="button"
   data-video-open={id}
   data-preview-host
@@ -34,12 +36,12 @@ const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with 
     />
     <video class="vcard__preview" muted loop playsinline preload="none" data-src={media.preview} aria-hidden="true" tabindex="-1"></video>
   </span>
-  <span class="vbtn__bar mono" aria-hidden="true">
+  <span class="vbtn__bar" aria-hidden="true">
     <span class="vbtn__play">
       <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>
       {videos.play}
     </span>
-    <time datetime={isoDuration(media.duration)}>{formatDuration(media.duration)}</time>
+    <time class="mono" datetime={isoDuration(media.duration)}>{formatDuration(media.duration)}</time>
   </span>
 </button>
 
@@ -58,14 +60,14 @@ const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with 
 
   .vbtn:hover,
   .vbtn:focus-visible {
-    box-shadow: 0 0 0 1px var(--accent), 0 12px 40px rgba(255, 176, 0, 0.12);
+    box-shadow: 0 0 0 1px var(--accent), 0 12px 36px rgba(27, 63, 214, 0.14);
   }
 
   .vbtn__frame {
     position: relative;
     display: block;
     overflow: hidden;
-    background: #000;
+    background: #14130f;
   }
 
   .vbtn--landscape .vbtn__frame {
@@ -74,6 +76,10 @@ const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with 
 
   .vbtn--portrait .vbtn__frame {
     aspect-ratio: 9 / 16;
+  }
+
+  .vbtn--compact .vbtn__frame {
+    aspect-ratio: 4 / 5;
   }
 
   .vbtn__frame img,

@@ -1,0 +1,649 @@
+---
+// Live interactive workflow demo on /ai-projects: runs real caption grouping,
+// two-line wrapping, word-by-word reveal, timeline placement and SRT /
+// HyperFrames HTML export in the browser using clearly labelled sample data.
+import { captionDemo } from "../content/copy";
+import SectionLabel from "./SectionLabel.astro";
+---
+
+<section class="section demo" id="demo" aria-labelledby="demo-title" data-caption-demo>
+  <div class="container">
+    <div class="demo__head">
+      <div>
+        <SectionLabel id="demo-title" heading={captionDemo.heading} />
+        <p class="demo__badge">{captionDemo.badge}</p>
+      </div>
+      <p class="demo__intro">{captionDemo.intro}</p>
+    </div>
+
+    <div class="demo__shell">
+      <div class="demo__stage">
+        <div class="demo__phone" data-demo-phone>
+          <div class="demo__safe" data-demo-safe hidden aria-hidden="true">
+            <span class="demo__safe-top mono">UI safe top</span>
+            <span class="demo__safe-bottom mono">Captions clear of controls</span>
+          </div>
+          <div class="demo__phone-top mono" aria-hidden="true">
+            <span>9:16 PREVIEW</span>
+            <span data-demo-timecode>00:00.00 / 00:08.40</span>
+          </div>
+          <div class="demo__plate-wrap">
+            <p class="demo__plate" data-demo-plate aria-live="off"></p>
+          </div>
+        </div>
+
+        <div class="demo__transport">
+          <button class="btn demo__play" type="button" data-demo-play>
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" data-demo-play-icon>
+              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+            </svg>
+            <span data-demo-play-label>Play</span>
+          </button>
+          <button class="btn btn--ghost demo__reset" type="button" data-demo-reset>Reset</button>
+          <label class="demo__toggle">
+            <input type="checkbox" data-demo-safe-toggle />
+            <span>Safe zone</span>
+          </label>
+        </div>
+
+        <div class="demo__scrub-wrap">
+          <label class="visually-hidden" for="demo-scrub">Timeline position</label>
+          <input
+            id="demo-scrub"
+            class="demo__scrub"
+            type="range"
+            min="0"
+            max="8.4"
+            step="0.02"
+            value="0.6"
+            data-demo-scrub
+          />
+        </div>
+      </div>
+
+      <div class="demo__workbench">
+        <div class="demo__samples" role="group" aria-label="Sample transcripts">
+          {
+            captionDemo.samples.map((sample, idx) => (
+              <button
+                class:list={["demo__sample-btn", idx === 0 && "is-active"]}
+                type="button"
+                data-demo-sample={sample.id}
+                aria-pressed={idx === 0 ? "true" : "false"}
+              >
+                {sample.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="demo__field">
+          <label class="demo__label" for="demo-transcript">
+            Editable sample words
+            <span class="demo__note" data-demo-sample-note>{captionDemo.samples[0].note}</span>
+          </label>
+          <textarea
+            id="demo-transcript"
+            class="demo__textarea"
+            rows="3"
+            spellcheck="true"
+            data-demo-transcript
+          ></textarea>
+        </div>
+
+        <div class="demo__controls">
+          <label class="demo__slider">
+            <span class="demo__slider-row">
+              <span>Max chars / line</span>
+              <output class="mono" data-demo-chars-val>30</output>
+            </span>
+            <input type="range" min="18" max="40" step="1" value="30" data-demo-chars />
+          </label>
+          <label class="demo__slider">
+            <span class="demo__slider-row">
+              <span>Pause split (ms)</span>
+              <output class="mono" data-demo-pause-val>450</output>
+            </span>
+            <input type="range" min="200" max="900" step="50" value="450" data-demo-pause />
+          </label>
+        </div>
+
+        <div class="demo__stats mono" data-demo-stats aria-live="polite"></div>
+
+        <div class="demo__timeline" aria-label="Generated caption timeline">
+          <div class="demo__tl-head mono" aria-hidden="true">
+            <span>TRACK</span>
+            <div class="demo__tl-ruler" data-demo-ruler></div>
+          </div>
+          <div class="demo__tl-body">
+            <div class="demo__playhead" data-demo-playhead aria-hidden="true"></div>
+            <div class="demo__tl-row">
+              <span class="demo__tl-label mono">V1 Captions</span>
+              <div class="demo__tl-lane" data-demo-plates-lane></div>
+            </div>
+            <div class="demo__tl-row">
+              <span class="demo__tl-label mono">A1 Words</span>
+              <div class="demo__tl-lane demo__tl-lane--words" data-demo-words-lane></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo__export">
+          <div class="demo__export-bar">
+            <div class="demo__tabs" role="tablist" aria-label="Export format">
+              <button
+                class="demo__tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-demo-format="srt"
+              >
+                SRT subtitles
+              </button>
+              <button
+                class="demo__tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-demo-format="html"
+              >
+                HyperFrames HTML
+              </button>
+            </div>
+            <button class="demo__copy" type="button" data-demo-copy>Copy output</button>
+          </div>
+          <pre class="demo__code mono" data-demo-output></pre>
+          <span class="visually-hidden" aria-live="polite" data-demo-copy-status></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline type="application/json" id="caption-demo-data" set:html={JSON.stringify(captionDemo.samples)} />
+
+<style>
+  .demo__head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: end;
+  }
+
+  .demo__badge {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .demo__intro {
+    color: var(--muted);
+    max-width: 58ch;
+    justify-self: end;
+    text-wrap: pretty;
+  }
+
+  .demo__shell {
+    display: grid;
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+    margin-top: 36px;
+    padding: clamp(18px, 2.5vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+  }
+
+  .demo__stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .demo__phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 9 / 16;
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #2b2924 0%, #14130f 100%);
+    overflow: hidden;
+  }
+
+  .demo__phone-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(250, 246, 237, 0.78);
+  }
+
+  .demo__safe {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .demo__safe[hidden] {
+    display: none;
+  }
+
+  .demo__safe-top,
+  .demo__safe-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #b7c8ff;
+    background: rgba(27, 63, 214, 0.2);
+  }
+
+  .demo__safe-top {
+    height: 15%;
+    border-bottom: 1px dashed rgba(140, 176, 255, 0.65);
+  }
+
+  .demo__safe-bottom {
+    height: 22%;
+    border-top: 1px dashed rgba(140, 176, 255, 0.65);
+  }
+
+  /* Bottom-anchored above the 22% mobile platform UI zone, matching the real
+     HyperFrames vertical caption anchor. */
+  .demo__plate-wrap {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24%;
+    min-height: 78px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .demo__plate {
+    max-width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(20, 19, 15, 0.9);
+    border: 1px solid rgba(250, 246, 237, 0.18);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+    color: #faf6ed;
+    white-space: pre-line;
+  }
+
+  .demo__plate:empty {
+    display: none;
+  }
+
+  .demo__plate :global(.w) {
+    opacity: 0.55;
+    transition: opacity 0.14s ease-out, color 0.14s ease-out;
+  }
+
+  .demo__plate :global(.w.is-spoken) {
+    opacity: 1;
+  }
+
+  .demo__plate :global(.w.is-active) {
+    opacity: 1;
+    color: #8cb0ff;
+  }
+
+  .demo__transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .demo__play,
+  .demo__reset {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .demo__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .demo__toggle input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+  }
+
+  .demo__scrub {
+    width: 100%;
+    accent-color: var(--accent);
+    min-height: 32px;
+  }
+
+  .demo__workbench {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .demo__samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .demo__sample-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .demo__sample-btn:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .demo__sample-btn.is-active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .demo__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .demo__label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .demo__note {
+    font-weight: 400;
+    color: var(--dim);
+  }
+
+  .demo__textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .demo__textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .demo__controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .demo__slider {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .demo__slider-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .demo__slider-row output {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .demo__slider input {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+
+  .demo__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .demo__timeline {
+    --label-w: 112px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .demo__tl-head {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .demo__tl-ruler {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .demo__tl-body {
+    position: relative;
+  }
+
+  .demo__playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + var(--at, 0) * (100% - var(--label-w)));
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .demo__tl-row {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    align-items: center;
+    min-height: 46px;
+  }
+
+  .demo__tl-row + .demo__tl-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .demo__tl-label {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    border-right: 1px solid var(--line);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+
+  .demo__tl-lane {
+    position: relative;
+    height: 44px;
+    overflow: hidden;
+  }
+
+  .demo__tl-lane :global(.tl-plate) {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(27, 63, 214, 0.35);
+    background: rgba(27, 63, 214, 0.1);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .demo__tl-lane :global(.tl-plate.is-current) {
+    border-color: var(--accent);
+    background: rgba(27, 63, 214, 0.22);
+  }
+
+  .demo__tl-lane :global(.tl-word) {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    border-radius: 3px;
+    background: rgba(20, 19, 15, 0.2);
+  }
+
+  .demo__tl-lane :global(.tl-word.is-active) {
+    background: var(--accent);
+  }
+
+  .demo__export {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .demo__export-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo__tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .demo__tab,
+  .demo__copy {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid transparent;
+  }
+
+  .demo__tab.is-active {
+    color: var(--accent);
+    border-color: rgba(27, 63, 214, 0.4);
+    background: var(--accent-soft);
+  }
+
+  .demo__copy {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+
+  .demo__copy:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .demo__code {
+    margin: 0;
+    padding: 14px;
+    max-height: 170px;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    white-space: pre;
+  }
+
+  @media (pointer: coarse) {
+    .demo__sample-btn,
+    .demo__tab,
+    .demo__copy {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .demo__head,
+    .demo__shell {
+      grid-template-columns: 1fr;
+    }
+
+    .demo__intro {
+      justify-self: start;
+    }
+
+    .demo__phone {
+      max-width: 300px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .demo__controls {
+      grid-template-columns: 1fr;
+    }
+
+    .demo__timeline {
+      --label-w: 82px;
+    }
+  }
+</style>

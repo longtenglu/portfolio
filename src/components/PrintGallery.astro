@@ -1,0 +1,339 @@
+---
+// Data-driven print and publicity gallery for the Programmes page.
+// Sizes the two-piece portrait (4:5) + widescreen (2:1) pair proportionally
+// (0.8fr / 2fr) so both frames match height edge-to-edge with zero cropping.
+import { getImage, Picture } from "astro:assets";
+import { publicity } from "../content/publicity";
+import ImageLightbox, { type LightboxEntry } from "./ImageLightbox.astro";
+import SectionLabel from "./SectionLabel.astro";
+
+const hasItems = publicity.items.length > 0;
+const isPortraitWidePair =
+  publicity.items.length === 2 &&
+  publicity.items[0]?.aspect === "portrait" &&
+  publicity.items[1]?.aspect === "wide";
+
+const galleryData: LightboxEntry[] = await Promise.all(
+  publicity.items.map(async (item) => ({
+    id: item.id,
+    title: item.title,
+    format: item.format,
+    credit: item.credit,
+    pieces: await Promise.all(
+      item.pieces.map(async (piece) => {
+        const hi = await getImage({
+          src: piece.image,
+          format: "webp",
+          width: Math.min(2000, piece.image.width),
+          quality: 88,
+        });
+        return {
+          label: piece.label,
+          src: hi.src,
+          width: piece.image.width,
+          height: piece.image.height,
+          alt: piece.alt,
+          wide: Boolean(piece.wide),
+        };
+      }),
+    ),
+  })),
+);
+---
+
+{
+  hasItems && (
+    <section class="section print" id="print" aria-labelledby="print-title">
+      <div class="container">
+        <div class="print__head">
+          <SectionLabel id="print-title" heading={publicity.heading} />
+          <p class="print__intro">{publicity.intro}</p>
+        </div>
+
+        <ol class:list={["print__grid", isPortraitWidePair && "print__grid--pair"]}>
+          {publicity.items.map((item, i) => {
+            const cover = item.pieces[0];
+            const isSet = item.pieces.length > 1;
+            const sizes =
+              item.aspect === "portrait"
+                ? "(max-width: 900px) 92vw, 28vw"
+                : "(max-width: 900px) 92vw, 66vw";
+            return (
+              <li
+                class:list={["pcard", `pcard--${item.aspect}`]}
+                data-reveal
+                style={`--reveal-delay: ${(i % 2) * 0.08}s`}
+              >
+                <button
+                  class="pcard__trigger"
+                  type="button"
+                  data-publicity-open={item.id}
+                  data-publicity-piece="0"
+                  aria-label={`${publicity.inspect}: ${item.title} (${item.format})`}
+                >
+                  <span class="pcard__frame">
+                    <Picture
+                      src={cover.image}
+                      alt={cover.alt}
+                      formats={["avif", "webp"]}
+                      widths={[560, 960, 1400]}
+                      sizes={sizes}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="pcard__bar" aria-hidden="true">
+                    <span>{item.format}</span>
+                    <span class="pcard__cue">{publicity.inspect}</span>
+                  </span>
+                </button>
+
+                {isSet && (
+                  <div class="pcard__set" role="group" aria-label={`Pieces in ${item.title}`}>
+                    {item.pieces.map((piece, pIdx) => (
+                      <button
+                        class="pcard__pill"
+                        type="button"
+                        data-publicity-open={item.id}
+                        data-publicity-piece={String(pIdx)}
+                      >
+                        {piece.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div class="pcard__info">
+                  <p class="pcard__num">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 class="pcard__title">{item.title}</h3>
+                  <p class="pcard__line">{item.line}</p>
+                  {item.note && (
+                    <p class="pcard__note">
+                      {item.note.before}
+                      <a href={item.note.href} target="_blank" rel="noopener noreferrer">
+                        {item.note.linkLabel}
+                        <span class="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                      {item.note.after}
+                    </p>
+                  )}
+                  <p class="pcard__credit">{item.credit}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <ImageLightbox entries={galleryData} closeLabel={publicity.close} />
+    </section>
+  )
+}
+
+<style>
+  .print__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: last baseline;
+  }
+
+  .print__intro {
+    color: var(--muted);
+    max-width: 48ch;
+    justify-self: end;
+  }
+
+  .print__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 52px) clamp(20px, 2.4vw, 32px);
+    margin-top: 44px;
+  }
+
+  .print__grid--pair {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    align-items: stretch;
+  }
+
+  .pcard {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pcard__trigger {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: 0 0 0 1px var(--line);
+    text-align: left;
+    transition: box-shadow 0.3s;
+  }
+
+  .pcard__trigger:hover,
+  .pcard__trigger:focus-visible {
+    box-shadow: 0 0 0 1px var(--accent), 0 12px 36px rgba(27, 63, 214, 0.14);
+  }
+
+  .pcard__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  .pcard--portrait .pcard__frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .pcard--wide .pcard__frame {
+    aspect-ratio: 2 / 1;
+  }
+
+  .pcard__frame :global(picture),
+  .pcard__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+
+  .pcard__trigger:hover .pcard__frame :global(img) {
+    transform: scale(1.018);
+  }
+
+  .pcard__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .pcard__cue {
+    color: var(--text);
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .pcard__trigger:hover .pcard__cue {
+    color: var(--accent);
+  }
+
+  .pcard__set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pcard__pill {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .pcard__pill:hover,
+  .pcard__pill:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+
+  .pcard__info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 18px;
+  }
+
+  .pcard__num {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .pcard__title {
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .pcard__line {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  .pcard__note {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  .pcard__note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: opacity 0.2s;
+  }
+
+  .pcard__note a:hover,
+  .pcard__note a:focus-visible {
+    opacity: 0.82;
+  }
+
+  .pcard__credit {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .pcard__line + .pcard__credit,
+  .pcard__note + .pcard__credit {
+    margin-top: 16px;
+  }
+
+  @media (pointer: coarse) {
+    .pcard__pill {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .print__head,
+    .print__grid,
+    .print__grid--pair {
+      grid-template-columns: 1fr;
+    }
+
+    .print__intro {
+      justify-self: start;
+    }
+  }
+</style>

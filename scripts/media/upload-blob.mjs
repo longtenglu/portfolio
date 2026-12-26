@@ -47,7 +47,6 @@ function filesIn(manifest) {
     const v = /** @type {any} */ (entry);
     files.push(v.full, v.preview, v.poster);
   }
-  if (manifest.reel) files.push(manifest.reel.video, manifest.reel.poster);
   files.push(...Object.values(manifest.stills ?? {}));
   return files.filter(Boolean);
 }

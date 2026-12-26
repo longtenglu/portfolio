@@ -10,14 +10,9 @@ function usable(el: HTMLElement | null): el is HTMLElement {
   return Boolean(el && el.isConnected && !el.closest("[inert]") && el.getClientRects().length > 0);
 }
 
-// Where focus goes when the control that opened a video is no longer usable
-// (for example the hero reel closed while the dialog was up).
+// Where focus goes when the control that opened a video is no longer usable.
 function fallbackFocus() {
-  const candidates = [
-    document.querySelector<HTMLElement>("[data-reel-rest-cta]"),
-    document.querySelector<HTMLElement>("[data-reel-frame]"),
-    ...document.querySelectorAll<HTMLElement>("main a[href], main button"),
-  ];
+  const candidates = [...document.querySelectorAll<HTMLElement>("main a[href], main button")];
   return candidates.find(usable) ?? null;
 }
 
@@ -64,7 +59,7 @@ export function initVideos(finePointer: boolean) {
     player.poster = item.poster;
     player.src = item.src;
     // Pause any preview so only one thing makes noise or moves.
-    document.querySelectorAll<HTMLVideoElement>(".vcard__preview, [data-reel-video]").forEach((v) => v.pause());
+    document.querySelectorAll<HTMLVideoElement>(".vcard__preview").forEach((v) => v.pause());
     lockScroll(true);
     modal.showModal();
     player.play().catch(() => {});

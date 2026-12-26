@@ -1,46 +1,41 @@
 ---
-import About from "../components/About.astro";
-import Builds from "../components/Builds.astro";
 import Contact from "../components/Contact.astro";
 import Cursor from "../components/Cursor.astro";
-import Experience from "../components/Experience.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
 import Header from "../components/Header.astro";
 import Intro from "../components/Intro.astro";
-import Learning from "../components/Learning.astro";
-import Process from "../components/Process.astro";
-import Terminal from "../components/Terminal.astro";
-import Toolbox from "../components/Toolbox.astro";
-import Videos from "../components/Videos.astro";
-import WhatIDo from "../components/WhatIDo.astro";
+import Proof from "../components/Proof.astro";
+import TimelineDoors from "../components/TimelineDoors.astro";
+import VideoModal from "../components/VideoModal.astro";
 import Base from "../layouts/Base.astro";
-import { getReel } from "../lib/media";
 
-// The hero poster is the first image to paint and lives on the media host, so
-// warm that connection and fetch the poster early.
-const { poster } = getReel();
-const mediaOrigin = poster.startsWith("http") ? new URL(poster).origin : null;
+const legacyRoutes = {
+  "#about": "/programmes#about",
+  "#what": "/programmes#what",
+  "#experience": "/programmes#experience",
+  "#videos": "/video#videos",
+  "#process": "/video#process",
+  "#builds": "/ai-projects#builds",
+  "#toolbox": "/ai-projects#builds",
+  "#learning": "/ai-projects#builds",
+};
+const legacyRedirect = `(function(){var m=${JSON.stringify(legacyRoutes)};function go(){var d=m[location.hash];if(d)location.replace(d);}go();addEventListener("hashchange",go);})();`;
 ---
 
 <Base>
   <Fragment slot="head">
-    {mediaOrigin && <link rel="preconnect" href={mediaOrigin} crossorigin />}
-    <link rel="preload" as="image" href={poster} fetchpriority="high" />
+    <script is:inline set:html={legacyRedirect} />
   </Fragment>
   <a class="skip-link" href="#main">Skip to content</a>
-  <Header />
+  <Header current="home" />
   <main id="main">
     <Intro />
-    <About />
-    <WhatIDo />
-    <Experience />
-    <Videos />
-    <Process />
-    <Builds />
-    <Toolbox />
-    <Learning />
+    <FeaturedWork />
+    <TimelineDoors />
+    <Proof />
     <Contact />
   </main>
-  <Terminal />
+  <VideoModal />
   <Cursor />
 </Base>
 

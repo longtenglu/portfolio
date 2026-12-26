@@ -53,7 +53,7 @@ function ico(png) {
 
 const browser = await chromium.launch({ executablePath: findChrome() });
 try {
-  const touch = await render(browser, svg.replace(' rx="12"', ""), 180);
+  const touch = await render(browser, svg.replace(/ rx="\d+"/, ""), 180);
   writeFileSync(path.join(PUBLIC, "apple-touch-icon.png"), touch);
   const small = await render(browser, svg, 32);
   writeFileSync(path.join(PUBLIC, "favicon.ico"), ico(small));

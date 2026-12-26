@@ -1,0 +1,165 @@
+---
+// Full publicity story for International Tax Law and Policy on /programmes.
+// Uses only the verified facts and links to the existing LinkedIn carousel
+// and the existing countdown poster lightbox without adding extra images.
+import { intlTaxStory } from "../content/copy";
+import SectionLabel from "./SectionLabel.astro";
+---
+
+<section class="section story" id={intlTaxStory.id} aria-labelledby="intl-tax-story-title">
+  <div class="container">
+    <SectionLabel id="intl-tax-story-title" heading={intlTaxStory.heading} />
+
+    <article class="story__card" data-reveal>
+      <header class="story__head">
+        <div class="story__head-main">
+          <h3 class="story__title">{intlTaxStory.title}</h3>
+          <p class="story__subtitle">{intlTaxStory.subtitle}</p>
+          <ul class="story__meta">
+            {intlTaxStory.meta.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+        <div class="story__actions">
+          <button
+            class="btn btn--ghost"
+            type="button"
+            data-publicity-open={intlTaxStory.posterId}
+            data-publicity-piece="0"
+          >
+            {intlTaxStory.posterLabel}
+          </button>
+          <a
+            class="btn"
+            href={intlTaxStory.carouselHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {intlTaxStory.carouselLabel}
+            <span class="visually-hidden">(opens in a new tab)</span>
+            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+              <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" fill="none" stroke-width="1.4" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="story__body">
+        {
+          intlTaxStory.blocks.map((block) => (
+            <div class="story__block">
+              <h4 class="story__label">{block.label}</h4>
+              <p class="story__text">{block.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .story {
+    scroll-margin-top: 84px;
+  }
+
+  .story__card {
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    overflow: hidden;
+  }
+
+  .story__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px 32px;
+    padding: clamp(24px, 3vw, 36px);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .story__head-main {
+    max-width: 62ch;
+  }
+
+  .story__title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .story__subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .story__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .story__meta li {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-raised);
+  }
+
+  .story__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .story__body {
+    display: grid;
+    gap: 22px;
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .story__block {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.28fr) minmax(0, 1fr);
+    gap: 10px 32px;
+    align-items: start;
+  }
+
+  .story__block + .story__block {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .story__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  .story__text {
+    color: var(--text);
+    max-width: 68ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 760px) {
+    .story__block {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

@@ -10,7 +10,7 @@ import SectionLabel from "./SectionLabel.astro";
       {
         whatIDo.rows.map((row, i) => (
           <li class="what__row" data-reveal style={`--reveal-delay: ${i * 0.06}s`}>
-            <span class="what__num mono">0{i + 1}</span>
+            <span class="what__num">0{i + 1}</span>
             <h3 class="what__title">{row.title}</h3>
             <p class="what__text">{row.text}</p>
           </li>
@@ -54,19 +54,18 @@ import SectionLabel from "./SectionLabel.astro";
   }
 
   .what__num {
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--accent);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
   }
 
   .what__title {
-    font-size: clamp(30px, 4.4vw, 64px);
-    font-weight: 800;
-    font-stretch: 78%;
-    line-height: 0.98;
-    letter-spacing: -0.01em;
-    word-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     transition: transform 0.6s var(--ease), color 0.3s;
   }
 

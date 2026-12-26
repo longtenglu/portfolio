@@ -1,16 +1,22 @@
 ---
+import Header from "../components/Header.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../content/copy";
 ---
 
 <Base title={`Not found | ${site.name}`}>
+  <Header current="404" />
   <main class="nf container" id="main">
-    <p class="nf__code mono">404</p>
+    <p class="nf__code">Error 404</p>
     <h1 class="nf__title">Nothing here.</h1>
     <p class="nf__text">This page doesn't exist, or it moved.</p>
     <a class="btn" href="/">Back to the site</a>
   </main>
 </Base>
+
+<script>
+  import "../scripts/main.ts";
+</script>
 
 <style>
   .nf {
@@ -22,18 +28,18 @@ import { site } from "../content/copy";
   }
 
   .nf__code {
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    color: var(--accent);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
   }
 
   .nf__title {
-    font-size: clamp(48px, 9vw, 120px);
-    font-weight: 820;
-    font-stretch: 80%;
-    line-height: 0.95;
-    word-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 8vw, 104px);
+    font-weight: 450;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--accent);
   }
 
   .nf__text {
