@@ -92,7 +92,9 @@ Twitter, Slack) so the site stays shared by link only.
 the Marketing and content resume. Both PDFs in `public/resume/`
 (`Lu-Longteng-Resume-Programmes.pdf` and `Lu-Longteng-Resume.pdf`) are
 separately designed files generated outside this repo, email-only with no
-phone number.
+phone number. The earlier surname-last addresses
+(`/resume/Longteng-Lu-Resume.pdf` and `/resume/Longteng-Lu-Resume-Programmes.pdf`)
+permanently redirect to them in `vercel.json`, so saved links keep working.
 
 ## The share image and icons
 
