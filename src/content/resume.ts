@@ -1,6 +1,5 @@
-// Both public resumes shown on /resume, synced verbatim to the PDF dictionary
-// in the 2026-12-26-review resume build. Public copies stay email-only with
-// no phone number and no GitHub link.
+// Both public resumes shown on /resume match the two PDFs in public/resume/.
+// Public copies stay email-only with no phone number and no GitHub link.
 
 export type ResumeJob = {
   role: string;
@@ -21,6 +20,12 @@ export type ResumeSkill = {
   text: string;
 };
 
+export type ResumeVolunteering = {
+  role: string;
+  org: string;
+  dates: string;
+};
+
 export type ResumeEducation = {
   title: string;
   org: string;
@@ -36,6 +41,7 @@ export type ResumeVariant = {
   summary: string;
   experience: ResumeJob[];
   projects: ResumeProject[];
+  volunteering?: ResumeVolunteering[];
   skills: ResumeSkill[];
   education: ResumeEducation[];
 };
@@ -74,6 +80,7 @@ export const resume = {
   portfolioLabel: "Portfolio and films:",
   experienceHeading: "Experience",
   projectsHeading: "Project",
+  volunteeringHeading: "Volunteering",
   skillsHeading: "Skills",
   educationHeading: "Education",
   photoAlt: "Portrait of Lu Longteng in a black t-shirt",
@@ -98,9 +105,9 @@ export const resume = {
           points: [
             "Plan, coordinate and help deliver tax programmes and events, 10 so far.",
             "Manage stakeholders, schedules and delivery details for each programme.",
-            "Market each programme across LinkedIn, email campaigns (EDMs) and video.",
+            "Market each programme across LinkedIn, email (EDMs) and video.",
             "Helped with admin and filming at the 20th anniversary event (about 160 people) and edited the recap.",
-            "Set up the podcast room and filmed 10 interviews, with 8 edited and finished so far.",
+            "Set up the podcast room and filmed 10 interviews, with 8 edited so far.",
             AI_WORK,
             MASCOT,
           ],
@@ -128,6 +135,18 @@ export const resume = {
         },
       ],
       projects: SHARED_PROJECTS,
+      volunteering: [
+        {
+          role: "Volunteer Tutor",
+          org: "Club Rainbow, primary school children",
+          dates: "Jun - Oct 2018",
+        },
+        {
+          role: "Organising Chairman",
+          org: "Willing Hearts, class community service",
+          dates: "Jul 2018",
+        },
+      ],
       skills: [
         {
           title: "Programmes",

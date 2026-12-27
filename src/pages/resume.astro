@@ -159,6 +159,25 @@ const linkedinHost = site.linkedin.replace("https://www.", "").replace(/\/$/, ""
             ))}
           </section>
 
+          {
+            variant.volunteering && variant.volunteering.length > 0 && (
+              <section class="cv__section" aria-labelledby={`cv-volunteering-${variant.id}`}>
+                <h2 id={`cv-volunteering-${variant.id}`} class="cv__h2">{resume.volunteeringHeading}</h2>
+                {variant.volunteering.map((item) => (
+                  <article class="cv__item cv__item--tight">
+                    <div class="cv__row">
+                      <h3 class="cv__role">
+                        {item.role}
+                        <span>, {item.org}</span>
+                      </h3>
+                      <p class="cv__dates">{item.dates}</p>
+                    </div>
+                  </article>
+                ))}
+              </section>
+            )
+          }
+
           <section class="cv__section" aria-labelledby={`cv-skills-${variant.id}`}>
             <h2 id={`cv-skills-${variant.id}`} class="cv__h2">{resume.skillsHeading}</h2>
             {variant.skills.map((skill) => (
