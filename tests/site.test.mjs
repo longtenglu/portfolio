@@ -541,12 +541,33 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       assert.match(progText, /Programmes, Events & Communications/);
       assert.match(progText, /Singapore Citizen/);
       assert.match(progText, /Portfolio and films:/);
+      assert.match(progText, /Market each programme across LinkedIn, email \(EDMs\) and video\./);
+      assert.match(progText, /Set up the podcast room and filmed 10 interviews, with 8 edited so far\./);
       assert.match(progText, /matching over 500 people with suitable therapists/);
       assert.match(progText, /20th anniversary event \(about 160 people\)/);
+      assert.match(progText, /Volunteering/);
+      assert.match(progText, /Volunteer Tutor, Club Rainbow, primary school children/);
+      assert.match(progText, /Jun - Oct 2018/);
+      assert.match(progText, /Organising Chairman, Willing Hearts, class community service/);
+      assert.match(progText, /Jul 2018/);
       assert.match(progText, /Languages:\s*English and Chinese/);
       assert.doesNotMatch(progText, /github\.com/i);
       assert.doesNotMatch(progText, SG_PHONE_RX);
       assert.equal(await page.locator('#panel-programmes a[href*="github.com"]').count(), 0);
+
+      // Volunteering sits straight after Project and before Skills on Programmes.
+      const sectionOrder = await page.evaluate(() => {
+        const topOf = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id)).getBoundingClientRect().top;
+        return {
+          projects: topOf("cv-projects-programmes"),
+          volunteering: topOf("cv-volunteering-programmes"),
+          skills: topOf("cv-skills-programmes"),
+        };
+      });
+      assert.ok(
+        sectionOrder.projects < sectionOrder.volunteering && sectionOrder.volunteering < sectionOrder.skills,
+        "Volunteering sits between Project and Skills on Programmes resume",
+      );
 
       // Keyboard ArrowRight switches to Marketing and content.
       await progTab.focus();
@@ -562,6 +583,8 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       assert.match(mktText, /matching over 500 people with suitable therapists/);
       assert.match(mktText, /Languages:\s*English and Chinese/);
       assert.doesNotMatch(mktText, /20th anniversary event/i, "marketing resume omits anniversary event bullet");
+      assert.doesNotMatch(mktText, /Volunteering|Volunteer Tutor|Club Rainbow|Willing Hearts/i, "marketing resume omits volunteering");
+      assert.equal(await page.locator("#cv-volunteering-marketing").count(), 0, "marketing resume has no volunteering heading");
       assert.doesNotMatch(mktText, /github\.com/i);
     } finally {
       await context.close();
@@ -665,6 +688,8 @@ describe("truthfulness, banned claims and both resume PDFs", () => {
           "20th anniversary event",
           "three days to one",
           "EcoBuddy",
+          "Volunteer Tutor",
+          "Club Rainbow",
           "Languages",
           "English and Chinese",
         ],
@@ -686,7 +711,7 @@ describe("truthfulness, banned claims and both resume PDFs", () => {
           "Languages",
           "English and Chinese",
         ],
-        [/20th anniversary event/i, /\bMarketer\b/i],
+        [/20th anniversary event/i, /\bMarketer\b/i, /Volunteer/i],
       ],
     ])) {
       const raw = execFileSync("pdftotext", ["-raw", pdfPath, "-"], { encoding: "utf8" });
