@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Longteng Lu's portfolio website",
+  "description": "Lu Longteng's portfolio website",
   "engines": {
     "node": ">=22.23.4"
   },

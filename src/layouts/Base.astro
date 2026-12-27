@@ -16,7 +16,7 @@ const { title = site.title, description = site.description, bodyClass } = Astro.
 const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), site.url).toString();
 const shareImage = new URL("/og.png", site.url).toString();
 const shareImageAlt =
-  "Longteng Lu's name in blue serif type beside his portrait on cream: programmes, video and AI projects.";
+  "Lu Longteng's name in blue serif type beside a portrait on cream: programmes, video and AI projects.";
 
 // Only the Latin subsets are loaded; every word on the site is Latin.
 const latin =

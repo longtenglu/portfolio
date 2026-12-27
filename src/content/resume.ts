@@ -67,26 +67,26 @@ const SHARED_EDUCATION: ResumeEducation[] = [
 ];
 
 export const resume = {
-  title: "Longteng Lu: resume",
+  title: "Lu Longteng: resume",
   description:
-    "Resumes of Longteng Lu, Programme Executive at Tax Academy in Singapore: Programmes and communications, and Marketing and content.",
+    "Resumes of Lu Longteng, Programme Executive at Tax Academy in Singapore: Programmes and communications, and Marketing and content.",
   citizenship: "Singapore Citizen",
   portfolioLabel: "Portfolio and films:",
   experienceHeading: "Experience",
   projectsHeading: "Project",
   skillsHeading: "Skills",
   educationHeading: "Education",
-  photoAlt: "Portrait of Longteng Lu in a black t-shirt",
+  photoAlt: "Portrait of Lu Longteng in a black t-shirt",
   back: "Back to the site",
   switcherLabel: "Choose a resume version",
-  programmesPdfName: "Longteng-Lu-Resume-Programmes.pdf",
-  marketingPdfName: "Longteng-Lu-Resume.pdf",
+  programmesPdfName: "Lu-Longteng-Resume-Programmes.pdf",
+  marketingPdfName: "Lu-Longteng-Resume.pdf",
   variants: [
     {
       id: "programmes",
       tabLabel: "Programmes and communications",
       headline: "Programmes, Events & Communications",
-      pdfName: "Longteng-Lu-Resume-Programmes.pdf",
+      pdfName: "Lu-Longteng-Resume-Programmes.pdf",
       downloadLabel: "Download PDF (Programmes)",
       summary:
         "Programme executive with a psychology degree who coordinates events from preparation to delivery, and makes the posts, emails and videos that promote them.",
@@ -156,7 +156,7 @@ export const resume = {
       id: "marketing",
       tabLabel: "Marketing and content",
       headline: "Marketing, Content & Video",
-      pdfName: "Longteng-Lu-Resume.pdf",
+      pdfName: "Lu-Longteng-Resume.pdf",
       downloadLabel: "Download PDF (Marketing)",
       summary:
         "Programme executive who markets events from first draft to finished video, with a psychology degree and AI workflows that speed up the work.",

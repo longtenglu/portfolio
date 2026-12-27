@@ -15,10 +15,10 @@ import podcastTenthShoot from "../assets/podcast/03-tenth-shoot.jpg";
 import intlTaxCountdown from "../assets/publicity/intl-tax-countdown-poster.png";
 
 export const site = {
-  name: "Longteng Lu",
-  title: "Longteng Lu: programmes, video and AI projects",
+  name: "Lu Longteng",
+  title: "Lu Longteng: programmes, video and AI projects",
   description:
-    "Portfolio of Longteng Lu, Programme Executive at Tax Academy in Singapore. I coordinate events from planning to delivery, make the posts, emails and videos that promote them, and build practical AI workflows.",
+    "Portfolio of Lu Longteng, Programme Executive at Tax Academy in Singapore. I coordinate events from planning to delivery, make the posts, emails and videos that promote them, and build practical AI workflows.",
   location: "Based in Singapore",
   email: "prestonlult@gmail.com",
   github: "https://github.com/longtenglu",
@@ -75,7 +75,7 @@ export const hero = {
   sub: "Programme Executive at Tax Academy in Singapore. I coordinate events from planning to delivery, and make the posts, emails and videos that promote them.",
   primaryCta: { label: "Selected work", href: "#selected-work" },
   secondaryCta: { label: "Resume", href: "/resume" },
-  portraitAlt: "Portrait of Longteng Lu in a black t-shirt",
+  portraitAlt: "Portrait of Lu Longteng in a black t-shirt",
 };
 
 export const featured = {
@@ -127,7 +127,7 @@ export const about = {
   ],
   resumeView: "View both resumes",
   resumeDownload: "Download programmes resume (PDF)",
-  headshotAlt: "Portrait of Longteng Lu in a black t-shirt",
+  headshotAlt: "Portrait of Lu Longteng in a black t-shirt",
 };
 
 export const whatIDo = {
