@@ -665,6 +665,8 @@ describe("truthfulness, banned claims and both resume PDFs", () => {
           "20th anniversary event",
           "three days to one",
           "EcoBuddy",
+          "Volunteer Tutor",
+          "Club Rainbow",
           "Languages",
           "English and Chinese",
         ],
@@ -686,7 +688,7 @@ describe("truthfulness, banned claims and both resume PDFs", () => {
           "Languages",
           "English and Chinese",
         ],
-        [/20th anniversary event/i, /\bMarketer\b/i],
+        [/20th anniversary event/i, /\bMarketer\b/i, /Volunteer/i],
       ],
     ])) {
       const raw = execFileSync("pdftotext", ["-raw", pdfPath, "-"], { encoding: "utf8" });
