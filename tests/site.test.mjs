@@ -17,9 +17,9 @@ import { serveDir } from "../scripts/lib/static.mjs";
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
 const ASSETS_DIR = fileURLToPath(new URL("../src/assets", import.meta.url));
 const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
-const RESUME_MARKETING_PDF = fileURLToPath(new URL("../public/resume/Longteng-Lu-Resume.pdf", import.meta.url));
+const RESUME_MARKETING_PDF = fileURLToPath(new URL("../public/resume/Lu-Longteng-Resume.pdf", import.meta.url));
 const RESUME_PROGRAMMES_PDF = fileURLToPath(
-  new URL("../public/resume/Longteng-Lu-Resume-Programmes.pdf", import.meta.url),
+  new URL("../public/resume/Lu-Longteng-Resume-Programmes.pdf", import.meta.url),
 );
 const ALL_PAGES = ["/", "/programmes", "/video", "/ai-projects", "/resume"];
 
@@ -213,7 +213,7 @@ describe("navigation, legacy links and first-paint visibility", () => {
               hasTrackCode: /\bT[123]\b/.test(headerText),
             };
           });
-          assert.match(check.brandText, /^Longteng Lu/);
+          assert.match(check.brandText, /^Lu Longteng/);
           assert.equal(check.hasBracket, false, `${route} header has no bracket logo`);
           assert.equal(check.hasTrackCode, false, `${route} header has no T1/T2/T3 label`);
           assert.ok(check.email && check.email.width > 20 && check.email.height > 20, `${route} at ${width}px has Email`);
@@ -364,7 +364,7 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       );
       assert.ok(downloadHrefs.length >= 2);
       for (const href of downloadHrefs) {
-        assert.equal(href, "/resume/Longteng-Lu-Resume-Programmes.pdf");
+        assert.equal(href, "/resume/Lu-Longteng-Resume-Programmes.pdf");
       }
 
       // Updated wording in Experience.
@@ -535,7 +535,7 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       const progTab = page.locator('[data-resume-tab="programmes"]');
       const mktTab = page.locator('[data-resume-tab="marketing"]');
       assert.equal(await progTab.getAttribute("aria-selected"), "true");
-      assert.equal(await page.locator("[data-resume-download]").getAttribute("href"), "/resume/Longteng-Lu-Resume-Programmes.pdf");
+      assert.equal(await page.locator("[data-resume-download]").getAttribute("href"), "/resume/Lu-Longteng-Resume-Programmes.pdf");
 
       const progText = await page.locator("#panel-programmes").innerText();
       assert.match(progText, /Programmes, Events & Communications/);
@@ -552,7 +552,7 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       await progTab.focus();
       await page.keyboard.press("ArrowRight");
       assert.equal(await mktTab.getAttribute("aria-selected"), "true");
-      assert.equal(await page.locator("[data-resume-download]").getAttribute("href"), "/resume/Longteng-Lu-Resume.pdf");
+      assert.equal(await page.locator("[data-resume-download]").getAttribute("href"), "/resume/Lu-Longteng-Resume.pdf");
       assert.equal(await page.locator("#panel-marketing").isVisible(), true);
       assert.equal(await page.locator("#panel-programmes").isVisible(), false);
 
@@ -572,8 +572,8 @@ describe("Programmes, Video, AI projects and Resumes", () => {
     try {
       assert.equal(await noJs.page.locator("#panel-programmes").isVisible(), true);
       assert.equal(await noJs.page.locator("#panel-marketing").isVisible(), true);
-      assert.equal(await noJs.page.locator('a[href="/resume/Longteng-Lu-Resume-Programmes.pdf"]').count() >= 1, true);
-      assert.equal(await noJs.page.locator('a[href="/resume/Longteng-Lu-Resume.pdf"]').count() >= 1, true);
+      assert.equal(await noJs.page.locator('a[href="/resume/Lu-Longteng-Resume-Programmes.pdf"]').count() >= 1, true);
+      assert.equal(await noJs.page.locator('a[href="/resume/Lu-Longteng-Resume.pdf"]').count() >= 1, true);
     } finally {
       await noJs.context.close();
     }

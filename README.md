@@ -1,6 +1,6 @@
 # portfolio
 
-Longteng Lu's portfolio website: <https://longtenglu.vercel.app>
+Lu Longteng's portfolio website: <https://longtenglu.vercel.app>
 
 A static [Astro](https://astro.build) site in TypeScript. No server code, no
 trackers, no analytics. Organized around Home plus three focused pages
@@ -90,9 +90,11 @@ Twitter, Slack) so the site stays shared by link only.
 
 `/resume` offers both the Programmes and communications resume (default) and
 the Marketing and content resume. Both PDFs in `public/resume/`
-(`Longteng-Lu-Resume-Programmes.pdf` and `Longteng-Lu-Resume.pdf`) are
+(`Lu-Longteng-Resume-Programmes.pdf` and `Lu-Longteng-Resume.pdf`) are
 separately designed files generated outside this repo, email-only with no
-phone number.
+phone number. The earlier surname-last addresses
+(`/resume/Longteng-Lu-Resume.pdf` and `/resume/Longteng-Lu-Resume-Programmes.pdf`)
+permanently redirect to them in `vercel.json`, so saved links keep working.
 
 ## The share image and icons
 

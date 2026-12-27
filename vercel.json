@@ -4,6 +4,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/resume/Longteng-Lu-Resume.pdf",
+      "destination": "/resume/Lu-Longteng-Resume.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume/Longteng-Lu-Resume-Programmes.pdf",
+      "destination": "/resume/Lu-Longteng-Resume-Programmes.pdf",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
