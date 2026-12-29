@@ -13,8 +13,8 @@ import { fileURLToPath } from "node:url";
 
 const BUILD_SCRIPT = fileURLToPath(new URL("../scripts/media/build-media.mjs", import.meta.url));
 
-/** @typedef {{ path: string, fingerprint: string | null, sha256: string, width?: number, url: string | null }} OutputFile */
-/** @typedef {{ videos: Record<string, { full: OutputFile, preview: OutputFile, poster: OutputFile }>, stills: Record<string, OutputFile> }} Manifest */
+/** @typedef {{ path: string, fingerprint: string | null, sha256: string, width?: number, duration?: number, url: string | null }} OutputFile */
+/** @typedef {{ videos: Record<string, { orientation?: string, full: OutputFile, preview: OutputFile, poster: OutputFile }>, stills: Record<string, OutputFile> }} Manifest */
 /** @typedef {{ poster: number, crop: string, full: [number, number] }} Settings */
 
 /** @type {Settings} */
@@ -221,6 +221,33 @@ test("build-media re-encodes an output when its settings change and handles mani
     for (const name of Object.keys(beforeForce)) {
       assert.notEqual(forcedMtimes[name], beforeForce[name], `--force re-encodes ${name}`);
     }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("build-media supports 4:5 orientation and trimEnd", () => {
+  const root = setup();
+  try {
+    writeFileSync(
+      path.join(root, "scripts/media/videos.mjs"),
+      `export const VIDEOS = [
+  { id: "clip", orientation: "4:5", poster: 0.3, preview: { start: 0.1, duration: 0.8 }, trimEnd: 1.5 },
+];
+export const STILLS = [];
+export const SIZES = {
+  landscape: { full: [320, 180], preview: [160, 90], poster: [160, 90] },
+  portrait: { full: [180, 320], preview: [90, 160], poster: [90, 160] },
+  "4:5": { full: [160, 200], preview: [80, 100], poster: [80, 100] },
+  still: [96, 120],
+};
+export const LOUDNESS = { integrated: -14, tolerance: 0.5, truePeakLimit: -1.5, ceiling: -2.5 };
+`,
+    );
+    run(root);
+    const clip = readManifest(root).videos.clip;
+    assert.equal(clip.orientation, "4:5");
+    assert.ok(clip.full.duration !== undefined && clip.full.duration <= 1.65, `expected trimmed duration <= 1.65s, got ${clip.full.duration}`);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

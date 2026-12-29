@@ -22,36 +22,31 @@ const video = getVideo(ecobuddy.videoId);
             {ecobuddy.meta.map((tag) => <li>{tag}</li>)}
           </ul>
         </div>
-        <div class="eco__actions">
-          <a class="btn" href={ecobuddy.appHref} target="_blank" rel="noopener noreferrer">
-            {ecobuddy.appLabel}
-            <span class="visually-hidden">(opens in a new tab)</span>
-            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
-              <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" fill="none" stroke-width="1.4" />
-            </svg>
-          </a>
-          <a class="btn btn--ghost" href={ecobuddy.githubHref} target="_blank" rel="noopener noreferrer">
-            {ecobuddy.githubLabel}
-            <span class="visually-hidden">(opens in a new tab)</span>
-            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
-              <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" fill="none" stroke-width="1.4" />
-            </svg>
-          </a>
-          <button class="btn btn--ghost eco__watch" type="button" data-video-open={ecobuddy.videoId}>
-            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-            </svg>
-            {ecobuddy.watchLabel}
-          </button>
+        <div class="eco__head-right">
+          <div class="eco__thumb">
+            <VideoButton id={ecobuddy.videoId} title={ecobuddy.title} media={video} />
+          </div>
+          <div class="eco__actions">
+            <a class="btn" href={ecobuddy.appHref} target="_blank" rel="noopener noreferrer">
+              {ecobuddy.appLabel}
+              <span class="visually-hidden">(opens in a new tab)</span>
+              <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" fill="none" stroke-width="1.4" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href={ecobuddy.githubHref} target="_blank" rel="noopener noreferrer">
+              {ecobuddy.githubLabel}
+              <span class="visually-hidden">(opens in a new tab)</span>
+              <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" fill="none" stroke-width="1.4" />
+              </svg>
+            </a>
+          </div>
         </div>
       </header>
 
       <div class="case__body">
-        <div>
-          <VideoButton id={ecobuddy.videoId} title={ecobuddy.title} media={video} />
-        </div>
-
-        <div class="case__block">
+        <div class="case__block case__block--first">
           <h3 class="case__label">What it is</h3>
           <p class="case__text">{ecobuddy.whatItIs}</p>
         </div>
@@ -116,10 +111,10 @@ const video = getVideo(ecobuddy.videoId);
 
   .case__head {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px 32px;
+    gap: 24px 36px;
     padding: clamp(24px, 3vw, 36px);
     border-bottom: 1px solid var(--line);
     background: var(--bg);
@@ -127,6 +122,7 @@ const video = getVideo(ecobuddy.videoId);
 
   .case__head-main {
     max-width: 62ch;
+    min-width: 0;
   }
 
   .case__eyebrow {
@@ -169,15 +165,29 @@ const video = getVideo(ecobuddy.videoId);
     background: var(--bg-raised);
   }
 
+  .eco__head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex: none;
+  }
+
+  .eco__thumb {
+    width: min(320px, 100%);
+  }
+
   .eco__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
+    justify-content: flex-end;
   }
 
-  .eco__watch svg {
-    color: var(--accent);
+  .case__block--first {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .case__body {
@@ -297,6 +307,25 @@ const video = getVideo(ecobuddy.videoId);
   }
 
   @media (max-width: 760px) {
+    .case__head {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .eco__head-right {
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .eco__thumb {
+      width: 100%;
+    }
+
+    .eco__actions {
+      justify-content: flex-start;
+    }
+
     .case__block {
       grid-template-columns: 1fr;
       gap: 8px;
