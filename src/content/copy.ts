@@ -263,6 +263,8 @@ export type VideoCopy = {
   line: string;
   /** One short line of what I did on the film, in plain words. */
   credit: string;
+  /** Optional month and year for dated promos and event films. */
+  date?: string;
   /** Optional anchor or path to a case study for this film. */
   caseStudyHref?: string;
   films?: Film[];
@@ -270,12 +272,19 @@ export type VideoCopy = {
 
 export const videos = {
   heading: "Selected videos",
-  intro: "Films I made to promote programmes, record a study trip and share expert interviews.",
+  intro: "Event recaps, a study trip, a programme promo and a mascot film.",
   hint: "Hover for a preview, click to watch with sound.",
   hintTouch: "Tap any film to watch it with sound.",
   play: "Play",
   close: "Close",
   items: [
+    {
+      id: "anniversary-recap",
+      title: "20th Anniversary Dinner Reception Recap",
+      date: "July 2026",
+      line: "Recap of Tax Academy's 20th anniversary dinner reception, attended by about 160 people. I helped with admin and filming, and edited the film.",
+      credit: "Admin, filming and edit",
+    },
     {
       id: "claude-for-tax-professionals",
       title: "Claude for Tax Professionals",
@@ -290,31 +299,242 @@ export const videos = {
       credit: "Concept and edit, with motion graphics built in HyperFrames",
     },
     {
-      id: "podcast-economic-substance",
-      title: "Tax Academy podcast",
-      line: "A short clip from one of ten interviews filmed in a small office.",
-      credit: "Filmed and edited by me. Hosted by a colleague. Sound cleaned by an outside engineer.",
-      caseStudyHref: "/video#case-podcast-room",
-    },
-    {
-      id: "bear-series",
-      title: "The bear mascot travel series",
-      line: "A mascot travels to conferences in Amsterdam and Munich in three films I directed and edited.",
-      credit: "Directed and edited, using conference photos and motion graphics built in code",
-      films: [
-        { id: "bear-amsterdam-pre", title: "Amsterdam, before the trip" },
-        { id: "bear-amsterdam-during", title: "Amsterdam, during the trip" },
-        { id: "bear-munich", title: "Bear to Munich" },
-      ],
-    },
-    {
       id: "china-trip",
       title: "China trip recap",
       line: "Five cities in fifteen days on a research and exchange study, assembled in code as an editorial recap.",
       credit: "Story, information design and a code-built edit",
       caseStudyHref: "/video#case-china-trip",
     },
+    {
+      id: "atp-promo",
+      title: "Advanced Tax Programme Promo",
+      date: "June 2026",
+      line: "A promo for Tax Academy's Advanced Tax Programme, with motion graphics and voiceover.",
+      credit: "Edited by me",
+    },
+    {
+      id: "bear-munich",
+      title: "Bear to Munich",
+      line: "Tax Academy's mascot travels to the International Tax Conference in Munich, told through conference photos and motion graphics.",
+      credit: "Directed and edited, using conference photos and motion graphics built in code",
+    },
   ] satisfies VideoCopy[] as VideoCopy[],
+};
+
+export type VideoGroup = {
+  id: string;
+  heading: string;
+  items: VideoCopy[];
+};
+
+export const moreVideos: {
+  id: string;
+  heading: string;
+  intro: string;
+  groups: VideoGroup[];
+} = {
+  id: "more-films",
+  heading: "More films",
+  intro: "More event recaps, programme promos, interviews and mascot films.",
+  groups: [
+    {
+      id: "event-recaps",
+      heading: "Event recaps",
+      items: [
+        {
+          id: "scciob-mou",
+          title: "TA x SCCIOB MOU Signing",
+          date: "November 2026",
+          line: "Highlights from the Tax Academy and SCCIOB memorandum of understanding signing ceremony.",
+          credit: "Edited by me",
+        },
+      ],
+    },
+    {
+      id: "programme-promos",
+      heading: "Programme promos",
+      items: [
+        {
+          id: "iivt-early-bird",
+          title: "IIVT Early Bird Promo",
+          date: "September 2026",
+          line: "Countdown promo for the October 2026 Integrated IP, Valuation and Tax programme (early-bird deadline: 18 September 2026).",
+          credit: "Edited by me",
+        },
+        {
+          id: "wenz-promo",
+          title: "Wenz UHNWI Masterclass Promo",
+          date: "October 2026",
+          line: "Professor Dr Martin Wenz introduces the two-day masterclass on international taxation of UHNWI, family offices and trusts.",
+          credit: "Edited by me",
+        },
+        {
+          id: "stari-vincent-promo",
+          title: "STARI Conference: Vincent Ooi Promo",
+          date: "July 2026",
+          line: "Asst Prof Vincent Ooi previews the 31 July 2026 STARI Annual Conference keynote and four panel topics.",
+          credit: "Edited by me",
+        },
+        {
+          id: "rosenbloom-promo",
+          title: "David Rosenbloom Masterclass Promo",
+          date: "July 2026",
+          line: "Professor H. David Rosenbloom previews the 31 August to 2 September 2026 international tax masterclass, edited from a Zoom call.",
+          credit: "Edited by me",
+        },
+      ],
+    },
+    {
+      id: "interviews-tributes",
+      heading: "Interviews and tributes",
+      items: [
+        {
+          id: "e-filing-interview",
+          title: "Income Tax E-Filing Street Interview",
+          date: "April 2026",
+          line: "Street interview at Revenue House on the 18 April 2026 e-filing deadline, closing with a Basic Income Tax Course (Intake 1/2026) promo.",
+          credit: "Edited by me",
+        },
+        {
+          id: "farewell-tribute",
+          title: "Farewell Tribute",
+          date: "July 2026",
+          line: "A tribute film marking the outgoing chairman's six years with Tax Academy (2020 to 2026).",
+          credit: "Edited by me",
+        },
+      ],
+    },
+    {
+      id: "mascot-films",
+      heading: "Mascot films",
+      items: [
+        {
+          id: "bear-amsterdam-during",
+          title: "TA Bear to Amsterdam (During the Trip)",
+          date: "May 2026",
+          line: "Tax Academy's mascot reports from a conference trip to Amsterdam, using trip photos and motion graphics.",
+          credit: "Directed and edited, using conference photos and motion graphics built in code",
+        },
+        {
+          id: "bear-conference",
+          title: "TA Bears to the conference",
+          date: "May 2026",
+          line: "Tax Academy's two bear mascots head on a treasure hunt to the conference venue.",
+          credit: "Edited by me",
+        },
+      ],
+    },
+  ],
+};
+
+export type PodcastEpisode = {
+  id: string;
+  guest: string;
+  topic: string;
+  kind: "Published clip" | "Preview";
+  fullDuration: string;
+  note?: string;
+};
+
+export const podcastSection = {
+  id: "podcast",
+  legacyId: "case-podcast-room",
+  heading: "Tax Academy podcast",
+  subtitle: "Ten interviews filmed in a small office, eight finished so far.",
+  meta: ["10 filmed", "8 finished", "125 minutes finished"],
+  contributionLabel: "What I did",
+  contribution:
+    "I set up the camera, lighting and seating, filmed ten interviews and edited the eight finished so far. A colleague hosted.",
+  problemLabel: "The setup",
+  problem:
+    "Tax Academy wanted to film interviews in a small white office with a table, two chairs and two microphones. The first episode came out dark, and my crop cut off the sign on the wall.",
+  decisionsLabel: "Shoot by shoot",
+  decisions: [
+    "Second shoot: a brighter picture, the whole sign in frame, and a plant.",
+    "Third shoot: a second camera for closer shots.",
+    "Fourth shoot: 4K, a warm lamp on the table, and a separate channel for each microphone, which an audio specialist had advised.",
+    "Latest episode: an outside engineer cleaned the sound.",
+  ],
+  learnedLabel: "What was learned",
+  learned: "Film one, watch it back, and fix the clearest problem before the next.",
+  stills: [
+    {
+      image: podcastEmptyRoom,
+      caption: "The room before.",
+      alt: "Empty white office in September, with an oval table, two mesh chairs, boom arms and an audio interface.",
+    },
+    {
+      image: podcastAudioInterface,
+      caption: "Two microphones, one channel each.",
+      alt: "Red audio interface on the table with two microphone cables plugged into separate input channels.",
+    },
+    {
+      image: podcastTenthShoot,
+      caption: "The tenth shoot.",
+      alt: "Guest speaking at the microphone in the lit podcast room on the tenth shoot, with a warm table lamp glowing on the table.",
+    },
+  ] satisfies CaseStudyStill[] as CaseStudyStill[],
+  episodesHeading: "Finished episodes",
+  episodesIntro:
+    "Previews run up to 60 seconds each. The published vertical clip from Vincent Ooi's episode plays in full.",
+  episodes: [
+    {
+      id: "podcast-economic-substance",
+      guest: "Vincent Ooi",
+      topic: "Economic substance and international tax (published clip).",
+      kind: "Published clip",
+      fullDuration: "22:09",
+    },
+    {
+      id: "podcast-schon",
+      guest: "Prof. Dr. Wolfgang Schön",
+      topic: "Why international businesses care most about certainty and avoiding double tax.",
+      kind: "Preview",
+      fullDuration: "9:51",
+    },
+    {
+      id: "podcast-pistone",
+      guest: "Prof. Dr. Pasquale Pistone",
+      topic: "Why taxpayers hold fundamental rights in cross-border tax disputes.",
+      kind: "Preview",
+      fullDuration: "16:34",
+    },
+    {
+      id: "podcast-gepp",
+      guest: "Mr Ignacio Gepp",
+      topic: "Why trust between people cannot be replaced by AI.",
+      kind: "Preview",
+      fullDuration: "13:49",
+    },
+    {
+      id: "podcast-septriadi",
+      guest: "Danny Septriadi",
+      topic: "Why future tax practitioners must combine tax principles with technology.",
+      kind: "Preview",
+      fullDuration: "11:16",
+    },
+    {
+      id: "podcast-koh",
+      guest: "Associate Professor Darren Koh",
+      topic: "Why curious problem-solvers should give tax a second look.",
+      kind: "Preview",
+      fullDuration: "20:15",
+    },
+    {
+      id: "podcast-de-la-feria",
+      guest: "Professor Rita de la Feria",
+      topic: "Why wealth and inheritance taxes are declining despite high inequality.",
+      kind: "Preview",
+      fullDuration: "19:01",
+    },
+    {
+      id: "podcast-rosenbloom",
+      guest: "Professor David Rosenbloom",
+      topic: "Why international tax rules need simplicity over complex tailoring.",
+      kind: "Preview",
+      fullDuration: "12:02",
+    },
+  ] satisfies PodcastEpisode[] as PodcastEpisode[],
 };
 
 export type CaseStudyStill = {
@@ -360,44 +580,8 @@ export const caseStudies: CaseStudy[] = [
       "Real spoken lines carry more weight than polished slide text, even when the phrasing is informal. Inspecting frames at real phone width (390 px) catches face overlaps and tiny text that look fine on a desktop monitor. Keeping the timeline in code let nine rounds of notes land without breaking audio sync.",
   },
   {
-    id: "case-podcast-room",
-    num: "02",
-    track: "video",
-    title: "Setting up a podcast room",
-    subtitle: "Ten interviews filmed in a small office, eight finished so far.",
-    meta: ["10 filmed, 8 finished", "125 minutes finished"],
-    videoId: "podcast-economic-substance",
-    watchLabel: "Watch clip",
-    problem:
-      "Tax Academy wanted to film interviews in a small white office with a table, two chairs and two microphones. A colleague hosted. I set up the camera, lighting and seating, then filmed and edited the episodes. The first one came out dark, and my crop cut off the sign on the wall.",
-    decisions: [
-      "Second shoot: a brighter picture, the whole sign in frame, and a plant.",
-      "Third shoot: a second camera for closer shots.",
-      "Fourth shoot: 4K, a warm lamp on the table, and a separate channel for each microphone, which an audio specialist had advised.",
-      "Latest episode: an outside engineer cleaned the sound.",
-    ],
-    learned: "Film one, watch it back, and fix the clearest problem before the next.",
-    stills: [
-      {
-        image: podcastEmptyRoom,
-        caption: "The empty room, September.",
-        alt: "Empty white office in September, with an oval table, two mesh chairs, boom arms and an audio interface.",
-      },
-      {
-        image: podcastAudioInterface,
-        caption: "Two microphones, one channel each.",
-        alt: "Red audio interface on the table with two microphone cables plugged into separate input channels.",
-      },
-      {
-        image: podcastTenthShoot,
-        caption: "The tenth shoot.",
-        alt: "Guest speaking at the microphone in the lit podcast room on the tenth shoot, with a warm table lamp glowing on the table.",
-      },
-    ],
-  },
-  {
     id: "case-china-trip",
-    num: "03",
+    num: "02",
     track: "video",
     title: "China trip recap",
     subtitle: "Five cities in fifteen days, edited as a 77-second vertical film built in code.",

@@ -15,11 +15,12 @@ interface Props {
 
 const { id, title, media, compact = false } = Astro.props;
 const landscape = media.orientation === "landscape";
+const fourFive = media.orientation === "4:5";
 const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with sound`;
 ---
 
 <button
-  class:list={["vbtn", compact ? "vbtn--compact" : landscape ? "vbtn--landscape" : "vbtn--portrait"]}
+  class:list={["vbtn", compact ? "vbtn--compact" : landscape ? "vbtn--landscape" : fourFive ? "vbtn--four-five" : "vbtn--portrait"]}
   type="button"
   data-video-open={id}
   data-preview-host
@@ -30,7 +31,7 @@ const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with 
       src={media.poster}
       alt=""
       width={landscape ? 1280 : 720}
-      height={landscape ? 720 : 1280}
+      height={landscape ? 720 : fourFive ? 900 : 1280}
       loading="lazy"
       decoding="async"
     />
@@ -78,6 +79,7 @@ const label = `${videos.play} ${title}, ${formatDuration(media.duration)}, with 
     aspect-ratio: 9 / 16;
   }
 
+  .vbtn--four-five .vbtn__frame,
   .vbtn--compact .vbtn__frame {
     aspect-ratio: 4 / 5;
   }

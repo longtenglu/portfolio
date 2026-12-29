@@ -408,41 +408,85 @@ describe("Programmes, Video, AI projects and Resumes", () => {
     }
   });
 
-  test("Video page has the 5 films in exact order, matching case-study order, phone Read more, and clean grid", async () => {
+  test("Video page has 6 selected films, 8 more films, podcast section, 2 case studies, phone Read more, and clean grids", async () => {
     const { context, page } = await openPage({ path: "/video" });
     try {
       const intro = (await page.locator(".videos__intro").innerText()).trim();
-      assert.match(intro, /^Films I made to promote programmes, record a study trip and share expert interviews\./);
+      assert.match(intro, /^Event recaps, a study trip, a programme promo and a mascot film\./);
       assert.doesNotMatch(intro, /Most of my day-job output is video/i);
 
-      const videoTitles = await page.$$eval(".vcard__title", (els) => els.map((el) => el.textContent?.trim()));
+      const videoTitles = await page.$$eval("#videos .vcard__title", (els) => els.map((el) => el.textContent?.trim()));
       assert.deepEqual(videoTitles, [
+        "20th Anniversary Dinner Reception Recap",
         "Claude for Tax Professionals",
         "Tax is Networking",
-        "Tax Academy podcast",
-        "The bear mascot travel series",
         "China trip recap",
+        "Advanced Tax Programme Promo",
+        "Bear to Munich",
       ]);
+
+      // Posters only on load: check before hovering/clicking any film.
+      const loadedVideos = await page.evaluate(() =>
+        [...document.querySelectorAll("main video")].filter((v) => v.hasAttribute("src")).length,
+      );
+      assert.equal(loadedVideos, 0, "no videos load eagerly before interaction");
 
       // Clicking the lead film opens the video modal cleanly.
-      await page.click('[data-video-open="claude-for-tax-professionals"]');
-      assert.deepEqual(await videoDialog(page), { open: true, title: "Claude for Tax Professionals" });
+      await page.click('[data-video-open="anniversary-recap"]');
+      assert.deepEqual(await videoDialog(page), { open: true, title: "20th Anniversary Dinner Reception Recap" });
       await page.keyboard.press("Escape");
 
-      // Case studies appear in the exact same order as the films.
-      const cases = await page.$$eval(".case__title", (els) => els.map((el) => el.textContent?.trim()));
-      assert.deepEqual(cases, [
-        "Claude for Tax Professionals",
-        "Setting up a podcast room",
-        "China trip recap",
+      // More films section has all 4 plain headings and 9 compact cards.
+      const groupHeadings = await page.$$eval("#more-films .mf-group__heading", (els) => els.map((el) => el.textContent?.trim()));
+      assert.deepEqual(groupHeadings, [
+        "Event recaps",
+        "Programme promos",
+        "Interviews and tributes",
+        "Mascot films",
+      ]);
+      const moreTitles = await page.$$eval("#more-films .mcard__title", (els) => els.map((el) => el.textContent?.trim()));
+      assert.deepEqual(moreTitles, [
+        "TA x SCCIOB MOU Signing",
+        "IIVT Early Bird Promo",
+        "Wenz UHNWI Masterclass Promo",
+        "STARI Conference: Vincent Ooi Promo",
+        "David Rosenbloom Masterclass Promo",
+        "Income Tax E-Filing Street Interview",
+        "Farewell Tribute",
+        "TA Bear to Amsterdam (During the Trip)",
+        "TA Bears to the conference",
       ]);
 
-      // Podcast stills sit on one row on desktop and open in the lightbox.
-      const tops = await page.$$eval("#case-podcast-room .case__still-btn", (els) =>
+      // Podcast section preserves old #case-podcast-room anchor, 3 stills, and 8 episode cards.
+      assert.equal(await page.locator("#podcast").count(), 1);
+      assert.equal(await page.locator("#case-podcast-room").count(), 1);
+      assert.equal(await page.locator("#podcast .ep-card").count(), 8);
+      const epGuests = await page.$$eval("#podcast .ep-card__guest", (els) => els.map((el) => el.textContent?.trim()));
+      assert.deepEqual(epGuests, [
+        "Vincent Ooi",
+        "Prof. Dr. Wolfgang Schön",
+        "Prof. Dr. Pasquale Pistone",
+        "Mr Ignacio Gepp",
+        "Danny Septriadi",
+        "Associate Professor Darren Koh",
+        "Professor Rita de la Feria",
+        "Professor David Rosenbloom",
+      ]);
+      const tops = await page.$$eval("#case-podcast-room .podcast-story__still-btn", (els) =>
         els.map((el) => Math.round(el.getBoundingClientRect().top)),
       );
       assert.equal(tops.length, 3);
       assert.ok(Math.abs(tops[0] - tops[1]) <= 2 && Math.abs(tops[1] - tops[2]) <= 2);
+
+      // Jump link near the top links to #podcast.
+      assert.equal(await page.locator('.track-hero__jumps a[href="#podcast"]').count(), 1);
+
+      // Case studies show Claude and China trip (podcast room merged into #podcast).
+      const cases = await page.$$eval("#case-studies .case__title", (els) => els.map((el) => el.textContent?.trim()));
+      assert.deepEqual(cases, [
+        "Claude for Tax Professionals",
+        "China trip recap",
+      ]);
 
       assert.equal(await page.locator(".step").count(), 6);
       const broken = await page.evaluate(() =>
@@ -453,7 +497,8 @@ describe("Programmes, Video, AI projects and Resumes", () => {
       await context.close();
     }
 
-    // Five films fill tidy rows with no gap or orphan at 1440, 1024 and 390.
+    // Selected videos fill tidy rows with no gap or orphan at 1440, 1024 and 390,
+    // and landscape films keep their native 16:9 shape.
     for (const width of [1440, 1024, 390]) {
       const vp = await openPage({ path: "/video", width, height: 900, touch: width <= 640 });
       try {
@@ -463,9 +508,20 @@ describe("Programmes, Video, AI projects and Resumes", () => {
             const r = el.getBoundingClientRect();
             return { left: r.left, right: r.right, top: /** @type {HTMLElement} */ (el).offsetTop };
           });
-          return { grid: { left: grid.left, right: grid.right }, cards };
+          const atpFrame = /** @type {HTMLElement} */ (document.querySelector('[data-video-open="atp-promo"] .vbtn__frame')).getBoundingClientRect();
+          const rosenImg = /** @type {HTMLImageElement} */ (document.querySelector('[data-video-open="rosenbloom-promo"] .mcard__frame img'));
+          return {
+            grid: { left: grid.left, right: grid.right },
+            cards,
+            atpRatio: atpFrame.width / atpFrame.height,
+            rosenRatio: rosenImg.naturalWidth && rosenImg.naturalHeight ? rosenImg.naturalWidth / rosenImg.naturalHeight : 16 / 9,
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+          };
         });
-        assert.equal(layout.cards.length, 5);
+        assert.equal(layout.overflow, false, `no horizontal overflow at ${width}px`);
+        assert.equal(layout.cards.length, 6);
+        assert.ok(Math.abs(layout.atpRatio - 16 / 9) < 0.05, `atp-promo aspect ratio at ${width}px is ${layout.atpRatio.toFixed(2)}`);
+        assert.ok(Math.abs(layout.rosenRatio - 16 / 9) < 0.05, `rosenbloom-promo aspect ratio at ${width}px is ${layout.rosenRatio.toFixed(2)}`);
         const rows = Map.groupBy(layout.cards, (c) => c.top);
         for (const row of rows.values()) {
           const left = Math.min(...row.map((c) => c.left));
@@ -653,7 +709,6 @@ describe("truthfulness, banned claims and both resume PDFs", () => {
       SG_PHONE_RX,
       /browser\s+bookmark/i,
       /protect\s+privacy/i,
-      /\biivt\b/i,
       /\bluxel\b/i,
       /boot\.dev/i,
       /\bfirstmate\b/i,

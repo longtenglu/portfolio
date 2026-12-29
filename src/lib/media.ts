@@ -31,7 +31,7 @@ export function getVideo(id: string) {
   if (!entry) throw new Error(`No media for "${id}". Run npm run media:build.`);
   return {
     id,
-    orientation: entry.orientation as "landscape" | "portrait",
+    orientation: entry.orientation as "landscape" | "portrait" | "4:5",
     src: mediaUrl(entry.full),
     preview: mediaUrl(entry.preview),
     poster: mediaUrl(entry.poster),

@@ -108,42 +108,6 @@
         "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/claude-for-tax-professionals/claude-for-tax-professionals-poster.a006291bf2a7.avif"
       }
     },
-    "bear-amsterdam-pre": {
-      "orientation": "portrait",
-      "full": {
-        "path": "bear-amsterdam-pre/bear-amsterdam-pre.mp4",
-        "fingerprint": "452f8db8996156b7",
-        "bytes": 17074707,
-        "sha256": "c532d6dd067680c18c18551ad4e8ebdd513cbb8ec50f6032d18d08ab5f0c6d83",
-        "width": 1080,
-        "height": 1920,
-        "duration": 27.73,
-        "loudness": {
-          "integrated": -14.1,
-          "truePeak": -1.9
-        },
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-amsterdam-pre/bear-amsterdam-pre.c532d6dd0676.mp4"
-      },
-      "preview": {
-        "path": "bear-amsterdam-pre/bear-amsterdam-pre-preview.mp4",
-        "fingerprint": "896045437b2266b8",
-        "bytes": 1083673,
-        "sha256": "273517af437bc4e7eaedd143c9a8b08024749c7b9bf88d11814cf223362052ea",
-        "width": 538,
-        "height": 960,
-        "duration": 5.5,
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-amsterdam-pre/bear-amsterdam-pre-preview.273517af437b.mp4"
-      },
-      "poster": {
-        "path": "bear-amsterdam-pre/bear-amsterdam-pre-poster.avif",
-        "fingerprint": "ebcfc90f9237d855",
-        "bytes": 34328,
-        "sha256": "0f30ebd0d039cce8160ca51d21379feab839978c4add18b5be0a0923f62c367e",
-        "width": 718,
-        "height": 1280,
-        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-amsterdam-pre/bear-amsterdam-pre-poster.0f30ebd0d039.avif"
-      }
-    },
     "bear-amsterdam-during": {
       "orientation": "portrait",
       "full": {
@@ -286,6 +250,618 @@
         "width": 1280,
         "height": 720,
         "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/ecobuddy/ecobuddy-poster.2502cf2db5ea.avif"
+      }
+    },
+    "anniversary-recap": {
+      "orientation": "portrait",
+      "full": {
+        "path": "anniversary-recap/anniversary-recap.mp4",
+        "fingerprint": null,
+        "bytes": 79024932,
+        "sha256": "e49cf634bf8225248afb8375f008e5c19636409225e2700e16b9e35e82242ea5",
+        "width": 1080,
+        "height": 1920,
+        "duration": 128.96,
+        "loudness": {
+          "integrated": -14.1,
+          "truePeak": -1.6
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/anniversary-recap/anniversary-recap.e49cf634bf82.mp4"
+      },
+      "preview": {
+        "path": "anniversary-recap/anniversary-recap-preview.mp4",
+        "fingerprint": null,
+        "bytes": 509686,
+        "sha256": "b00020c3f39c0d62d9ab4bca7ecdd4a85cf6228c48ee7dc4a0a16aa403a372ef",
+        "width": 540,
+        "height": 960,
+        "duration": 5.01,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/anniversary-recap/anniversary-recap-preview.b00020c3f39c.mp4"
+      },
+      "poster": {
+        "path": "anniversary-recap/anniversary-recap-poster.avif",
+        "fingerprint": null,
+        "bytes": 36838,
+        "sha256": "d0dea17e61230ed7d210bb8377caf46b31de5b89e4fb27d645df8e4cfb07ef03",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/anniversary-recap/anniversary-recap-poster.d0dea17e6123.avif"
+      }
+    },
+    "atp-promo": {
+      "orientation": "landscape",
+      "full": {
+        "path": "atp-promo/atp-promo.mp4",
+        "fingerprint": "8f34dceffd61d629",
+        "bytes": 22647519,
+        "sha256": "17feb702c536e8478ba8881a278bfca35019a76a35094221a9539d641c802140",
+        "width": 1920,
+        "height": 1080,
+        "duration": 68.53,
+        "loudness": {
+          "integrated": -14.5,
+          "truePeak": -2.4
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/atp-promo/atp-promo.17feb702c536.mp4"
+      },
+      "preview": {
+        "path": "atp-promo/atp-promo-preview.mp4",
+        "fingerprint": "bfcb5bc50648c16c",
+        "bytes": 975215,
+        "sha256": "537b0689f0071e50beca7f2b94f56e33bfd41d12110a044d083dfc05ee311e2c",
+        "width": 960,
+        "height": 540,
+        "duration": 5.5,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/atp-promo/atp-promo-preview.537b0689f007.mp4"
+      },
+      "poster": {
+        "path": "atp-promo/atp-promo-poster.avif",
+        "fingerprint": "53811ed52ac8e778",
+        "bytes": 24090,
+        "sha256": "867eccb6813f9a63ed8752d76719e8459facdae93360e0bf6a98573a080797c1",
+        "width": 1280,
+        "height": 720,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/atp-promo/atp-promo-poster.867eccb6813f.avif"
+      }
+    },
+    "scciob-mou": {
+      "orientation": "portrait",
+      "full": {
+        "path": "scciob-mou/scciob-mou.mp4",
+        "fingerprint": "f35cff3ee5f37bdd",
+        "bytes": 17771388,
+        "sha256": "6b62e493fdb5d69ed5d89459ff5ef0637fc08a860d33354f220205688caea31b",
+        "width": 1080,
+        "height": 1920,
+        "duration": 63.56,
+        "loudness": {
+          "integrated": -14.1,
+          "truePeak": -2.2
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/scciob-mou/scciob-mou.6b62e493fdb5.mp4"
+      },
+      "preview": {
+        "path": "scciob-mou/scciob-mou-preview.mp4",
+        "fingerprint": "478dfb143bb182cd",
+        "bytes": 381634,
+        "sha256": "2eb77260709855b548c8382c621c727b1e0aa7091bbe08b0189bddcd28e1b131",
+        "width": 540,
+        "height": 960,
+        "duration": 5.51,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/scciob-mou/scciob-mou-preview.2eb772607098.mp4"
+      },
+      "poster": {
+        "path": "scciob-mou/scciob-mou-poster.avif",
+        "fingerprint": "896bb2f34ddb2dd1",
+        "bytes": 26816,
+        "sha256": "525beb2bd96de030778017a2eb36aaffbd9a183580f2e6ffc8e08c116edd9a9f",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/scciob-mou/scciob-mou-poster.525beb2bd96d.avif"
+      }
+    },
+    "iivt-early-bird": {
+      "orientation": "portrait",
+      "full": {
+        "path": "iivt-early-bird/iivt-early-bird.mp4",
+        "fingerprint": "17956d0ff8beb93f",
+        "bytes": 10905416,
+        "sha256": "cc1219c3c9e66b797178d1a5f882a0ed186d29bde8156b09a72ede72aa30c021",
+        "width": 1080,
+        "height": 1920,
+        "duration": 24.5,
+        "loudness": {
+          "integrated": -14.4,
+          "truePeak": -1.6
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-early-bird/iivt-early-bird.cc1219c3c9e6.mp4"
+      },
+      "preview": {
+        "path": "iivt-early-bird/iivt-early-bird-preview.mp4",
+        "fingerprint": "75c9d2ee2c7afbb5",
+        "bytes": 630476,
+        "sha256": "a8bc70db2eac58e296cbe006436017c80593186bcb82c4086defe723bf8cf98a",
+        "width": 540,
+        "height": 960,
+        "duration": 5.5,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-early-bird/iivt-early-bird-preview.a8bc70db2eac.mp4"
+      },
+      "poster": {
+        "path": "iivt-early-bird/iivt-early-bird-poster.avif",
+        "fingerprint": "fcb18eb03bbbd540",
+        "bytes": 52672,
+        "sha256": "9cc0bd30cb64872fae4529232e8d48dfa134956dd36ea2dbd86e5e543b577393",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/iivt-early-bird/iivt-early-bird-poster.9cc0bd30cb64.avif"
+      }
+    },
+    "wenz-promo": {
+      "orientation": "portrait",
+      "full": {
+        "path": "wenz-promo/wenz-promo.mp4",
+        "fingerprint": "dd4cf25596f84a5e",
+        "bytes": 27976417,
+        "sha256": "793ec8970e9137c3c08ff4bab5aca3cec0a6336917e05a598cb488fa0c8df104",
+        "width": 1080,
+        "height": 1920,
+        "duration": 90.22,
+        "loudness": {
+          "integrated": -14.1,
+          "truePeak": -2.4
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/wenz-promo/wenz-promo.793ec8970e91.mp4"
+      },
+      "preview": {
+        "path": "wenz-promo/wenz-promo-preview.mp4",
+        "fingerprint": "062476747a17680f",
+        "bytes": 444266,
+        "sha256": "5a28590c3568c94b3f6f98b522b8bf9231ec0e7d76c49cf5057d477805261f77",
+        "width": 540,
+        "height": 960,
+        "duration": 5.51,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/wenz-promo/wenz-promo-preview.5a28590c3568.mp4"
+      },
+      "poster": {
+        "path": "wenz-promo/wenz-promo-poster.avif",
+        "fingerprint": "ef778b320293bf32",
+        "bytes": 39801,
+        "sha256": "d8869a1ae2cbbe14943885913db878c965b02a1a59297f320bb2471153a33de7",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/wenz-promo/wenz-promo-poster.d8869a1ae2cb.avif"
+      }
+    },
+    "stari-vincent-promo": {
+      "orientation": "portrait",
+      "full": {
+        "path": "stari-vincent-promo/stari-vincent-promo.mp4",
+        "fingerprint": "2059cf609fd65a79",
+        "bytes": 37145835,
+        "sha256": "ef7de1ff7796738af00e42a0c55fbf43a5a2e19b818afba709c8960bc0b3aae6",
+        "width": 1080,
+        "height": 1920,
+        "duration": 108.02,
+        "loudness": {
+          "integrated": -14.4,
+          "truePeak": -2.3
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stari-vincent-promo/stari-vincent-promo.ef7de1ff7796.mp4"
+      },
+      "preview": {
+        "path": "stari-vincent-promo/stari-vincent-promo-preview.mp4",
+        "fingerprint": "16ea04455e696d87",
+        "bytes": 647914,
+        "sha256": "8f4b24d964ebe584828839b5ce0e43e7678fe7a5defd2179fea0581c88ee8fc4",
+        "width": 540,
+        "height": 960,
+        "duration": 5.51,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stari-vincent-promo/stari-vincent-promo-preview.8f4b24d964eb.mp4"
+      },
+      "poster": {
+        "path": "stari-vincent-promo/stari-vincent-promo-poster.avif",
+        "fingerprint": "2b695755818305bf",
+        "bytes": 74739,
+        "sha256": "bb80ae572f8d5052234d16efedef23cd4028549736df503a62a9eae41f0b7587",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/stari-vincent-promo/stari-vincent-promo-poster.bb80ae572f8d.avif"
+      }
+    },
+    "rosenbloom-promo": {
+      "orientation": "landscape",
+      "full": {
+        "path": "rosenbloom-promo/rosenbloom-promo.mp4",
+        "fingerprint": "4dbdc218c6bab3fc",
+        "bytes": 13467100,
+        "sha256": "9b9ca3ed09833d019d73e347894539dafa631417a1fb123f8203e157350b0b78",
+        "width": 1920,
+        "height": 1080,
+        "duration": 101.64,
+        "loudness": {
+          "integrated": -14.5,
+          "truePeak": -2.3
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/rosenbloom-promo/rosenbloom-promo.9b9ca3ed0983.mp4"
+      },
+      "preview": {
+        "path": "rosenbloom-promo/rosenbloom-promo-preview.mp4",
+        "fingerprint": "a5b68a0847ccbc5b",
+        "bytes": 92648,
+        "sha256": "900460d012d930ec0ca5e20b0fc1e21d9e4544679e75733b32b37ffe9915be5e",
+        "width": 960,
+        "height": 540,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/rosenbloom-promo/rosenbloom-promo-preview.900460d012d9.mp4"
+      },
+      "poster": {
+        "path": "rosenbloom-promo/rosenbloom-promo-poster.avif",
+        "fingerprint": "fa14b2839f335c2c",
+        "bytes": 26450,
+        "sha256": "2cb7f4dbde1e3c900d558d828f3ebfe104f54258dffadef7a4e42f30df8c2006",
+        "width": 1280,
+        "height": 720,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/rosenbloom-promo/rosenbloom-promo-poster.2cb7f4dbde1e.avif"
+      }
+    },
+    "e-filing-interview": {
+      "orientation": "portrait",
+      "full": {
+        "path": "e-filing-interview/e-filing-interview.mp4",
+        "fingerprint": "ed5818fb2b62a3e9",
+        "bytes": 48917046,
+        "sha256": "0b61d5afb2be242ad6272b001cd3b46f1771256ac25602d5d42d1ca4c6cf9bd8",
+        "width": 1080,
+        "height": 1920,
+        "duration": 102.07,
+        "loudness": {
+          "integrated": -14.1,
+          "truePeak": -2.4
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/e-filing-interview/e-filing-interview.0b61d5afb2be.mp4"
+      },
+      "preview": {
+        "path": "e-filing-interview/e-filing-interview-preview.mp4",
+        "fingerprint": "c5d399120d6e9f43",
+        "bytes": 574761,
+        "sha256": "71e0f9c5933794e6dfa562ca37290f3cc3fc40466a0b3a2f73c1b9941c0e0a79",
+        "width": 540,
+        "height": 960,
+        "duration": 5.5,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/e-filing-interview/e-filing-interview-preview.71e0f9c59337.mp4"
+      },
+      "poster": {
+        "path": "e-filing-interview/e-filing-interview-poster.avif",
+        "fingerprint": "d0a531806fc1c8ad",
+        "bytes": 31640,
+        "sha256": "28feab2c8973f1535fb15833cae2cc19d145bc491ecee7fd0803c44f9c57731e",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/e-filing-interview/e-filing-interview-poster.28feab2c8973.avif"
+      }
+    },
+    "farewell-tribute": {
+      "orientation": "portrait",
+      "full": {
+        "path": "farewell-tribute/farewell-tribute.mp4",
+        "fingerprint": "99211b76e4c98f6e",
+        "bytes": 53763070,
+        "sha256": "ce8b6a0f65c3fa3cf28d3402fb4456206a5665ef5374d3673d4418574235f03e",
+        "width": 1080,
+        "height": 1920,
+        "duration": 176.88,
+        "loudness": {
+          "integrated": -14.5,
+          "truePeak": -2.2
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/farewell-tribute/farewell-tribute.ce8b6a0f65c3.mp4"
+      },
+      "preview": {
+        "path": "farewell-tribute/farewell-tribute-preview.mp4",
+        "fingerprint": "83f1d4d43f7344ff",
+        "bytes": 230270,
+        "sha256": "b71ea4f7668cd85520e12c4de0e51582f6aa7a3fec4a0e59965a238d69e0a3aa",
+        "width": 540,
+        "height": 960,
+        "duration": 5.51,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/farewell-tribute/farewell-tribute-preview.b71ea4f7668c.mp4"
+      },
+      "poster": {
+        "path": "farewell-tribute/farewell-tribute-poster.avif",
+        "fingerprint": "445829a052d0f1f0",
+        "bytes": 26418,
+        "sha256": "1d047d7c4b3bf821d42873b8ce827c2bcf7db8205d2df659a08a841d928e6d3e",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/farewell-tribute/farewell-tribute-poster.1d047d7c4b3b.avif"
+      }
+    },
+    "bear-conference": {
+      "orientation": "portrait",
+      "full": {
+        "path": "bear-conference/bear-conference.mp4",
+        "fingerprint": "805b9867466411db",
+        "bytes": 37830104,
+        "sha256": "645d3460e11cc9dad7189f488b21e1a69b93bb2d1928afb4d2584907ff95df58",
+        "width": 1080,
+        "height": 1920,
+        "duration": 89.4,
+        "loudness": {
+          "integrated": -13.9,
+          "truePeak": -1.8
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-conference/bear-conference.645d3460e11c.mp4"
+      },
+      "preview": {
+        "path": "bear-conference/bear-conference-preview.mp4",
+        "fingerprint": "3881a5cd97e9c29e",
+        "bytes": 634962,
+        "sha256": "306f5bdacd380f24d34556e56f6bc6252f6a4711aa01fb0e8f7a74c645cca55a",
+        "width": 540,
+        "height": 960,
+        "duration": 5.5,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-conference/bear-conference-preview.306f5bdacd38.mp4"
+      },
+      "poster": {
+        "path": "bear-conference/bear-conference-poster.avif",
+        "fingerprint": "9f62d80664f8a76f",
+        "bytes": 102811,
+        "sha256": "be218eaae95ab8ee082316d778d26a043256c9fced02d6137a57a982eb010105",
+        "width": 720,
+        "height": 1280,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/bear-conference/bear-conference-poster.be218eaae95a.avif"
+      }
+    },
+    "podcast-schon": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-schon/podcast-schon.mp4",
+        "fingerprint": null,
+        "bytes": 15154076,
+        "sha256": "6ee8f4f2ac4f92d2cacc782406b98ba2a185c1fa2992fe5d93c3f7b511e9ce9e",
+        "width": 1080,
+        "height": 1350,
+        "duration": 33.4,
+        "loudness": {
+          "integrated": -14.1,
+          "truePeak": -2.3
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-schon/podcast-schon.6ee8f4f2ac4f.mp4"
+      },
+      "preview": {
+        "path": "podcast-schon/podcast-schon-preview.mp4",
+        "fingerprint": null,
+        "bytes": 166729,
+        "sha256": "9023c894cffc4e64ee2a158c3a3e842d4c05d7c95546e0a5021b339f75e28b03",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-schon/podcast-schon-preview.9023c894cffc.mp4"
+      },
+      "poster": {
+        "path": "podcast-schon/podcast-schon-poster.avif",
+        "fingerprint": null,
+        "bytes": 16846,
+        "sha256": "6d89baf3685c72014443d47f6fcc6bca7b07a41ff833e82e18935ec293bb2d71",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-schon/podcast-schon-poster.6d89baf3685c.avif"
+      }
+    },
+    "podcast-pistone": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-pistone/podcast-pistone.mp4",
+        "fingerprint": null,
+        "bytes": 22876263,
+        "sha256": "8531fead4dacdd10546663b9df49e5b145d3810f7b41746b085c21a93b7e8c0d",
+        "width": 1080,
+        "height": 1350,
+        "duration": 48.84,
+        "loudness": {
+          "integrated": -13.9,
+          "truePeak": -3.8
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-pistone/podcast-pistone.8531fead4dac.mp4"
+      },
+      "preview": {
+        "path": "podcast-pistone/podcast-pistone-preview.mp4",
+        "fingerprint": null,
+        "bytes": 197314,
+        "sha256": "72f87b377fb11d92ca703b27cdbecfcf423cb83aa084b14b5f3d06751c6e0878",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-pistone/podcast-pistone-preview.72f87b377fb1.mp4"
+      },
+      "poster": {
+        "path": "podcast-pistone/podcast-pistone-poster.avif",
+        "fingerprint": null,
+        "bytes": 15589,
+        "sha256": "735299369efbda19e990b80418d4d7ad7b9b2e43e6b5b06ae7c56c77bd8b636b",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-pistone/podcast-pistone-poster.735299369efb.avif"
+      }
+    },
+    "podcast-gepp": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-gepp/podcast-gepp.mp4",
+        "fingerprint": null,
+        "bytes": 20226396,
+        "sha256": "14f1630ec9ec2d81b73fc40376c282db15dfbdf75752547b8b40a1cb4ca1148e",
+        "width": 1080,
+        "height": 1350,
+        "duration": 43.92,
+        "loudness": {
+          "integrated": -14,
+          "truePeak": -4
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-gepp/podcast-gepp.14f1630ec9ec.mp4"
+      },
+      "preview": {
+        "path": "podcast-gepp/podcast-gepp-preview.mp4",
+        "fingerprint": null,
+        "bytes": 251723,
+        "sha256": "80e0e26211a5ac79386d2a7470842564c88d26aee84c489434ba900a4e77d8f0",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-gepp/podcast-gepp-preview.80e0e26211a5.mp4"
+      },
+      "poster": {
+        "path": "podcast-gepp/podcast-gepp-poster.avif",
+        "fingerprint": null,
+        "bytes": 19124,
+        "sha256": "7eace8a2e5437412c7b7311d375d36265fb2483b75116f278f0254e8028d100d",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-gepp/podcast-gepp-poster.7eace8a2e543.avif"
+      }
+    },
+    "podcast-septriadi": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-septriadi/podcast-septriadi.mp4",
+        "fingerprint": null,
+        "bytes": 18816269,
+        "sha256": "0c457a4972f9d961214a939166a5cb8d3f32f1cd1ec28e093f8f65f9329e18b6",
+        "width": 1080,
+        "height": 1350,
+        "duration": 40.8,
+        "loudness": {
+          "integrated": -13.9,
+          "truePeak": -2.6
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-septriadi/podcast-septriadi.0c457a4972f9.mp4"
+      },
+      "preview": {
+        "path": "podcast-septriadi/podcast-septriadi-preview.mp4",
+        "fingerprint": null,
+        "bytes": 187136,
+        "sha256": "21222c3d7103423a464496ac822c5719001b6694af747fde347131010b7dd6bf",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-septriadi/podcast-septriadi-preview.21222c3d7103.mp4"
+      },
+      "poster": {
+        "path": "podcast-septriadi/podcast-septriadi-poster.avif",
+        "fingerprint": null,
+        "bytes": 20363,
+        "sha256": "4bfa1cb2f16c7086bb0366e61599f8e2e3c22802121e7b888cbf33a2820f0583",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-septriadi/podcast-septriadi-poster.4bfa1cb2f16c.avif"
+      }
+    },
+    "podcast-koh": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-koh/podcast-koh.mp4",
+        "fingerprint": null,
+        "bytes": 21902209,
+        "sha256": "95ec38fd55e84eee302bf589b3020109f6adb0692a28e5e69da604a078dbfdcb",
+        "width": 1080,
+        "height": 1350,
+        "duration": 44.92,
+        "loudness": {
+          "integrated": -14,
+          "truePeak": -3.5
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-koh/podcast-koh.95ec38fd55e8.mp4"
+      },
+      "preview": {
+        "path": "podcast-koh/podcast-koh-preview.mp4",
+        "fingerprint": null,
+        "bytes": 199412,
+        "sha256": "e3403d5a13bfbf063acf53cedba50364badd7c09d5893cf7e6e7afc91362c485",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-koh/podcast-koh-preview.e3403d5a13bf.mp4"
+      },
+      "poster": {
+        "path": "podcast-koh/podcast-koh-poster.avif",
+        "fingerprint": null,
+        "bytes": 16818,
+        "sha256": "2fe1d55249d7c28e83bbfd026cac900583d00831dbf20a18cda4af88a817f501",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-koh/podcast-koh-poster.2fe1d55249d7.avif"
+      }
+    },
+    "podcast-de-la-feria": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-de-la-feria/podcast-de-la-feria.mp4",
+        "fingerprint": null,
+        "bytes": 20255028,
+        "sha256": "a0c181de7dcf4e0ddeda59e33fc069322bb7ec220b52fd5c30fd345883c14987",
+        "width": 1080,
+        "height": 1350,
+        "duration": 42.49,
+        "loudness": {
+          "integrated": -14,
+          "truePeak": -3.3
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-de-la-feria/podcast-de-la-feria.a0c181de7dcf.mp4"
+      },
+      "preview": {
+        "path": "podcast-de-la-feria/podcast-de-la-feria-preview.mp4",
+        "fingerprint": null,
+        "bytes": 186385,
+        "sha256": "67906325650083acebfafe22ee9eab09483fc1797edc034c59ec060088a225b3",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-de-la-feria/podcast-de-la-feria-preview.679063256500.mp4"
+      },
+      "poster": {
+        "path": "podcast-de-la-feria/podcast-de-la-feria-poster.avif",
+        "fingerprint": null,
+        "bytes": 13908,
+        "sha256": "54a62387e30b694ed958e211e621e3633c826eed761f8c73ca8c42a0b7a9cab0",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-de-la-feria/podcast-de-la-feria-poster.54a62387e30b.avif"
+      }
+    },
+    "podcast-rosenbloom": {
+      "orientation": "4:5",
+      "full": {
+        "path": "podcast-rosenbloom/podcast-rosenbloom.mp4",
+        "fingerprint": null,
+        "bytes": 25882601,
+        "sha256": "4358ad2440754e22161a0d071796f2b79d168eb27c5152c84939b5522c3bbad6",
+        "width": 1080,
+        "height": 1350,
+        "duration": 52.65,
+        "loudness": {
+          "integrated": -13.9,
+          "truePeak": -3.8
+        },
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-rosenbloom/podcast-rosenbloom.4358ad244075.mp4"
+      },
+      "preview": {
+        "path": "podcast-rosenbloom/podcast-rosenbloom-preview.mp4",
+        "fingerprint": null,
+        "bytes": 152769,
+        "sha256": "3ad97ec376fce15304bb68dc33b57954cc5eafcd6ce20813b46017e7ba8ce02b",
+        "width": 544,
+        "height": 680,
+        "duration": 5.52,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-rosenbloom/podcast-rosenbloom-preview.3ad97ec376fc.mp4"
+      },
+      "poster": {
+        "path": "podcast-rosenbloom/podcast-rosenbloom-poster.avif",
+        "fingerprint": null,
+        "bytes": 17417,
+        "sha256": "7392592e653c847d4736a79eda8c1c7dc2da256eb546c92c670d044a9e6d382d",
+        "width": 720,
+        "height": 900,
+        "url": "https://r1z9n92lqlshscfp.public.blob.vercel-storage.com/portfolio/podcast-rosenbloom/podcast-rosenbloom-poster.7392592e653c.avif"
       }
     }
   },

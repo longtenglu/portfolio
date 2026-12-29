@@ -2,7 +2,7 @@
 // Shared accessible video modal used on the home page, Video page and AI
 // builds page. Reads every playable film from copy.ts (plus EcoBuddy's wide
 // walkthrough video) so any [data-video-open="<id>"] trigger works anywhere.
-import { ecobuddy, videos } from "../content/copy";
+import { ecobuddy, moreVideos, podcastSection, videos } from "../content/copy";
 import { getVideo } from "../lib/media";
 
 const playable: Record<string, { title: string; src: string; poster: string; orientation: string }> = {};
@@ -26,6 +26,28 @@ for (const item of videos.items) {
       orientation: media.orientation,
     };
   }
+}
+
+for (const group of moreVideos.groups) {
+  for (const item of group.items) {
+    const media = getVideo(item.id);
+    playable[item.id] = {
+      title: item.title,
+      src: media.src,
+      poster: media.poster,
+      orientation: media.orientation,
+    };
+  }
+}
+
+for (const ep of podcastSection.episodes) {
+  const media = getVideo(ep.id);
+  playable[ep.id] = {
+    title: `Tax Academy podcast: ${ep.guest} (${ep.kind})`,
+    src: media.src,
+    poster: media.poster,
+    orientation: media.orientation,
+  };
 }
 
 if (ecobuddy.videoId) {
@@ -73,6 +95,10 @@ if (ecobuddy.videoId) {
 
   .vmodal[data-orientation="portrait"] {
     width: min(100vw - 32px, calc((100svh - 150px) * 9 / 16 + 2px), 520px);
+  }
+
+  .vmodal[data-orientation="4:5"] {
+    width: min(100vw - 32px, calc((100svh - 150px) * 4 / 5 + 2px), 680px);
   }
 
   .vmodal__panel {
@@ -139,5 +165,9 @@ if (ecobuddy.videoId) {
 
   .vmodal[data-orientation="portrait"] .vmodal__player video {
     aspect-ratio: 9 / 16;
+  }
+
+  .vmodal[data-orientation="4:5"] .vmodal__player video {
+    aspect-ratio: 4 / 5;
   }
 </style>

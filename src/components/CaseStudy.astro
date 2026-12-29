@@ -5,7 +5,8 @@
 // summary first with a "Read more" button to expand the full story.
 import { Picture } from "astro:assets";
 import type { CaseStudy as CaseStudyItem } from "../content/copy";
-import { formatDuration, getVideo } from "../lib/media";
+import { getVideo } from "../lib/media";
+import VideoButton from "./VideoButton.astro";
 
 interface Props {
   study: CaseStudyItem;
@@ -36,12 +37,9 @@ const bodyId = `${study.id}-body`;
     <div class="case__head-actions">
       {
         video && study.videoId && (
-          <button class="btn btn--ghost case__watch" type="button" data-video-open={study.videoId}>
-            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-              <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-            </svg>
-            {study.watchLabel ?? "Watch film"} ({formatDuration(video.duration)})
-          </button>
+          <div class:list={["case__thumb", `case__thumb--${video.orientation === "landscape" ? "wide" : video.orientation === "4:5" ? "four-five" : "portrait"}`]}>
+            <VideoButton id={study.videoId} title={study.title} media={video} />
+          </div>
         )
       }
       {
@@ -137,10 +135,10 @@ const bodyId = `${study.id}-body`;
 
   .case__head {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px 32px;
+    gap: 24px 36px;
     padding: clamp(22px, 3vw, 36px);
     border-bottom: 1px solid var(--line);
     background: var(--bg);
@@ -148,13 +146,27 @@ const bodyId = `${study.id}-body`;
 
   .case__head-main {
     max-width: 66ch;
+    min-width: 0;
   }
 
   .case__head-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+    flex: none;
+  }
+
+  .case__thumb--portrait {
+    width: 152px;
+  }
+
+  .case__thumb--four-five {
+    width: 184px;
+  }
+
+  .case__thumb--wide {
+    width: min(320px, 100%);
   }
 
   .case__eyebrow {
@@ -324,6 +336,32 @@ const bodyId = `${study.id}-body`;
   }
 
   @media (max-width: 760px) {
+    .case__head {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .case__head-actions {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .case__thumb--portrait {
+      width: 140px;
+    }
+
+    .case__thumb--four-five {
+      width: 168px;
+    }
+
+    .case__thumb--wide {
+      width: 100%;
+    }
+
     .case__block {
       grid-template-columns: 1fr;
       gap: 8px;

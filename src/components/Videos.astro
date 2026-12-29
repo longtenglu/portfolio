@@ -1,17 +1,17 @@
 ---
-// Data-driven video gallery on /video. Preserves the exact order in copy.ts
-// (five items: one tidy row of 5 on desktop, 3 + 2(span 2 + 1) on tablet,
-// 1x5 on phones) with no reveal delay on load so the first films appear straight away.
+// Selected videos lead gallery on /video. Preserves exact order in copy.ts:
+// 01 Anniversary recap, 02 Claude, 03 Tax is Networking, 04 China trip,
+// 05 Advanced Tax Programme (16:9 widescreen, spanning 3 columns so its height
+// matches the neighbouring 9:16 portrait card within ~3 px), 06 Bear to Munich.
+// No reveal delay on load so the first films appear straight away.
 import { videos } from "../content/copy";
 import { getVideo } from "../lib/media";
 import SectionLabel from "./SectionLabel.astro";
 import VideoButton from "./VideoButton.astro";
-import VideoRow from "./VideoRow.astro";
 
 const items = videos.items.map((item) => ({
   ...item,
-  media: item.films ? null : getVideo(item.id),
-  films: item.films?.map((film) => ({ ...film, media: getVideo(film.id) })) ?? null,
+  media: getVideo(item.id),
 }));
 ---
 
@@ -28,37 +28,16 @@ const items = videos.items.map((item) => ({
 
     <div class="vgrid">
       {
-        items.map((item, i) =>
-          item.films ? (
-            <article class="vcard vcard--series">
-              <div class="vcard__playlist">
-                <ul class="vcard__films">
-                  {item.films.map((film) => (
-                    <li>
-                      <VideoRow
-                        id={film.id}
-                        title={`${item.title}: ${film.title}`}
-                        label={film.title}
-                        media={film.media}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="vcard__info">
-                <p class="vcard__num">{String(i + 1).padStart(2, "0")}</p>
-                <h3 class="vcard__title">{item.title}</h3>
-                <p class="vcard__line">{item.line}</p>
-                <div class="vcard__foot">
-                  <p class="vcard__credit">{item.credit}</p>
-                </div>
-              </div>
-            </article>
-          ) : item.media ? (
-            <article class="vcard">
+        items.map((item, i) => {
+          const wide = item.media.orientation === "landscape";
+          return (
+            <article class:list={["vcard", wide && "vcard--wide"]}>
               <VideoButton id={item.id} title={item.title} media={item.media} />
               <div class="vcard__info">
-                <p class="vcard__num">{String(i + 1).padStart(2, "0")}</p>
+                <div class="vcard__meta-row">
+                  <p class="vcard__num">{String(i + 1).padStart(2, "0")}</p>
+                  {item.date && <p class="vcard__date">{item.date}</p>}
+                </div>
                 <h3 class="vcard__title">{item.title}</h3>
                 <p class="vcard__line">{item.line}</p>
                 <div class="vcard__foot">
@@ -74,8 +53,8 @@ const items = videos.items.map((item) => ({
                 </div>
               </div>
             </article>
-          ) : null,
-        )
+          );
+        })
       }
     </div>
   </div>
@@ -85,10 +64,6 @@ const items = videos.items.map((item) => ({
   .videos {
     --videos-pad-top: clamp(32px, 4vw, 52px);
     padding-top: var(--videos-pad-top);
-    /* This section sits right under the page hero, so it trims its top
-       padding. Add the trimmed amount back to the scroll margin so a jump to
-       #videos lands the heading below the sticky header, like every other
-       section does. */
     scroll-margin-top: calc(24px + var(--section-space) - var(--videos-pad-top));
   }
 
@@ -101,7 +76,7 @@ const items = videos.items.map((item) => ({
 
   .videos__intro {
     color: var(--muted);
-    max-width: 48ch;
+    max-width: 52ch;
     justify-self: end;
   }
 
@@ -119,66 +94,68 @@ const items = videos.items.map((item) => ({
     }
   }
 
-  /* Five items (four portrait singles and the series card at position 4) fill
-     one tidy row of five above 1024px; at 641..1024px three columns hold the
-     first three singles and row 2 holds the series card (span 2) beside the
-     fifth film so no row ever has a gap or orphan. */
+  /* 4-column editorial bento:
+     Row 1 holds 4 portrait films (9:16).
+     Row 2 holds the 16:9 landscape film spanning 3 columns alongside the 5th
+     portrait film in column 4: (3w + 2g) * 9/16 matches w * 16/9 almost to the
+     pixel at both 1440px and 1024px, so every film stays uncropped with zero
+     gaps or orphans. */
   .vgrid {
-    --col-gap: clamp(16px, 2vw, 28px);
-    --row-gap: clamp(28px, 3vw, 40px);
+    --col-gap: clamp(16px, 2vw, 24px);
+    --row-gap: clamp(28px, 3vw, 44px);
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--col-gap);
+    row-gap: var(--row-gap);
     margin-top: 32px;
-    margin-bottom: calc(var(--row-gap) * -1);
-  }
-
-  .vcard--series {
-    --span: 1;
+    align-items: start;
   }
 
   .vcard {
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    padding-bottom: var(--row-gap);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 
-  .vcard__playlist {
-    container-type: inline-size;
-  }
-
-  .vcard__films {
-    display: grid;
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    height: calc((100cqw - (var(--span) - 1) * var(--col-gap)) / var(--span) * 16 / 9 + 42px);
-  }
-
-  .vcard__films li {
-    min-height: 0;
+  .vcard--wide {
+    grid-column: span 3;
   }
 
   .vcard__info {
-    display: contents;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .vcard__meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 16px;
   }
 
   .vcard__num {
-    padding-top: 18px;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--accent);
   }
 
+  .vcard__date {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
   .vcard__title {
     margin-top: 6px;
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.22;
+    text-wrap: balance;
   }
 
   .vcard__line {
@@ -187,6 +164,7 @@ const items = videos.items.map((item) => ({
     font-size: 15px;
     line-height: 1.5;
     text-wrap: pretty;
+    max-width: 68ch;
   }
 
   .vcard__foot {
@@ -194,27 +172,22 @@ const items = videos.items.map((item) => ({
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .vcard--wide .vcard__foot {
+    margin-top: 0;
   }
 
   .vcard__credit {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
     font-size: 14px;
     line-height: 1.45;
     color: var(--text);
     text-wrap: pretty;
-  }
-
-  @media (max-width: 1024px) {
-    .vgrid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .vcard--series {
-      grid-column: span 2;
-      --span: 2;
-    }
   }
 
   @media (max-width: 820px) {
@@ -227,23 +200,18 @@ const items = videos.items.map((item) => ({
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .vgrid {
       grid-template-columns: 1fr;
+      row-gap: 36px;
     }
 
-    .vcard--series {
+    .vcard--wide {
       grid-column: auto;
-      --span: 1;
     }
 
     .vcard__title {
       font-size: 20px;
-    }
-
-    .vcard__films {
-      height: auto;
-      grid-template-rows: none;
     }
   }
 </style>

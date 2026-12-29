@@ -181,14 +181,16 @@ const AAC = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"];
  * audio-only pass and adjusts until both targets hold.
  * @param {string} src
  * @param {string} scratch
+ * @param {number} [trimEnd]
  */
-async function planAudio(src, scratch) {
+async function planAudio(src, scratch, trimEnd) {
   const input = await verifyLoudness(src);
   let gain = LOUDNESS.integrated - input.integrated;
   let ceiling = LOUDNESS.ceiling;
+  const trimArgs = trimEnd !== undefined ? ["-t", String(trimEnd)] : [];
   for (let attempt = 0; attempt < 6; attempt++) {
     await run("ffmpeg", [
-      ...FFMPEG, "-loglevel", "error", "-i", src, "-map", "0:a:0", "-vn",
+      ...FFMPEG, "-loglevel", "error", "-i", src, ...trimArgs, "-map", "0:a:0", "-vn",
       "-af", audioChain(gain, ceiling), ...AAC, scratch,
     ]);
     const out = await verifyLoudness(scratch);
@@ -198,6 +200,24 @@ async function planAudio(src, scratch) {
     if (!peakOk) ceiling -= out.truePeak - LOUDNESS.truePeakLimit + 0.3;
     if (!levelOk) gain += LOUDNESS.integrated - out.integrated;
   }
+  // Fallback for heavily clipped/dynamic masters where fixed-gain limiting overshoots AAC peaks.
+  const lnTargetTp = LOUDNESS.truePeakLimit - 1.0;
+  const pass1 = await run("ffmpeg", [
+    ...FFMPEG, "-i", src, ...trimArgs, "-map", "0:a:0", "-vn",
+    "-af", `loudnorm=I=${LOUDNESS.integrated}:TP=${lnTargetTp}:LRA=11:print_format=json`,
+    "-f", "null", "-",
+  ]);
+  const jsonText = pass1.stderr.slice(pass1.stderr.lastIndexOf("{"), pass1.stderr.lastIndexOf("}") + 1);
+  const m = JSON.parse(jsonText);
+  const lnChain = `loudnorm=I=${LOUDNESS.integrated}:TP=${lnTargetTp}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  await run("ffmpeg", [
+    ...FFMPEG, "-loglevel", "error", "-i", src, ...trimArgs, "-map", "0:a:0", "-vn",
+    "-af", lnChain, ...AAC, scratch,
+  ]);
+  const out = await verifyLoudness(scratch);
+  if (out.truePeak <= LOUDNESS.truePeakLimit && Math.abs(out.integrated - LOUDNESS.integrated) <= LOUDNESS.tolerance) {
+    return { chain: lnChain, input, output: out };
+  }
   throw new Error(`Could not reach ${LOUDNESS.integrated} LUFS under ${LOUDNESS.truePeakLimit} dBTP for ${src}`);
 }
 
@@ -205,21 +225,24 @@ async function planAudio(src, scratch) {
  * @param {string} src
  * @param {string} out
  * @param {[number, number]} size
+ * @param {typeof FULL_ENCODE} encode
+ * @param {number} [trimEnd]
  */
-async function encodeFull(src, out, size) {
+async function encodeFull(src, out, size, encode, trimEnd) {
   await mkdir(path.dirname(out), { recursive: true });
   const scratch = `${out.slice(0, -4)}.audio-check.m4a`;
-  const plan = await planAudio(src, scratch);
+  const plan = await planAudio(src, scratch, trimEnd);
   await rm(scratch, { force: true });
+  const trimArgs = trimEnd !== undefined ? ["-t", String(trimEnd)] : [];
   console.log(`  source ${plan.input.integrated} LUFS, ${plan.input.truePeak} dBTP`);
   await produce(out, (tmp) =>
     run("ffmpeg", [
-      ...FFMPEG, "-loglevel", "error", "-i", src,
+      ...FFMPEG, "-loglevel", "error", "-i", src, ...trimArgs,
       "-map", "0:v:0", "-map", "0:a:0",
       "-vf", scaleFilter(size[0], size[1]),
-      "-c:v", "libx264", "-preset", FULL_ENCODE.preset, "-crf", String(FULL_ENCODE.crf),
-      "-maxrate", FULL_ENCODE.maxrate, "-bufsize", FULL_ENCODE.bufsize,
-      "-profile:v", FULL_ENCODE.profile, "-pix_fmt", "yuv420p", "-force_key_frames", "expr:gte(t,n_forced*2)",
+      "-c:v", "libx264", "-preset", encode.preset, "-crf", String(encode.crf),
+      "-maxrate", encode.maxrate, "-bufsize", encode.bufsize,
+      "-profile:v", encode.profile, "-pix_fmt", "yuv420p", "-force_key_frames", "expr:gte(t,n_forced*2)",
       "-af", plan.chain, ...AAC,
       "-movflags", "+faststart", tmp,
     ]).then(() => undefined),
@@ -366,6 +389,7 @@ async function main() {
 
   for (const job of VIDEOS) {
     const size = SIZES[job.orientation];
+    const fullEncode = { ...FULL_ENCODE, ...job.encode };
     const prev = previous.videos[job.id];
     const rel = {
       full: `${job.id}/${job.id}.mp4`,
@@ -373,7 +397,7 @@ async function main() {
       poster: `${job.id}/${job.id}-poster.avif`,
     };
     const fp = {
-      full: fingerprint({ kind: "full", source: job.id, size: size.full, ...FULL_ENCODE, loudness: LOUDNESS }),
+      full: fingerprint({ kind: "full", source: job.id, size: size.full, ...fullEncode, loudness: LOUDNESS, ...(job.trimEnd !== undefined ? { trimEnd: job.trimEnd } : {}) }),
       preview: fingerprint({ kind: "preview", source: job.id, start: job.preview.start, duration: job.preview.duration, crop: job.crop ?? null, size: size.preview, crf: PREVIEW_CRF }),
       poster: fingerprint({ kind: "poster", source: job.id, at: job.poster, crop: job.crop ?? null, size: size.poster, ...POSTER_ENCODE }),
     };
@@ -383,7 +407,7 @@ async function main() {
       const src = sourceFor(job.id);
       if (force || !(await current(rel.full, prev?.full, fp.full))) {
         console.log(`${job.id}: full copy`);
-        loudness = await encodeFull(src, path.join(mediaDir, rel.full), /** @type {[number, number]} */ (size.full));
+        loudness = await encodeFull(src, path.join(mediaDir, rel.full), /** @type {[number, number]} */ (size.full), fullEncode, job.trimEnd);
         rebuilt.add(rel.full);
         console.log(`  ${loudness.integrated} LUFS, ${loudness.truePeak} dBTP`);
       }
